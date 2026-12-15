@@ -1,0 +1,205 @@
+{
+  "primario": [],
+  "secundario": [],
+  "terciario": [],
+  "inicio_malla": [
+    {
+      "uid": "1797345627762_9lrg1",
+      "name": "1221.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_malla/1797345627762_9lrg1.jpg"
+    },
+    {
+      "uid": "1797345627871_zjhgx",
+      "name": "1217.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_malla/1797345627871_zjhgx.jpg"
+    },
+    {
+      "uid": "1797345627983_ixqa2",
+      "name": "1212.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_malla/1797345627983_ixqa2.jpg"
+    },
+    {
+      "uid": "1797345628330_4xmdb",
+      "name": "1196.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_malla/1797345628330_4xmdb.jpg"
+    },
+    {
+      "uid": "1797345628764_k5esk",
+      "name": "1180.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_malla/1797345628764_k5esk.jpg"
+    },
+    {
+      "uid": "1797345629235_2uzg3",
+      "name": "1172.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_malla/1797345629235_2uzg3.jpg"
+    },
+    {
+      "uid": "1797345629668_ks6nh",
+      "name": "1171.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_malla/1797345629668_ks6nh.jpg"
+    }
+  ],
+  "inicio_metal": [
+    {
+      "uid": "1797345719371_5p6mb",
+      "name": "1218.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_metal/1797345719371_5p6mb.jpg"
+    },
+    {
+      "uid": "1797345719529_w5v9j",
+      "name": "1213.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_metal/1797345719529_w5v9j.jpg"
+    },
+    {
+      "uid": "1797345719631_qdibj",
+      "name": "1204.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_metal/1797345719631_qdibj.jpg"
+    },
+    {
+      "uid": "1797345719941_3847k",
+      "name": "1131.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_metal/1797345719941_3847k.jpg"
+    },
+    {
+      "uid": "1797345720230_cbtjd",
+      "name": "1093.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_metal/1797345720230_cbtjd.jpg"
+    },
+    {
+      "uid": "1797345720633_gfdzu",
+      "name": "1085.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_metal/1797345720633_gfdzu.jpg"
+    },
+    {
+      "uid": "1797345721026_y8axe",
+      "name": "1064.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_metal/1797345721026_y8axe.jpg"
+    },
+    {
+      "uid": "1797345721502_dvmlh",
+      "name": "1058.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/inicio_metal/1797345721502_dvmlh.jpg"
+    }
+  ],
+  "final_malla": [
+    {
+      "uid": "1797345737826_5n1g4",
+      "name": "1166.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla/1797345737826_5n1g4.jpg"
+    },
+    {
+      "uid": "1797345738146_ublyv",
+      "name": "1165.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla/1797345738146_ublyv.jpg"
+    },
+    {
+      "uid": "1797345738495_uue95",
+      "name": "1164.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla/1797345738495_uue95.jpg"
+    },
+    {
+      "uid": "1797345738967_qm0i2",
+      "name": "1163.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla/1797345738967_qm0i2.jpg"
+    },
+    {
+      "uid": "1797345739451_yrno4",
+      "name": "1162.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla/1797345739451_yrno4.jpg"
+    },
+    {
+      "uid": "1797345739863_jciqx",
+      "name": "1161.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla/1797345739863_jciqx.jpg"
+    },
+    {
+      "uid": "1797345740276_cegp0",
+      "name": "1160.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla/1797345740276_cegp0.jpg"
+    },
+    {
+      "uid": "1797345740761_rke3c",
+      "name": "1159.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla/1797345740761_rke3c.jpg"
+    },
+    {
+      "uid": "1797345741198_dioit",
+      "name": "1158.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla/1797345741198_dioit.jpg"
+    },
+    {
+      "uid": "1797345741624_dwqb6",
+      "name": "1157.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla/1797345741624_dwqb6.jpg"
+    }
+  ],
+  "final_metal": [
+    {
+      "uid": "1797345762036_h7inu",
+      "name": "1218.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_metal/1797345762036_h7inu.jpg"
+    },
+    {
+      "uid": "1797345762193_4x3zf",
+      "name": "1213.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_metal/1797345762193_4x3zf.jpg"
+    },
+    {
+      "uid": "1797345762283_yff2x",
+      "name": "957.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_metal/1797345762283_yff2x.jpg"
+    },
+    {
+      "uid": "1797345762564_2n8uq",
+      "name": "961.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_metal/1797345762564_2n8uq.jpg"
+    },
+    {
+      "uid": "1797345762875_prw1i",
+      "name": "960.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_metal/1797345762875_prw1i.jpg"
+    },
+    {
+      "uid": "1797345763285_iml8g",
+      "name": "964.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_metal/1797345763285_iml8g.jpg"
+    },
+    {
+      "uid": "1797345763722_rejuc",
+      "name": "963.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_metal/1797345763722_rejuc.jpg"
+    }
+  ]
+}
