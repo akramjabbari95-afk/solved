@@ -1,0 +1,454 @@
+{
+  "generatedAt": "2026-12-16T06:07:55.482Z",
+  "version": "4.0.0",
+  "url": "https://app.trysolved.com/checklist/preview/15bNjp4cwG2ifWN9mVe7",
+  "title": "Solved",
+  "viewport": {
+    "w": 600,
+    "h": 786
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "summary": {
+    "totalControls": 5,
+    "byKind": {
+      "file": 2,
+      "input": 1,
+      "btngroup": 2
+    },
+    "fileInputsCount": 2,
+    "photoButtonsCount": 5,
+    "formImagesCount": 2,
+    "liveInterceptedPhotos": 0
+  },
+  "accordions": [
+    {
+      "tag": "button",
+      "expanded": "false",
+      "text": "notifications 6",
+      "cls": "mat-mdc-tooltip-trigger w-8 h-10 md:w-9 md:h-11 xl:w-10"
+    },
+    {
+      "tag": "button",
+      "expanded": "false",
+      "text": "S",
+      "cls": "mat-mdc-tooltip-trigger flex items-center justify-center cursor-pointer bg-transparent"
+    },
+    {
+      "tag": "button",
+      "expanded": "false",
+      "text": "more_vert",
+      "cls": "mat-mdc-menu-trigger flex items-center justify-center w-8 h-8"
+    }
+  ],
+  "fileInputsAndMedia": {
+    "fileInputs": [
+      {
+        "domIdx": 0,
+        "section": "General",
+        "label": "Riverbend",
+        "meta": {
+          "tag": "input",
+          "cls": "",
+          "attrs": {
+            "type": "file",
+            "accept": "image/*"
+          },
+          "vis": false,
+          "text": ""
+        },
+        "ancestors": [
+          "div.relative.group",
+          "div.w-full.flex.justify-center",
+          "div.flex.flex-col.items-center.gap-y-2.m-1",
+          "div.flex-shrink-0.bg-white.p-1",
+          "div.flex.flex-col.h-full"
+        ],
+        "filesCount": 0
+      },
+      {
+        "domIdx": 1,
+        "section": "General",
+        "label": "Auto Solved 003-n (v5.3)",
+        "meta": {
+          "tag": "input",
+          "cls": "",
+          "attrs": {
+            "type": "file",
+            "accept": ".js,.txt"
+          },
+          "vis": false,
+          "text": ""
+        },
+        "ancestors": [
+          "div",
+          "div",
+          "div"
+        ],
+        "filesCount": 0
+      }
+    ],
+    "photoButtons": [
+      {
+        "section": "General",
+        "label": "4 ENVASE PRIMARIO (botella PET) keyboard_arrow_down 4/4 SALA MEZCLAS 2 4 Controles chevron_right",
+        "meta": {
+          "tag": "button",
+          "cls": "inline-flex items-center px-3 py-2 md:px-3 md:py-2 xl:px-3.5 xl:py-2",
+          "attrs": {
+            "data-testid": "add-section-btn"
+          },
+          "vis": true,
+          "text": "add_circle_outline Añadir sección ENVASE PRIMARIO (botella PET)"
+        },
+        "ancestors": [
+          "div.flex.justify-center.py-1.5.md:py-1.5",
+          "div.space-y-2.md:space-y-2.xl:space-y-2.5.md:max-w-[96%].mx-auto",
+          "div.rounded-lg.shadow-sm.border.border-gray-200.p-3",
+          "solved-checklist-preview-tidy"
+        ],
+        "hasChildFileInput": false
+      },
+      {
+        "section": "General",
+        "label": "5 ENVASE PRIMARIO (tapón) keyboard_arrow_down 4/4 SALA MEZCLAS 2 4 Controles chevron_right",
+        "meta": {
+          "tag": "button",
+          "cls": "inline-flex items-center px-3 py-2 md:px-3 md:py-2 xl:px-3.5 xl:py-2",
+          "attrs": {
+            "data-testid": "add-section-btn"
+          },
+          "vis": true,
+          "text": "add_circle_outline Añadir sección ENVASE PRIMARIO (tapón)"
+        },
+        "ancestors": [
+          "div.flex.justify-center.py-1.5.md:py-1.5",
+          "div.space-y-2.md:space-y-2.xl:space-y-2.5.md:max-w-[96%].mx-auto",
+          "div.rounded-lg.shadow-sm.border.border-gray-200.p-3",
+          "solved-checklist-preview-tidy"
+        ],
+        "hasChildFileInput": false
+      },
+      {
+        "section": "General",
+        "label": "6 ENVASE PRIMARIO (etiqueta) keyboard_arrow_down 4/4 SALA MEZCLAS 2 4 Controles chevron_right",
+        "meta": {
+          "tag": "button",
+          "cls": "inline-flex items-center px-3 py-2 md:px-3 md:py-2 xl:px-3.5 xl:py-2",
+          "attrs": {
+            "data-testid": "add-section-btn"
+          },
+          "vis": true,
+          "text": "add_circle_outline Añadir sección ENVASE PRIMARIO (etiqueta)"
+        },
+        "ancestors": [
+          "div.flex.justify-center.py-1.5.md:py-1.5",
+          "div.space-y-2.md:space-y-2.xl:space-y-2.5.md:max-w-[96%].mx-auto",
+          "div.rounded-lg.shadow-sm.border.border-gray-200.p-3",
+          "solved-checklist-preview-tidy"
+        ],
+        "hasChildFileInput": false
+      },
+      {
+        "section": "General",
+        "label": "7 ENVASE SECUNDARIO (caja) keyboard_arrow_down 3/3 SALA MEZCLAS 2 3 Controles chevron_right",
+        "meta": {
+          "tag": "button",
+          "cls": "inline-flex items-center px-3 py-2 md:px-3 md:py-2 xl:px-3.5 xl:py-2",
+          "attrs": {
+            "data-testid": "add-section-btn"
+          },
+          "vis": true,
+          "text": "add_circle_outline Añadir sección ENVASE SECUNDARIO (caja)"
+        },
+        "ancestors": [
+          "div.flex.justify-center.py-1.5.md:py-1.5",
+          "div.space-y-2.md:space-y-2.xl:space-y-2.5.md:max-w-[96%].mx-auto",
+          "div.rounded-lg.shadow-sm.border.border-gray-200.p-3",
+          "solved-checklist-preview-tidy"
+        ],
+        "hasChildFileInput": false
+      },
+      {
+        "section": "General",
+        "label": "15 CONTROL DE ENVASADO nº5 keyboard_arrow_down 12/12 HORA:11/12/2026 14:10 SALA MEZCLAS 2 12 Controles chevron_right",
+        "meta": {
+          "tag": "button",
+          "cls": "inline-flex items-center px-3 py-2 md:px-3 md:py-2 xl:px-3.5 xl:py-2",
+          "attrs": {
+            "data-testid": "add-section-btn"
+          },
+          "vis": true,
+          "text": "add_circle_outline Añadir sección CONTROL DE ENVASADO"
+        },
+        "ancestors": [
+          "div.flex.justify-center.py-1.5.md:py-1.5",
+          "div.space-y-2.md:space-y-2.xl:space-y-2.5.md:max-w-[96%].mx-auto",
+          "div.rounded-lg.shadow-sm.border.border-gray-200.p-3",
+          "solved-checklist-preview-tidy"
+        ],
+        "hasChildFileInput": false
+      }
+    ],
+    "formImages": [
+      {
+        "section": "General",
+        "label": "Solved",
+        "srcPrefix": "https://app.trysolved.com/assets/logo/solvedJustLogoWhite.png",
+        "w": 168,
+        "h": 171,
+        "ancestors": [
+          "a.hidden",
+          "div.navbar-logo-container",
+          "mat-toolbar.mat-toolbar.mat-toolbar-single-row",
+          "solved-root"
+        ]
+      },
+      {
+        "section": "General",
+        "label": "Riverbend",
+        "srcPrefix": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3",
+        "w": 200,
+        "h": 200,
+        "ancestors": [
+          "div.relative.rounded-xl.overflow-hidden.bg-white.shadow-md",
+          "div.relative.group",
+          "div.w-full.flex.justify-center",
+          "div.flex.flex-col.items-center.gap-y-2.m-1"
+        ]
+      }
+    ]
+  },
+  "controls": [
+    {
+      "key": "general||riverbend||file||0",
+      "kind": "file",
+      "section": "General",
+      "label": "Riverbend",
+      "occ": 0,
+      "value": "files:0",
+      "meta": {
+        "tag": "input",
+        "cls": "",
+        "attrs": {
+          "type": "file",
+          "accept": "image/*"
+        },
+        "vis": false,
+        "text": ""
+      },
+      "ancestors": [
+        "div.relative.group",
+        "div.w-full.flex.justify-center",
+        "div.flex.flex-col.items-center.gap-y-2.m-1"
+      ]
+    },
+    {
+      "key": "general||search||input||0",
+      "kind": "input",
+      "subType": "text",
+      "section": "General",
+      "label": "search",
+      "occ": 0,
+      "value": "",
+      "meta": {
+        "tag": "input",
+        "cls": "w-full pl-10 pr-10 py-2 text-sm border border-gray-300 rounded-lg",
+        "attrs": {
+          "type": "text",
+          "placeholder": "Buscar secciones..."
+        },
+        "vis": true,
+        "text": ""
+      },
+      "ancestors": [
+        "div.relative",
+        "div.md:max-w-[96%].mx-auto.mt-2.mb-1",
+        "div.rounded-lg.shadow-sm.border.border-gray-200.p-3"
+      ]
+    },
+    {
+      "key": "general||auto solved 003-n (v5.3)||file||0",
+      "kind": "file",
+      "section": "General",
+      "label": "Auto Solved 003-n (v5.3)",
+      "occ": 0,
+      "value": "files:0",
+      "meta": {
+        "tag": "input",
+        "cls": "",
+        "attrs": {
+          "type": "file",
+          "accept": ".js,.txt"
+        },
+        "vis": false,
+        "text": ""
+      },
+      "ancestors": [
+        "div",
+        "div",
+        "div"
+      ]
+    },
+    {
+      "key": "general||id: 26_11504 003-s control de proceso de paster linea pet. parametros tecnicos rev 2 encargados +5||btngroup||0",
+      "kind": "btngroup",
+      "section": "General",
+      "label": "ID: 26_11504 003-s CONTROL DE PROCESO DE PASTER LÍNEA PET. PARÁMETROS TÉCNICOS rev 2 Encargados +5",
+      "occ": 0,
+      "value": "check_circle",
+      "options": [
+        "check_circle",
+        "not_interested"
+      ],
+      "meta": {
+        "tag": "div",
+        "cls": "flex items-center gap-1.5 px-1 mt-2",
+        "attrs": {},
+        "vis": true,
+        "text": "check_circle not_interested delete cancel more_vert"
+      },
+      "ancestors": [
+        "div.p-1.md:p-1.5.xl:p-2.5",
+        "div.shadow-sm.border.border-gray-200.rounded-lg.mx-auto",
+        "solved-checklist-preview-tidy"
+      ]
+    },
+    {
+      "key": "general||not_interested||btngroup||0",
+      "kind": "btngroup",
+      "section": "General",
+      "label": "not_interested",
+      "occ": 0,
+      "value": "delete",
+      "options": [
+        "delete",
+        "cancel",
+        "more_vert"
+      ],
+      "meta": {
+        "tag": "div",
+        "cls": "flex items-center gap-1.5 ml-auto",
+        "attrs": {},
+        "vis": true,
+        "text": "delete cancel more_vert"
+      },
+      "ancestors": [
+        "div.flex.items-center.gap-1.5.px-1.mt-2",
+        "div.p-1.md:p-1.5.xl:p-2.5",
+        "div.shadow-sm.border.border-gray-200.rounded-lg.mx-auto"
+      ]
+    }
+  ],
+  "recentLogs": [
+    {
+      "t": "07:01:57",
+      "level": "ok",
+      "msg": "Motor Genérico v4.0.0 iniciado en /checklist"
+    },
+    {
+      "t": "07:02:16",
+      "level": "info",
+      "msg": "Descargando desde GitHub..."
+    },
+    {
+      "t": "07:02:17",
+      "level": "warn",
+      "msg": "No existe presets_generico.json en GitHub."
+    },
+    {
+      "t": "07:03:15",
+      "level": "info",
+      "msg": "=== INICIO GRABACION PRESET \"PET aloe vera 0,5 l\" ==="
+    },
+    {
+      "t": "07:03:16",
+      "level": "info",
+      "msg": "Auto-desplegadas 2 secciones/acordeones."
+    },
+    {
+      "t": "07:03:16",
+      "level": "warn",
+      "msg": "Foto en [General] Riverbend: miniatura detectada pero bloqueada por CORS (https://firebasestorage.googleapis.com/v0/b/try-solved.appsp). Súbela una vez con el panel abierto o en pestaña 📷 Fotos."
+    },
+    {
+      "t": "07:03:16",
+      "level": "info",
+      "msg": "Hueco foto vacio detectado: [General] Riverbend (fileIdx=0)"
+    },
+    {
+      "t": "07:03:16",
+      "level": "info",
+      "msg": "Hueco foto vacio detectado: [General] Auto Solved 003-n (v5.3) (fileIdx=1)"
+    },
+    {
+      "t": "07:03:16",
+      "level": "ok",
+      "msg": "=== PRESET \"PET aloe vera 0,5 l\" GRABADO: 2 campos, 0 fotos (escaneados 5 controles) ==="
+    },
+    {
+      "t": "07:04:19",
+      "level": "info",
+      "msg": "=== INICIO RELLENO \"PET aloe vera 0,5 l\" (COMPLETO) ==="
+    },
+    {
+      "t": "07:04:19",
+      "level": "info",
+      "msg": "Auto-desplegadas 2 secciones/acordeones."
+    },
+    {
+      "t": "07:04:19",
+      "level": "info",
+      "msg": "Buscando huecos de foto en pagina: 2 input[type=\"file\"] detectados."
+    },
+    {
+      "t": "07:04:19",
+      "level": "ok",
+      "msg": "=== FIN RELLENO: ✅ Campos: 0 rellenados, 2 ya igual, ⚠️ 0 no hallados | 📷 Fotos: 0/0 ==="
+    },
+    {
+      "t": "07:04:38",
+      "level": "info",
+      "msg": "=== INICIO GRABACION PRESET \"PET aloe vera 0,5 l\" ==="
+    },
+    {
+      "t": "07:04:39",
+      "level": "info",
+      "msg": "Auto-desplegadas 2 secciones/acordeones."
+    },
+    {
+      "t": "07:04:39",
+      "level": "warn",
+      "msg": "Foto en [General] Riverbend: miniatura detectada pero bloqueada por CORS (https://firebasestorage.googleapis.com/v0/b/try-solved.appsp). Súbela una vez con el panel abierto o en pestaña 📷 Fotos."
+    },
+    {
+      "t": "07:04:39",
+      "level": "info",
+      "msg": "Hueco foto vacio detectado: [General] Riverbend (fileIdx=0)"
+    },
+    {
+      "t": "07:04:39",
+      "level": "info",
+      "msg": "Hueco foto vacio detectado: [General] Auto Solved 003-n (v5.3) (fileIdx=1)"
+    },
+    {
+      "t": "07:04:39",
+      "level": "ok",
+      "msg": "=== PRESET \"PET aloe vera 0,5 l\" GRABADO: 2 campos, 0 fotos (escaneados 5 controles) ==="
+    },
+    {
+      "t": "07:07:45",
+      "level": "info",
+      "msg": "📸 Generando diagnostico completo del DOM..."
+    },
+    {
+      "t": "07:07:45",
+      "level": "ok",
+      "msg": "✅ Diagnostico listo: 5 controles, 2 input[file], 5 botones foto, 2 imgs."
+    },
+    {
+      "t": "07:07:55",
+      "level": "info",
+      "msg": "📸 Generando diagnostico completo del DOM..."
+    }
+  ]
+}
