@@ -1,9 +1,9 @@
 {
   "tab": "gh",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "loteSeq": "01",
   "operario": "286",
-  "activePreset": "ASEPT BAGUSAT. 220KG",
+  "activePreset": "PET aloe vera 0,5 l",
   "presets": {
     "Cajas BIB": {},
     "bicabezal aseptico mosto blanco": {},
@@ -95,6 +95,48 @@
       "CONTROL DE INICIO :: CONTROL DE MATERIAL DE ENVASADO": "OK",
       "CONTROL DE INICIO :: CONTROL DE ETIQUETADO INICIAL": "OK",
       "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...)": "OK"
+    },
+    "PET aloe vera 0,5 l": {
+      "DATOS GENERALES :: PRODUCTO": "71170701087060L-BEBIDAS ALOE VERA CONV. ELOA MAX 3% ORIGINAL BT rPET GREEN HF 0,5 LT 1512 UDS MRT 120X80X14 EUR",
+      "DATOS GENERALES :: Nº DEP. ORIGEN": "DEP 2 SM2",
+      "DATOS GENERALES :: CONTENIDO NETO (ML)": "500",
+      "DATOS GENERALES :: LIMITE DE PESO (G)": "510",
+      "DATOS GENERALES :: ALERGENO": "No",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION ENTRADA PRODUCTO (214701 PT-0102)": "1,6",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION AGUA CALIENTE (214702)": "1,1",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION SALIDA PRODUCTO PASTEURIZADO (214703 PT-0103)": "1",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION AGUA DE ENFRIAMIENTO (214704)": "1,2",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANTALLA LLENADORA PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANELES PROTECTORES LLENADORA PET (10)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: VENTANAS ELEVADOR TAPONES (2)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: SENAL LUMINOSA LLENADORA PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: MANOMETROS Y TERMOMETROS PASTER PET (15)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: MANOMETRO Y VALVULA AIRE PASTER PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: CAUDALIMETRO PASTER PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: MIRILLAS PASTER PET (4)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANTALLA PASTER PET (1)": "OK",
+      "ENVASE PRIMARIO (BOTELLA PET) :: ARTICULO ENVASE PRIMARIO (BOTELLA PET)": "ENV0047",
+      "ENVASE PRIMARIO (BOTELLA PET) :: LOTE RVB": "26052501",
+      "ENVASE PRIMARIO (BOTELLA PET) :: ¿PALET COMPLETO?": "SI",
+      "ENVASE PRIMARIO (TAPON) :: ARTICULO ENVASE PRIMARIO (TAPONES PET)": "ENV0049",
+      "ENVASE PRIMARIO (TAPON) :: LOTE RVB": "26052901",
+      "ENVASE PRIMARIO (TAPON) :: ¿CAJA COMPLETA?": "SI",
+      "ENVASE PRIMARIO (ETIQUETA) :: ARTICULO ENVASE SECUNDARIO": "EMB0047",
+      "ENVASE PRIMARIO (ETIQUETA) :: LOTE RVB": "26070201",
+      "ENVASE PRIMARIO (ETIQUETA) :: ¿ROLLO COMPLETO?": "SI",
+      "ENVASE SECUNDARIO (CAJA) :: ARTICULO ENVASE SECUNDARIO (CAJA)": "EMB0042",
+      "ENVASE SECUNDARIO (CAJA) :: LOTE RVB": "26060101",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO MALLA PRE-PASTER (MICRAS)": "200",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER": "OK",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO METALICO LLENADORA (MM)": "0,5",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO METALICO LLENADORA (PCC)": "OK",
+      "CONTROL DE INICIO :: TEST DE RECIRCULACION DEL PASTER PET": "OK",
+      "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION PASTER PET": "85",
+      "CONTROL DE INICIO :: LIMPIEZA DE EQUIPOS/UTENSILIOS": "OK",
+      "CONTROL DE INICIO :: CONTROL DE MATERIAL DE ENVASADO": "OK",
+      "CONTROL DE INICIO :: CONTROL DE ETIQUETADO INICIAL": "OK",
+      "CONTROL DE INICIO :: CONTROL DE CODIFICACION INICIAL": "OK",
+      "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOTELLAS,...)": "OK"
     }
   },
   "envMode": "bidones",
@@ -147,7 +189,7 @@
     }
   },
   "customEnvPresets": {},
-  "codProd": "01301002404704B",
+  "codProd": "71170703087060L",
   "presetPos": {
     "bicabezal mosto 280kg": {
       "DATOS GENERALES": [
@@ -554,6 +596,200 @@
         null,
         null
       ]
+    },
+    "PET aloe vera 0,5 l": {
+      "DATOS GENERALES": [
+        null,
+        {
+          "k": "done",
+          "v": "71170701087060L-BEBIDAS ALOE VERA CONV. ELOA MAX 3% ORIGINAL BT rPET GREEN HF 0,5 LT 1512 UDS MRT 120X80X14 EUR"
+        },
+        null,
+        {
+          "k": "done",
+          "v": "DEP 2 SM2"
+        },
+        {
+          "k": "done",
+          "v": "500"
+        },
+        {
+          "k": "done",
+          "v": "510"
+        },
+        {
+          "k": "done",
+          "v": "No"
+        },
+        null
+      ],
+      "CONTROL DE PRESIONES PASTER PET": [
+        {
+          "k": "done",
+          "v": "1,6"
+        },
+        {
+          "k": "done",
+          "v": "1,1"
+        },
+        {
+          "k": "done",
+          "v": "1"
+        },
+        {
+          "k": "done",
+          "v": "1,2"
+        },
+        null
+      ],
+      "CONTROL INTEGRIDAD PANELES LINEA PET": [
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        null
+      ],
+      "ENVASE PRIMARIO (BOTELLA PET)": [
+        {
+          "k": "done",
+          "v": "ENV0047"
+        },
+        {
+          "k": "done",
+          "v": "26052501"
+        },
+        null,
+        {
+          "k": "done",
+          "v": "SI"
+        },
+        null
+      ],
+      "ENVASE PRIMARIO (TAPON)": [
+        {
+          "k": "done",
+          "v": "ENV0049"
+        },
+        {
+          "k": "done",
+          "v": "26052901"
+        },
+        null,
+        {
+          "k": "done",
+          "v": "SI"
+        },
+        null
+      ],
+      "ENVASE PRIMARIO (ETIQUETA)": [
+        {
+          "k": "done",
+          "v": "EMB0047"
+        },
+        {
+          "k": "done",
+          "v": "26070201"
+        },
+        null,
+        {
+          "k": "done",
+          "v": "SI"
+        },
+        null
+      ],
+      "ENVASE SECUNDARIO (CAJA)": [
+        {
+          "k": "done",
+          "v": "EMB0042"
+        },
+        {
+          "k": "done",
+          "v": "26060101"
+        },
+        null
+      ],
+      "CONTROL DE INICIO": [
+        {
+          "k": "done",
+          "v": "200"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        null,
+        {
+          "k": "done",
+          "v": "0,5"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        null,
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "85"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        {
+          "k": "done",
+          "v": "OK"
+        },
+        null,
+        null
+      ]
     }
   },
   "cierre": {
@@ -608,6 +844,35 @@
         "cabezal": "ALT"
       },
       "f": {}
+    },
+    "PET aloe vera 0,5 l": {
+      "base": "bidones",
+      "t1": "08:00",
+      "t2": "09:30",
+      "e1": "1",
+      "e2": "98",
+      "m": "bi",
+      "peso": "",
+      "p": {
+        "pesoVer": "OK",
+        "caudal": "2500",
+        "tt02": "94.6",
+        "tt06": "",
+        "tcab": "",
+        "pt0101": "",
+        "pulsos": "",
+        "cabezal": "ALT"
+      },
+      "f": {
+        "TEMPERATURA DEP. ORIGEN *": "6",
+        "TEMPERATURA SALIDA PASTER (ºC) TT-0109 *": "84.7",
+        "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC) *": "84.6",
+        "TEMPERATURA LLENADORA SÓLIDOS (ºC) *": "6.5",
+        "VELOCIDAD LLENADORA PET (B/h) *": "2500",
+        "REGULACIÓN LLENADO SÓLIDOS *": "400",
+        "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) *": "1.8",
+        "VELOCIDAD INVERSOR DE BOTELLAS (PCC) *": "4000"
+      }
     }
   },
   "envPause": 10
