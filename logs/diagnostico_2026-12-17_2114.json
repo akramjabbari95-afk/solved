@@ -1,0 +1,417 @@
+{
+  "generatedAt": "2026-12-17T20:14:27.642Z",
+  "version": "6.0",
+  "url": "https://app.trysolved.com/checklist/preview/LZkGnK4YKoswMHmWQSMQ",
+  "title": "Solved",
+  "viewport": {
+    "w": 600,
+    "h": 792
+  },
+  "activePreset": "PET aloe vera 0,5 l",
+  "sectionHeader": "",
+  "onIndexPage": true,
+  "hasSaveBtn": false,
+  "hasBackBtn": true,
+  "sectionsIndex": [
+    {
+      "num": 1,
+      "title": "DATOS GENERALES",
+      "cleanSec": "DATOS GENERALES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 2,
+      "title": "CONTROL DE PRESIONES PASTER 2",
+      "cleanSec": "CONTROL DE PRESIONES PASTER 2",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 3,
+      "title": "CONTROL INTEGRIDAD PANELES PASTER 2",
+      "cleanSec": "CONTROL INTEGRIDAD PANELES PASTER 2",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 3,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 3,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 3,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 3,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 3,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 4,
+      "title": "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL",
+      "cleanSec": "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 4,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 5,
+      "title": "ENVASE PRIMARIO",
+      "cleanSec": "ENVASE PRIMARIO",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 5,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 6,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 6,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 6,
+      "title": "ENVASE SECUNDARIO",
+      "cleanSec": "ENVASE SECUNDARIO",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 7,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 7,
+      "title": "ENVASE TERCIARIO",
+      "cleanSec": "ENVASE TERCIARIO",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 8,
+      "title": "ACCESORIOS",
+      "cleanSec": "ACCESORIOS",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 9,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 9,
+      "title": "CONTROL DE INICIO",
+      "cleanSec": "CONTROL DE INICIO",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "CONTROL DE ENVASADO nº1",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 11,
+      "title": "CONTROL DE ENVASADO nº2",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 11,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 12,
+      "title": "CONTROL DE ENVASADO nº3",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 13,
+      "title": "CONTROL DE ENVASADO nº4",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 14,
+      "title": "CONTROL DE ENVASADO nº5",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 15,
+      "title": "CONTROL DE ENVASADO nº6",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 15,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 16,
+      "title": "CONTROL DE ENVASADO nº7",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 17,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 17,
+      "title": "CONTROL FINAL",
+      "cleanSec": "CONTROL FINAL",
+      "isEnv": false,
+      "isCierre": true
+    },
+    {
+      "num": 18,
+      "title": "INCIDENCIAS",
+      "cleanSec": "INCIDENCIAS",
+      "isEnv": false,
+      "isCierre": true
+    },
+    {
+      "num": 19,
+      "title": "LIMPIEZAS DE LINEA",
+      "cleanSec": "LIMPIEZAS DE LINEA",
+      "isEnv": false,
+      "isCierre": true
+    },
+    {
+      "num": 20,
+      "title": "LIMPIEZAS DE ÁREA",
+      "cleanSec": "LIMPIEZAS DE AREA",
+      "isEnv": false,
+      "isCierre": true
+    },
+    {
+      "num": 21,
+      "title": "NOMBRE RESPONSABLE DE TURNO",
+      "cleanSec": "NOMBRE RESPONSABLE DE TURNO",
+      "isEnv": false,
+      "isCierre": true
+    }
+  ],
+  "cardsCount": 0,
+  "cards": [],
+  "presets": {
+    "active": "PET aloe vera 0,5 l",
+    "counts": {
+      "Cajas BIB": 0,
+      "bicabezal aseptico mosto blanco": 0,
+      "mosto blanco": 0,
+      "bicabezal mosto 280kg": 42,
+      "ASEPT BAGUSAT. 220KG": 42,
+      "PET aloe vera 0,5 l": 40
+    },
+    "activeKeys": 40,
+    "activeSample": {
+      "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOTELLAS,...)": "OK",
+      "CONTROL DE INICIO :: CONTROL DE CODIFICACION INICIAL": "OK",
+      "CONTROL DE INICIO :: CONTROL DE ETIQUETADO INICIAL": "OK",
+      "CONTROL DE INICIO :: CONTROL DE MATERIAL DE ENVASADO": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO METALICO LLENADORA (PCC)": "OK",
+      "CONTROL DE INICIO :: LIMPIEZA DE EQUIPOS/UTENSILIOS": "OK",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO MALLA PRE-PASTER (MICRAS)": "200",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO METALICO LLENADORA (MM)": "0,5",
+      "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION PASTER PET": "85",
+      "CONTROL DE INICIO :: TEST DE RECIRCULACION DEL PASTER PET": "OK",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION AGUA CALIENTE (214702)": "1,1",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION AGUA DE ENFRIAMIENTO (214704)": "1,2",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION ENTRADA PRODUCTO (214701 PT-0102)": "1,6",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION SALIDA PRODUCTO PASTEURIZADO (214703 PT-0103)": "1",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: CAUDALIMETRO PASTER PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: MANOMETRO Y VALVULA AIRE PASTER PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: MANOMETROS Y TERMOMETROS PASTER PET (15)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: MIRILLAS PASTER PET (4)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANELES PROTECTORES LLENADORA PET (10)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANTALLA LLENADORA PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANTALLA PASTER PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: SENAL LUMINOSA LLENADORA PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: VENTANAS ELEVADOR TAPONES (2)": "OK",
+      "DATOS GENERALES :: ALERGENO": "No",
+      "DATOS GENERALES :: CONTENIDO NETO (ML)": "500",
+      "DATOS GENERALES :: LIMITE DE PESO (G)": "510",
+      "DATOS GENERALES :: Nº DEP. ORIGEN": "DEP 2 SM2",
+      "DATOS GENERALES :: PRODUCTO": "71170701087060L-BEBIDAS ALOE VERA CONV. ELOA MAX 3% ORIGINAL BT rPET GREEN HF 0,5 LT 1512 UDS MRT 120X80X14 EUR",
+      "ENVASE PRIMARIO (BOTELLA PET) :: ARTICULO ENVASE PRIMARIO (BOTELLA PET)": "ENV0047",
+      "ENVASE PRIMARIO (BOTELLA PET) :: LOTE RVB": "26052501",
+      "ENVASE PRIMARIO (BOTELLA PET) :: ¿PALET COMPLETO?": "SI",
+      "ENVASE PRIMARIO (ETIQUETA) :: ARTICULO ENVASE SECUNDARIO": "EMB0047",
+      "ENVASE PRIMARIO (ETIQUETA) :: LOTE RVB": "26070201",
+      "ENVASE PRIMARIO (ETIQUETA) :: ¿ROLLO COMPLETO?": "SI",
+      "ENVASE PRIMARIO (TAPON) :: ARTICULO ENVASE PRIMARIO (TAPONES PET)": "ENV0049",
+      "ENVASE PRIMARIO (TAPON) :: LOTE RVB": "26052901",
+      "ENVASE PRIMARIO (TAPON) :: ¿CAJA COMPLETA?": "SI",
+      "ENVASE SECUNDARIO (CAJA) :: ARTICULO ENVASE SECUNDARIO (CAJA)": "EMB0042",
+      "ENVASE SECUNDARIO (CAJA) :: LOTE RVB": "26060101"
+    }
+  },
+  "envSession": {
+    "key": "2026-12-17|PET aloe vera 0,5 l|1|98|bi",
+    "nextIdx": 7,
+    "lastEv": 31,
+    "lastSec": 73020
+  },
+  "envLast": {
+    "date": "2026-12-17",
+    "preset": "PET aloe vera 0,5 l",
+    "ev": 31,
+    "sec": 73020,
+    "hhmm": "20:17"
+  },
+  "envConfig": {
+    "base": "bidones",
+    "t1": "08:00",
+    "t2": "20:17",
+    "e1": "1",
+    "e2": "98",
+    "m": "bi",
+    "peso": "",
+    "p": {
+      "pesoVer": "OK",
+      "caudal": "2500",
+      "tt02": "94.6",
+      "tt06": "",
+      "tcab": "",
+      "pt0101": "",
+      "pulsos": "",
+      "cabezal": "ALT"
+    },
+    "f": {
+      "TEMPERATURA DEP. ORIGEN *": "6",
+      "TEMPERATURA SALIDA PASTER (ºC) TT-0109 *": "84.7",
+      "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC) *": "84.6",
+      "TEMPERATURA LLENADORA SÓLIDOS (ºC) *": "6.5",
+      "VELOCIDAD LLENADORA PET (B/h) *": "2500",
+      "REGULACIÓN LLENADO SÓLIDOS *": "400",
+      "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) *": "1.8",
+      "VELOCIDAD INVERSOR DE BOTELLAS (PCC) *": "4000"
+    }
+  },
+  "envJumpMin": 15,
+  "envAutoNow": true,
+  "limpiezaKeys": 0,
+  "lastRun": null,
+  "repo": {
+    "name": "akramjabbari95-afk/solved",
+    "branch": "main"
+  },
+  "recentLogs": [
+    {
+      "t": "21:14:24",
+      "level": "ok",
+      "msg": "Auto Solved Genérico v6.0 cargado en /checklist/preview/LZkGnK4YKoswMHmWQSMQ"
+    }
+  ]
+}
