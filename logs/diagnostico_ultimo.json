@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-17T16:10:13.415Z",
-  "version": "5.4",
-  "url": "https://app.trysolved.com/checklist/preview/ueELTlNR1g1aQTtYyTKD/section/20",
+  "generatedAt": "2026-12-17T18:53:25.333Z",
+  "version": "5.9",
+  "url": "https://app.trysolved.com/checklist/preview/LZkGnK4YKoswMHmWQSMQ/section/13",
   "title": "Solved",
   "viewport": {
     "w": 600,
@@ -23,7 +23,7 @@
       "cLbl": "NUMERO DE ENVASE",
       "key": "CONTROL DE ENVASADO :: NUMERO DE ENVASE",
       "kind": "done",
-      "currentValue": "52",
+      "currentValue": "21",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -36,32 +36,19 @@
     },
     {
       "idx": 1,
-      "tag": "solved-control-card-expanded",
+      "tag": "solved-control-card-collapsed",
       "sec": "CONTROL DE ENVASADO",
       "label": "HORA",
       "cLbl": "HORA",
       "key": "CONTROL DE ENVASADO :: HORA",
-      "kind": "datetime",
-      "currentValue": "2026-12-17",
+      "kind": "done",
+      "currentValue": "17/12/2026",
       "chips": [],
       "toggles": [],
       "radios": [],
       "hasFileInput": false,
       "photoSlotGuess": null,
-      "textInputs": [
-        {
-          "tag": "input",
-          "type": "date",
-          "placeholder": "",
-          "value": "2026-12-17"
-        },
-        {
-          "tag": "input",
-          "type": "time",
-          "placeholder": "",
-          "value": "16:19"
-        }
-      ],
+      "textInputs": [],
       "hasAuto": false,
       "hasMatSel": false,
       "hasNativeSel": false
@@ -93,7 +80,7 @@
       "cLbl": "TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02",
       "key": "CONTROL DE ENVASADO :: TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02",
       "kind": "done",
-      "currentValue": "89,2",
+      "currentValue": "90,2",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -112,7 +99,7 @@
       "cLbl": "TEMPERATURA ENFRIAMIENTO (ºC) TT-06",
       "key": "CONTROL DE ENVASADO :: TEMPERATURA ENFRIAMIENTO (ºC) TT-06",
       "kind": "done",
-      "currentValue": "16,4",
+      "currentValue": "17,0",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -131,7 +118,7 @@
       "cLbl": "Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC)",
       "key": "CONTROL DE ENVASADO :: Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC)",
       "kind": "done",
-      "currentValue": "100,5",
+      "currentValue": "100,6",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -150,7 +137,7 @@
       "cLbl": "CABEZAL",
       "key": "CONTROL DE ENVASADO :: CABEZAL",
       "kind": "done",
-      "currentValue": "CABEZAL B",
+      "currentValue": "CABEZAL A",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -169,7 +156,7 @@
       "cLbl": "COMPROBACION DE PESO (KG)",
       "key": "CONTROL DE ENVASADO :: COMPROBACION DE PESO (KG)",
       "kind": "done",
-      "currentValue": "220,4",
+      "currentValue": "220,2",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -222,756 +209,116 @@
       "hasNativeSel": false
     }
   ],
+  "presets": {
+    "active": "ASEPT BAGUSAT. 220KG",
+    "counts": {
+      "Cajas BIB": 0,
+      "bicabezal aseptico mosto blanco": 0,
+      "mosto blanco": 0,
+      "bicabezal mosto 280kg": 42,
+      "ASEPT BAGUSAT. 220KG": 42,
+      "PET aloe vera 0,5 l": 40
+    },
+    "activeKeys": 42,
+    "activeSample": {
+      "ACCESORIOS :: ARO": "SI",
+      "ACCESORIOS :: PRECINTO": "NUMERADO",
+      "ACCESORIOS :: TAPA": "METÁLICA",
+      "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...)": "OK",
+      "CONTROL DE INICIO :: CONTROL DE ETIQUETADO INICIAL": "OK",
+      "CONTROL DE INICIO :: CONTROL DE MATERIAL DE ENVASADO": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO MALLA": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO METALICO": "OK",
+      "CONTROL DE INICIO :: LIMPIEZA DE EQUIPOS/UTENSILIOS": "OK",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO MALLA (MICRAS)": "400",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO METALICO PASTER 2 (MICRAS)": "0,5",
+      "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION CABEZAL DE LLENADO": "95",
+      "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION PASTER 2": "85",
+      "CONTROL DE INICIO :: TEST DE RECIRCULACION CABEZAL DE LLENADO": "OK",
+      "CONTROL DE INICIO :: TEST DE RECIRCULACION DEL PASTER 2": "OK",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA CALIENTE (212905)": "2,5",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA DE ENFRIAMIENTO (212908)": "3,8",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA GLICOLADA (212903)": "2,8",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION ENTRADA PRODUCTO (212904-PT-01)": "1,6",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION SALIDA PRODUCTO PASTEURIZADO (212902)": "1,7",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MANOMETROS (5)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MIRILLAS CABEZAL A (2)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MIRILLAS CABEZAL B (2)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: PANTALLAS (2)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: TABLET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: TERMOMETRO (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: CAUDALIMETRO (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: MANOMETRO HOMOGENEIZADOR (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: MANOMETROS PASTEURIZADOR (9)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: MIRILLAS (5)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: TERMOMETROS (2)": "OK",
+      "DATOS GENERALES :: ALERGENO": "No",
+      "DATOS GENERALES :: Nº DEP. ORIGEN": "DEP 2 SM2",
+      "DATOS GENERALES :: PESO BRUTO (INCLUYE TARA DE ENVASE)": "233",
+      "DATOS GENERALES :: PESO NETO": "220",
+      "DATOS GENERALES :: PRODUCTO": "01301002404704B ZUMO LIMON ECOLOGICO <2% PULPA ASEPT. BD CONICO NT 220KG 4 UDS MR 114X114X14",
+      "ENVASE PRIMARIO :: ARTICULO ENVASE PRIMARIO": "BOL0002 BOLSA ASEPTICA 55 Gg",
+      "ENVASE PRIMARIO :: LOTE RVB": "26111901",
+      "ENVASE SECUNDARIO :: ARTICULO ENVASE SECUNDARIO": "BOL0004 BOLSA VERDE 200 Gg 97x175",
+      "ENVASE SECUNDARIO :: LOTE RVB": "26101901"
+    }
+  },
+  "envSession": {
+    "key": "2026-12-17|ASEPT BAGUSAT. 220KG|1|32|bi",
+    "nextIdx": 1,
+    "lastEv": 1,
+    "lastSec": 54300
+  },
+  "envConfig": {
+    "base": "bidones",
+    "t1": "15:05",
+    "t2": "19:53",
+    "e1": "1",
+    "e2": "32",
+    "m": "bi",
+    "peso": "220.1",
+    "p": {
+      "pesoVer": "OK",
+      "caudal": "8500",
+      "tt02": "90±0.8",
+      "tt06": "17±1.2",
+      "tcab": "100.4±0.3",
+      "pt0101": "",
+      "pulsos": "",
+      "cabezal": "ALT"
+    },
+    "f": {}
+  },
+  "envJumpMin": 15,
+  "envAutoNow": true,
+  "limpiezaKeys": 0,
+  "lastRun": {
+    "kind": "envasado-siguientes-dos",
+    "at": "2026-12-17T18:53:10.606Z",
+    "failsCount": 0,
+    "fails": [],
+    "info": {
+      "hechos": 1,
+      "ultimoEnvase": 1,
+      "ultimaHora": "15:05",
+      "parado": false,
+      "completado": false
+    }
+  },
+  "repo": {
+    "name": "akramjabbari95-afk/solved",
+    "branch": "main"
+  },
   "recentLogs": [
     {
-      "t": "15:12:35",
+      "t": "19:52:58",
       "level": "ok",
-      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
+      "msg": "💾 Envase #1 guardado"
     },
     {
-      "t": "15:12:35",
+      "t": "19:53:10",
       "level": "ok",
-      "msg": "✅ [25/42] 10. Controles: 8 datos grabados"
-    },
-    {
-      "t": "15:12:36",
-      "level": "info",
-      "msg": "➡️ Entrando en [26/42] 10. Controles"
-    },
-    {
-      "t": "15:12:37",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
-    },
-    {
-      "t": "15:12:37",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
-    },
-    {
-      "t": "15:12:37",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
-    },
-    {
-      "t": "15:12:37",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
-    },
-    {
-      "t": "15:12:37",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
-    },
-    {
-      "t": "15:12:37",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
-    },
-    {
-      "t": "15:12:37",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
-    },
-    {
-      "t": "15:12:37",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
-    },
-    {
-      "t": "15:12:37",
-      "level": "ok",
-      "msg": "✅ [26/42] 10. Controles: 8 datos grabados"
-    },
-    {
-      "t": "15:12:38",
-      "level": "info",
-      "msg": "➡️ Entrando en [27/42] 10. Controles"
-    },
-    {
-      "t": "15:12:39",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
-    },
-    {
-      "t": "15:12:39",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
-    },
-    {
-      "t": "15:12:39",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
-    },
-    {
-      "t": "15:12:39",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
-    },
-    {
-      "t": "15:12:39",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
-    },
-    {
-      "t": "15:12:39",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
-    },
-    {
-      "t": "15:12:39",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
-    },
-    {
-      "t": "15:12:39",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
-    },
-    {
-      "t": "15:12:39",
-      "level": "ok",
-      "msg": "✅ [27/42] 10. Controles: 8 datos grabados"
-    },
-    {
-      "t": "15:12:40",
-      "level": "info",
-      "msg": "➡️ Entrando en [28/42] 10. Controles"
-    },
-    {
-      "t": "15:12:41",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
-    },
-    {
-      "t": "15:12:41",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
-    },
-    {
-      "t": "15:12:41",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
-    },
-    {
-      "t": "15:12:41",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
-    },
-    {
-      "t": "15:12:41",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
-    },
-    {
-      "t": "15:12:41",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
-    },
-    {
-      "t": "15:12:41",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
-    },
-    {
-      "t": "15:12:41",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
-    },
-    {
-      "t": "15:12:41",
-      "level": "ok",
-      "msg": "✅ [28/42] 10. Controles: 8 datos grabados"
-    },
-    {
-      "t": "15:12:42",
-      "level": "info",
-      "msg": "➡️ Entrando en [29/42] 10. Controles"
-    },
-    {
-      "t": "15:12:43",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
-    },
-    {
-      "t": "15:12:43",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
-    },
-    {
-      "t": "15:12:43",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
-    },
-    {
-      "t": "15:12:43",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
-    },
-    {
-      "t": "15:12:43",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
-    },
-    {
-      "t": "15:12:43",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
-    },
-    {
-      "t": "15:12:43",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
-    },
-    {
-      "t": "15:12:43",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
-    },
-    {
-      "t": "15:12:43",
-      "level": "ok",
-      "msg": "✅ [29/42] 10. Controles: 8 datos grabados"
-    },
-    {
-      "t": "15:12:44",
-      "level": "info",
-      "msg": "➡️ Entrando en [30/42] 10. Controles"
-    },
-    {
-      "t": "15:12:45",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
-    },
-    {
-      "t": "15:12:45",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
-    },
-    {
-      "t": "15:12:45",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
-    },
-    {
-      "t": "15:12:45",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
-    },
-    {
-      "t": "15:12:45",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
-    },
-    {
-      "t": "15:12:45",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
-    },
-    {
-      "t": "15:12:45",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
-    },
-    {
-      "t": "15:12:45",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
-    },
-    {
-      "t": "15:12:45",
-      "level": "ok",
-      "msg": "✅ [30/42] 10. Controles: 8 datos grabados"
-    },
-    {
-      "t": "15:12:46",
-      "level": "info",
-      "msg": "➡️ Entrando en [31/42] 10. Controles"
-    },
-    {
-      "t": "15:12:47",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
-    },
-    {
-      "t": "15:12:47",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
-    },
-    {
-      "t": "15:12:47",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
-    },
-    {
-      "t": "15:12:47",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
-    },
-    {
-      "t": "15:12:47",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
-    },
-    {
-      "t": "15:12:47",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
-    },
-    {
-      "t": "15:12:47",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
-    },
-    {
-      "t": "15:12:47",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
-    },
-    {
-      "t": "15:12:47",
-      "level": "ok",
-      "msg": "✅ [31/42] 10. Controles: 8 datos grabados"
-    },
-    {
-      "t": "15:12:48",
-      "level": "info",
-      "msg": "➡️ Entrando en [32/42] 10. Controles"
-    },
-    {
-      "t": "15:12:49",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
-    },
-    {
-      "t": "15:12:49",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
-    },
-    {
-      "t": "15:12:49",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
-    },
-    {
-      "t": "15:12:49",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
-    },
-    {
-      "t": "15:12:49",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
-    },
-    {
-      "t": "15:12:49",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
-    },
-    {
-      "t": "15:12:49",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
-    },
-    {
-      "t": "15:12:49",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
-    },
-    {
-      "t": "15:12:49",
-      "level": "ok",
-      "msg": "✅ [32/42] 10. Controles: 8 datos grabados"
-    },
-    {
-      "t": "15:12:51",
-      "level": "info",
-      "msg": "➡️ Entrando en [33/42] 10. Controles"
-    },
-    {
-      "t": "15:12:52",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
-    },
-    {
-      "t": "15:12:52",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
-    },
-    {
-      "t": "15:12:52",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
-    },
-    {
-      "t": "15:12:52",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
-    },
-    {
-      "t": "15:12:52",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
-    },
-    {
-      "t": "15:12:52",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
-    },
-    {
-      "t": "15:12:52",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
-    },
-    {
-      "t": "15:12:52",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
-    },
-    {
-      "t": "15:12:52",
-      "level": "ok",
-      "msg": "✅ [33/42] 10. Controles: 8 datos grabados"
-    },
-    {
-      "t": "15:12:53",
-      "level": "info",
-      "msg": "➡️ Entrando en [34/42] 10. Controles"
-    },
-    {
-      "t": "15:12:54",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
-    },
-    {
-      "t": "15:12:54",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
-    },
-    {
-      "t": "15:12:54",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
-    },
-    {
-      "t": "15:12:54",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
-    },
-    {
-      "t": "15:12:54",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
-    },
-    {
-      "t": "15:12:54",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
-    },
-    {
-      "t": "15:12:54",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
-    },
-    {
-      "t": "15:12:54",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
-    },
-    {
-      "t": "15:12:54",
-      "level": "ok",
-      "msg": "✅ [34/42] 10. Controles: 8 datos grabados"
-    },
-    {
-      "t": "15:12:55",
-      "level": "info",
-      "msg": "➡️ Entrando en [35/42] 11. Controles"
-    },
-    {
-      "t": "15:12:56",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] ZONAS (done) = \"BTD, LLENADORA BIB, PASTER 2\""
-    },
-    {
-      "t": "15:12:56",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TIPO (done) = \"LIMPIEZA SOSA\""
-    },
-    {
-      "t": "15:12:56",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CONDUCTIVIDAD SOSA (MS) (SOLO PARA LIMPIEZA SOSA) (done) = \"145\""
-    },
-    {
-      "t": "15:12:56",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA SOSA (ºC) (SOLO PARA LIMPIEZA SOSA) (done) = \"45\""
-    },
-    {
-      "t": "15:12:56",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] POST ALERGENO (done) = \"NO\""
-    },
-    {
-      "t": "15:12:56",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] PH AGUA DE ENJUAGUE (SOLO PARA LIMPIEZA SOSA) (done) = \"OK\""
-    },
-    {
-      "t": "15:12:56",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] ANALISIS DE SO2 EN AGUA DE ENJUAGUE (PPM) (LABORATORIO) (SOLO PARA LIMPIEZAS POST ALERGENO) (done) = \"N/A\""
-    },
-    {
-      "t": "15:12:56",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] ANALISTA LABORATORIO (done) = \"Julieta\""
-    },
-    {
-      "t": "15:12:56",
-      "level": "ok",
-      "msg": "✅ [35/42] 11. Controles: 8 datos grabados"
-    },
-    {
-      "t": "15:12:57",
-      "level": "info",
-      "msg": "➡️ Entrando en [36/42] 15. Controles"
-    },
-    {
-      "t": "15:12:58",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] FABRICACION TURNO 1 (done) = \"360\""
-    },
-    {
-      "t": "15:12:58",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] FABRICACION TURNO 2 (done) = \"91\""
-    },
-    {
-      "t": "15:12:58",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] FABRICACION TURNO 3 (done) = \"0\""
-    },
-    {
-      "t": "15:12:58",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] ESTADO FINAL DEL FILTRO MALLA (done) = \"OK\""
-    },
-    {
-      "t": "15:12:58",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] ESTADO FINAL DEL FILTRO METALICO (done) = \"OK\""
-    },
-    {
-      "t": "15:12:58",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CONTROL DE ETIQUETADO FINAL (done) = \"OK\""
-    },
-    {
-      "t": "15:12:58",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CANTIDAD PRODUCTO ENVASADO (UNIDADES) (done) = \"451\""
-    },
-    {
-      "t": "15:12:58",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] MERMAS MATERIAL AUXILIAR - ENVASE PRIMARIO (UNIDADES) (done) = \"3\""
-    },
-    {
-      "t": "15:12:58",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] MERMAS MATERIAL AUXILIAR - ENVASE SECUNDARIO (UNIDADES) (done) = \"1\""
-    },
-    {
-      "t": "15:12:58",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] MERMAS MATERIAL AUXILIAR - ENVASE TERCIARIO (UNIDADES) (done) = \"0\""
-    },
-    {
-      "t": "15:12:58",
-      "level": "ok",
-      "msg": "✅ [36/42] 15. Controles: 10 datos grabados"
-    },
-    {
-      "t": "15:12:59",
-      "level": "info",
-      "msg": "➡️ Entrando en [37/42] 17. Controles"
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TAMANO DEL FILTRO MALLA (MICRAS) (done) = \"400\""
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] ESTADO INICIAL DEL FILTRO MALLA (done) = \"OK\""
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TAMANO DEL FILTRO METALICO PASTER 2 (MICRAS) (done) = \"0,5\""
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] ESTADO INICIAL DEL FILTRO METALICO (done) = \"OK\""
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEST DE RECIRCULACION DEL PASTER 2 (done) = \"OK\""
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA DE RECIRCULACION PASTER 2 (done) = \"90\""
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEST DE RECIRCULACION CABEZAL DE LLENADO (done) = \"OK\""
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TEMPERATURA DE RECIRCULACION CABEZAL DE LLENADO (done) = \"100\""
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] LIMPIEZA DE EQUIPOS/UTENSILIOS (done) = \"OK\""
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CONTROL DE MATERIAL DE ENVASADO (done) = \"OK\""
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] CONTROL DE ETIQUETADO INICIAL (done) = \"OK\""
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...) (done) = \"OK\""
-    },
-    {
-      "t": "15:13:00",
-      "level": "ok",
-      "msg": "✅ [37/42] 17. Controles: 12 datos grabados"
-    },
-    {
-      "t": "15:13:01",
-      "level": "info",
-      "msg": "➡️ Entrando en [38/42] 25. CONTROL FINAL"
-    },
-    {
-      "t": "15:13:02",
-      "level": "ok",
-      "msg": "⏺️ [CONTROL FINAL] FABRICACION TURNO 1 (done) = \"360\""
-    },
-    {
-      "t": "15:13:02",
-      "level": "ok",
-      "msg": "⏺️ [CONTROL FINAL] FABRICACION TURNO 2 (done) = \"91\""
-    },
-    {
-      "t": "15:13:02",
-      "level": "ok",
-      "msg": "⏺️ [CONTROL FINAL] FABRICACION TURNO 3 (done) = \"0\""
-    },
-    {
-      "t": "15:13:02",
-      "level": "ok",
-      "msg": "⏺️ [CONTROL FINAL] ESTADO FINAL DEL FILTRO MALLA (done) = \"OK\""
-    },
-    {
-      "t": "15:13:02",
-      "level": "ok",
-      "msg": "⏺️ [CONTROL FINAL] ESTADO FINAL DEL FILTRO METALICO (done) = \"OK\""
-    },
-    {
-      "t": "15:13:02",
-      "level": "ok",
-      "msg": "⏺️ [CONTROL FINAL] CONTROL DE ETIQUETADO FINAL (done) = \"OK\""
-    },
-    {
-      "t": "15:13:02",
-      "level": "ok",
-      "msg": "⏺️ [CONTROL FINAL] CANTIDAD PRODUCTO ENVASADO (UNIDADES) (done) = \"451\""
-    },
-    {
-      "t": "15:13:02",
-      "level": "ok",
-      "msg": "⏺️ [CONTROL FINAL] MERMAS MATERIAL AUXILIAR - ENVASE PRIMARIO (UNIDADES) (done) = \"3\""
-    },
-    {
-      "t": "15:13:02",
-      "level": "ok",
-      "msg": "⏺️ [CONTROL FINAL] MERMAS MATERIAL AUXILIAR - ENVASE SECUNDARIO (UNIDADES) (done) = \"1\""
-    },
-    {
-      "t": "15:13:02",
-      "level": "ok",
-      "msg": "⏺️ [CONTROL FINAL] MERMAS MATERIAL AUXILIAR - ENVASE TERCIARIO (UNIDADES) (done) = \"0\""
-    },
-    {
-      "t": "15:13:02",
-      "level": "ok",
-      "msg": "✅ [38/42] 25. CONTROL FINAL: 10 datos grabados"
-    },
-    {
-      "t": "15:13:03",
-      "level": "info",
-      "msg": "➡️ Entrando en [39/42] 26. INCIDENCIAS"
-    },
-    {
-      "t": "15:13:04",
-      "level": "ok",
-      "msg": "⏺️ [INCIDENCIAS] DESCRIPCION (done) = \"N/A\""
-    },
-    {
-      "t": "15:13:04",
-      "level": "ok",
-      "msg": "✅ [39/42] 26. INCIDENCIAS: 1 datos grabados"
-    },
-    {
-      "t": "15:13:05",
-      "level": "info",
-      "msg": "➡️ Entrando en [40/42] 27. LIMPIEZAS DE LINEA"
-    },
-    {
-      "t": "15:13:06",
-      "level": "ok",
-      "msg": "✅ [40/42] 27. LIMPIEZAS DE LINEA: 8 datos grabados"
-    },
-    {
-      "t": "15:13:07",
-      "level": "info",
-      "msg": "➡️ Entrando en [41/42] 28. LIMPIEZAS DE ÁREA"
-    },
-    {
-      "t": "15:13:08",
-      "level": "ok",
-      "msg": "✅ [41/42] 28. LIMPIEZAS DE ÁREA: 2 datos grabados"
-    },
-    {
-      "t": "15:13:09",
-      "level": "info",
-      "msg": "➡️ Entrando en [42/42] 29. NOMBRE RESPONSABLE DE TURNO"
-    },
-    {
-      "t": "15:13:10",
-      "level": "ok",
-      "msg": "✅ [42/42] 29. NOMBRE RESPONSABLE DE TURNO: 0 datos grabados"
-    },
-    {
-      "t": "15:13:11",
-      "level": "ok",
-      "msg": "=== FIN AUTO: 42/42 secciones, 250 ops, 0 avisos ==="
+      "msg": "✅ Siguientes dos completado (último: #1 a las 15:05). Restantes: 7"
     }
   ]
 }
