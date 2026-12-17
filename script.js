@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v5.8)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v5.9)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '5.8';
+  const VERSION = '5.9';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -42,6 +42,7 @@
   // --- Sistema de Log y Diagnóstico en memoria ---
   const diagLogs = [];
   let lastDiagSnapshot = null;
+  let lastRunInfo = null;
   let logBoxEl = null;
   const addLog = (level, msg, data = null) => {
     const t = new Date().toTimeString().slice(0, 8);
@@ -53,6 +54,17 @@
       logBoxEl.textContent = diagLogs.slice(-100).map(e => `[${e.t}] ${e.msg}`).join('\n');
       logBoxEl.scrollTop = logBoxEl.scrollHeight;
     }
+  };
+
+  // Guarda un resumen de la ultima tanda (grabar / rellenar / envasado / cierre) para el diagnostico
+  const setLastRun = (kind, fails, info = null) => {
+    lastRunInfo = {
+      kind,
+      at: new Date().toISOString(),
+      failsCount: (fails || []).length,
+      fails: (fails || []).slice(0, 40),
+      info: info || null
+    };
   };
 
   const makeDailyLote = (isoDate, seq = '01') => {
@@ -1592,6 +1604,31 @@
       sectionsIndex,
       cardsCount: cards.length,
       cards,
+      presets: (() => {
+        try {
+          const all = {};
+          for (const nm of Object.keys(cfg.presets || {})) all[nm] = Object.keys(cfg.presets[nm] || {}).length;
+          const act = getActivePresetData();
+          const keys = Object.keys(act).sort();
+          const sample = {};
+          for (const k of keys.slice(0, 40)) sample[k] = act[k];
+          return { active: cfg.activePreset, counts: all, activeKeys: keys.length, activeSample: sample };
+        } catch (x) { return null; }
+      })(),
+      envSession: cfg.envSession || null,
+      envConfig: (() => {
+        try {
+          const e = getPresetEnv();
+          return { base: e.base, t1: e.t1, t2: e.t2, e1: e.e1, e2: e.e2, m: e.m, peso: e.peso, p: e.p, f: e.f };
+        } catch (x) { return null; }
+      })(),
+      envJumpMin: cfg.envJumpMin,
+      envAutoNow: cfg.envAutoNow,
+      limpiezaKeys: Object.keys((cfg.cierre && cfg.cierre.limpiezaMem) || {}).length,
+      lastRun: lastRunInfo,
+      repo: (() => {
+        try { return { name: ghCfg.repo || '', branch: ghCfg.branch || '' }; } catch (x) { return null; }
+      })(),
       recentLogs: diagLogs.slice(-150)
     };
     addLog('ok', `📸 Diagnóstico generado: ${sectionsIndex.length} secciones en lista, ${cards.length} tarjetas visibles.`);
@@ -1754,13 +1791,24 @@
     return { uploadedPhotos };
   };
 
+  const diagStamp = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${Z(d.getMonth() + 1)}-${Z(d.getDate())}_${Z(d.getHours())}${Z(d.getMinutes())}`;
+  };
+
+  // Sube el diagnostico con nombre fechado (historico) y ademas actualiza diagnostico_ultimo.json
   const syncPushLogToGitHub = async (statusFn) => {
     await ghTest(true);
-    const snap = lastDiagSnapshot || buildDiagnosticSnapshot();
-    if (statusFn) statusFn('Subiendo logs/diagnostico_ultimo.json...');
-    await ghPutFile('logs/diagnostico_ultimo.json', strToB64(J.stringify(snap, null, 2)), `Log diagnóstico v${VERSION}`);
-    addLog('ok', '☁️ Subido logs/diagnostico_ultimo.json a GitHub');
-    return snap;
+    const snap = buildDiagnosticSnapshot();
+    const txt = J.stringify(snap, null, 2);
+    const stamp = diagStamp();
+    const path = `logs/diagnostico_${stamp}.json`;
+    if (statusFn) statusFn('Subiendo ' + path + '...');
+    await ghPutFile(path, strToB64(txt), `Diagnóstico v${VERSION} ${stamp}`);
+    if (statusFn) statusFn('Actualizando logs/diagnostico_ultimo.json...');
+    await ghPutFile('logs/diagnostico_ultimo.json', strToB64(txt), `Diagnóstico v${VERSION} (último)`);
+    addLog('ok', '☁️ Subido ' + path);
+    return { snap, path, stamp, sizeKB: M.round(txt.length / 1024) };
   };
 
   const syncPushScriptToGitHub = async (file, statusFn) => {
@@ -2137,6 +2185,7 @@
           try { res = await runBatchSections(mode, t => { liveTxt.textContent = t; }); }
           catch (e) { addLog('err', 'EXCEPCIÓN: ' + e.message); alert('ERR: ' + e.message); }
           finally { forcedSec = ''; tabsBar.style.display = 'flex'; await render(); }
+          setLastRun(mode === 'record' ? 'grabar-todo' : 'rellenar-todo', res.failedAll, { secciones: res.sections, ops: res.n, parado: !!stopFlag });
           const warn = res.failedAll.length ? `\n\n⚠️ Revisa a mano (detalle en 🔍Log):\n- ${res.failedAll.slice(0, 15).join('\n- ')}` : '';
           if (stopFlag) alert((mode === 'record' ? 'Grabación' : 'Rellenado') + ' detenido.' + warn);
           else if (mode === 'record') alert(`✅ Grabación automática terminada: ${res.sections} secciones, ${res.n} datos en "${cfg.activePreset}".` + warn);
@@ -2535,6 +2584,7 @@
           await render();
         }
 
+        setLastRun(semiTwo ? 'envasado-siguientes-dos' : 'envasado-todo', [...new Set(failedEnv)], { hechos: doneCount, ultimoEnvase: lastDoneEv, ultimaHora: fromSec(lastDoneSec), parado: !!stopFlag, completado: completedAll });
         if (failedEnv.length) alert('⚠️ Revisa:\n- ' + [...new Set(failedEnv)].join('\n- '));
         else if (doneCount > 0 && !stopFlag) {
           const left = sq.length - (cfg.envSession ? cfg.envSession.nextIdx : sq.length);
@@ -2697,6 +2747,7 @@
         try { res = await runCierreSections(mode, t => { liveTxt.textContent = t; }); }
         catch (e) { alert('ERR: ' + e.message); }
         finally { forcedSec = ''; tabsBar.style.display = 'flex'; await render(); }
+        setLastRun('cierre-' + mode, res.failedAll, { secciones: res.n, parado: !!stopFlag });
         const warn = res.failedAll.length ? `\n\n⚠️ Revisa:\n- ${res.failedAll.join('\n- ')}` : '';
         if (!stopFlag) alert(`✅ Completado (${res.n} sección/es).` + warn);
       };
@@ -2838,13 +2889,24 @@
           statusLog.textContent = `✅ Escaneado: ${snap.sectionsIndex.length} secciones en lista, ${snap.cardsCount} tarjetas en pantalla.`;
         }, 'flex:1')),
         ROW(
-          BTN('☁️ Subir Log a GitHub', '#7c3aed', async () => {
+          BTN('📤 Diagnóstico para Claude', '#7c3aed', async () => {
             statusLog.style.color = '#0369a1';
-            statusLog.textContent = 'Subiendo logs/diagnostico_ultimo.json...';
+            statusLog.textContent = 'Generando y subiendo diagnóstico...';
             try {
-              await syncPushLogToGitHub(t => { statusLog.textContent = t; });
+              const res = await syncPushLogToGitHub(t => { statusLog.textContent = t; });
+              const repoName = (ghCfg.repo || 'akramjabbari95-afk/solved');
+              const frase = `Claude: mira ${res.path} en el repo ${repoName} (rama ${ghCfg.branch || 'main'}).`;
+              let copiado = true;
+              try { await navigator.clipboard.writeText(frase); }
+              catch (e2) {
+                try {
+                  const ta = E('textarea'); ta.value = frase; D.body.append(ta); ta.select(); D.execCommand('copy'); ta.remove();
+                } catch (e3) { copiado = false; }
+              }
               statusLog.style.color = '#15803d';
-              statusLog.textContent = '✅ Subido a logs/diagnostico_ultimo.json en GitHub.';
+              statusLog.textContent = copiado
+                ? `✅ Subido ${res.path} (${res.sizeKB} KB). Frase copiada: pégala en el chat de Claude.`
+                : `✅ Subido ${res.path} (${res.sizeKB} KB). Dile a Claude que mire ese archivo.`;
             } catch (e) {
               statusLog.style.color = '#dc2626';
               statusLog.textContent = '❌ ' + e.message;
