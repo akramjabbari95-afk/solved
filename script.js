@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.2)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.3)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '6.2';
+  const VERSION = '6.3';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1527,18 +1527,32 @@
 
       if (/OPERARIO/.test(lU)) {
         await applyValueToCard(c, opVal(), failed);
-      } else if (/TURNO\s*1\b/.test(lU) && cData.t1) {
-        await applyValueToCard(c, cData.t1, failed);
-      } else if (/TURNO\s*2\b/.test(lU) && cData.t2) {
-        await applyValueToCard(c, cData.t2, failed);
-      } else if (/TURNO\s*3\b/.test(lU) && cData.t3) {
-        await applyValueToCard(c, cData.t3, failed);
+      } else if (/TURNO\s*([123])\b/.test(lU)) {
+        // El turno con cantidad lleva nombre + cantidad; los otros dos quedan a 0
+        const nT = lU.match(/TURNO\s*([123])\b/)[1];
+        const cant = String((nT === '1' ? cData.t1 : nT === '2' ? cData.t2 : cData.t3) || '').trim();
+        const nom = String(cData.nombreTurno || '').trim();
+        const txt = cant ? (nom ? nom + ' ' + cant : cant) : '0';
+        if (c.textInputs[0]) setVal(c.textInputs[0], txt);
+        else await applyValueToCard(c, txt, failed);
       } else if (/HORA\s*(DE\s*)?FIN/.test(lU) && hFin) {
-        if (c.textInputs[0]) setDateTime(c.textInputs[0], cfg.date, hFin, c.label);
+        // Puede tener dos casillas (fecha y hora): rellenar las dos, no solo la primera
+        const insFin = c.textInputs || [];
+        if (!insFin.length) failed.push(c.label + ' (no encontré dónde poner la hora fin)');
+        insFin.forEach(p => {
+          if (p.type === 'date') setVal(p, cfg.date);
+          else if (p.type === 'datetime-local') setVal(p, cfg.date + 'T' + hFin);
+          else if (p.type === 'time') setVal(p, hFin);
+          else setDateTime(p, cfg.date, hFin, c.label);
+        });
       } else if (/CANTIDAD.*ENVASAD|TOTAL.*ENVASAD/.test(lU) && totCant) {
         await applyValueToCard(c, totCant, failed);
       } else if (/MERMA/.test(lU)) {
-        const mVal = /1/.test(lU) ? (cData.merma1 || '0') : /2/.test(lU) ? (cData.merma2 || '0') : /3/.test(lU) ? (cData.merma3 || '0') : '0';
+        // Las etiquetas reales dicen PRIMARIO / SECUNDARIO / TERCIARIO, no 1 / 2 / 3
+        const mVal = (/PRIMARIO/.test(lU) || /\b1\b/.test(lU)) ? (cData.merma1 || '0')
+          : (/SECUNDARIO/.test(lU) || /\b2\b/.test(lU)) ? (cData.merma2 || '0')
+          : (/TERCIARIO/.test(lU) || /\b3\b/.test(lU)) ? (cData.merma3 || '0')
+          : '0';
         await applyValueToCard(c, mVal, failed);
       } else if (c.kind === 'chip') {
         if (!clickChipSafe(c.chips, 'OK')) failed.push(c.label);
@@ -2926,12 +2940,17 @@
       const respI = INP('text', c.responsable || '', 'Opcional (vacío = no tocar)');
       respI.oninput = respI.onchange = () => { c.responsable = respI.value.trim(); sv(); };
 
+      const nomI = INP('text', c.nombreTurno || '', 'Ej: AKRAM', 'text-transform:uppercase;font-weight:bold');
+      nomI.oninput = nomI.onchange = () => { c.nombreTurno = nomI.value.trim().toUpperCase(); sv(); };
+
       const boxEnd = E('div', '', 'border:1.5px solid #0284c7;border-radius:8px;padding:7px;margin-bottom:6px;background:#f0f9ff');
       boxEnd.append(
-        E('div', 'Control Final (suma turnos, OKs, mermas=0 y fotos filtros)', 'font-weight:800;font-size:12px;color:#0369a1;margin-bottom:4px'),
-        ROW(E('span', 'Turnos 1/2/3:', LB), t1I, t2I, t3I),
+        E('div', 'Control Final (suma turnos, OKs, mermas y fotos filtros)', 'font-weight:800;font-size:12px;color:#0369a1;margin-bottom:4px'),
+        ROW(E('span', 'Nombre turno:', LB), nomI),
+        ROW(E('span', 'Cant. turno 1/2/3:', LB), t1I, t2I, t3I),
+        E('div', 'El turno que rellenes sale como "NOMBRE cantidad"; los otros dos se ponen a 0.', 'font-size:11px;color:#475569;margin:2px 0 4px 0'),
         ROW(E('span', 'Total / Hora fin:', LB), totI, hFinI),
-        ROW(E('span', 'Mermas 1/2/3:', LB), m1I, m2I, m3I),
+        ROW(E('span', 'Mermas P/S/T:', LB), m1I, m2I, m3I),
         ROW(E('span', 'Resp. turno:', LB), respI)
       );
       body.append(boxEnd);
