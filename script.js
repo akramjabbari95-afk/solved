@@ -1,9 +1,10 @@
 // ============================================================================
-// AUTO SOLVED 003-n — TURNO COMPLETO + GITHUB SYNC PLUG & PLAY (v5.3)
-// Cargar este archivo en el "Gestor Scripts Solved" (Solved Hub)
+// AUTO SOLVED — MOTOR GENÉRICO AUTO-RECORRIDO + GITHUB SYNC + LOG (v5.4)
+// Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
+  const VERSION = '5.4';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -36,6 +37,22 @@
   const iconText = b => QA('mat-icon, .material-icons, .material-icons-outlined, .material-symbols-outlined', b).map(T).join(' ').toLowerCase() + ' ' +
     QA('[data-mat-icon-name], [fonticon], [svgicon]', b).map(x => (x.getAttribute('data-mat-icon-name') || x.getAttribute('fonticon') || x.getAttribute('svgicon') || '')).join(' ').toLowerCase();
   const attrText = b => ['aria-label', 'title', 'mattooltip', 'ng-reflect-message'].map(a => b.getAttribute(a) || '').join(' ').toLowerCase();
+
+  // --- Sistema de Log y Diagnóstico en memoria ---
+  const diagLogs = [];
+  let lastDiagSnapshot = null;
+  let logBoxEl = null;
+  const addLog = (level, msg, data = null) => {
+    const t = new Date().toTimeString().slice(0, 8);
+    const entry = { t, level, msg };
+    if (data !== null && data !== undefined) entry.data = data;
+    diagLogs.push(entry);
+    if (diagLogs.length > 500) diagLogs.shift();
+    if (logBoxEl && logBoxEl.isConnected) {
+      logBoxEl.textContent = diagLogs.slice(-100).map(e => `[${e.t}] ${e.msg}`).join('\n');
+      logBoxEl.scrollTop = logBoxEl.scrollHeight;
+    }
+  };
 
   const makeDailyLote = (isoDate, seq = '01') => {
     const d = isoDate || TODAY();
@@ -126,13 +143,13 @@
   // =========================================================================
   const DB_NAME = 'sv003_random_photos_v3', STORE = 'pools';
   const PHOTO_SLOTS = [
-    { id: 'primario', label: '5. Envase Primario (Etiqueta proveedor)' },
-    { id: 'secundario', label: '6. Envase Secundario (Etiqueta proveedor)' },
-    { id: 'terciario', label: '7. Envase Terciario (Etiqueta proveedor)' },
-    { id: 'inicio_malla', label: '9. Control Inicio — Filtro de malla' },
-    { id: 'inicio_metal', label: '9. Control Inicio — Filtro metálico' },
-    { id: 'final_malla', label: '29. Control Final — Filtro de malla' },
-    { id: 'final_metal', label: '29. Control Final — Filtro metálico' }
+    { id: 'primario', label: 'Envase Primario (Etiqueta proveedor)' },
+    { id: 'secundario', label: 'Envase Secundario (Etiqueta proveedor)' },
+    { id: 'terciario', label: 'Envase Terciario (Etiqueta proveedor)' },
+    { id: 'inicio_malla', label: 'Control Inicio — Filtro de malla' },
+    { id: 'inicio_metal', label: 'Control Inicio — Filtro metálico' },
+    { id: 'final_malla', label: 'Control Final — Filtro de malla' },
+    { id: 'final_metal', label: 'Control Final — Filtro metálico' }
   ];
 
   let dbP = null;
@@ -285,7 +302,7 @@
   };
 
   // =========================================================================
-  // ESTADO Y PRESETS PERSISTENTES EN LOCALSTORAGE
+  // ESTADO Y PRESETS PERSISTENTES EN LOCALSTORAGE (100% COMPATIBLE CON v5.3)
   // =========================================================================
   const CFG_KEY = 'sv003_cfg_v4';
   let OLD_CFG = null;
@@ -322,6 +339,7 @@
     envMode: (OLD_CFG && OLD_CFG.envMode) || 'bidones',
     env: (OLD_CFG && OLD_CFG.env) || DEFAULT_ENV,
     customEnvPresets: (OLD_CFG && OLD_CFG.customEnvPresets) || {},
+    includeCierreInBatch: false,
     cierre: {
       t1: '', t2: '', t3: '',
       horaFin: '',
@@ -344,51 +362,77 @@
   if (!cfg.customEnvPresets) cfg.customEnvPresets = {};
   if (!cfg.cierre) cfg.cierre = DEFAULT_CFG.cierre;
   if (!cfg.cierre.limpiezaMem) cfg.cierre.limpiezaMem = {};
+  if (typeof cfg.includeCierreInBatch !== 'boolean') cfg.includeCierreInBatch = false;
 
   const saveCfg = () => { try { L[CFG_KEY] = J.stringify(cfg); } catch (e) { alert('No se pudo guardar la configuración: ' + e.message); } };
   const getLote = () => (cfg.loteManual && cfg.loteManualDate === cfg.date) ? cfg.loteManual : makeDailyLote(cfg.date, cfg.loteSeq || '01');
   const getActivePresetData = () => cfg.presets[cfg.activePreset] || (cfg.presets[cfg.activePreset] = {});
 
   // =========================================================================
-  // DETECCIÓN DE CONTROLES Y SECCIONES EN SOLVED
+  // DETECCIÓN GENÉRICA DE CONTROLES Y SECCIONES EN SOLVED (CUALQUIER FORMATO)
   // =========================================================================
-  const SECTION_NAMES_RE = /^(DATOS GENERALES|CONTROL DE PRESIONES PASTER 2|CONTROL INTEGRIDAD PANELES[^0-9\n]*|ENVASE PRIMARIO|ENVASE SECUNDARIO|ENVASE TERCIARIO|ACCESORIOS|CONTROL DE INICIO|CONTROL DE ENVASADO[^0-9\n]*|CONTROL FINAL|INCIDENCIAS|LIMPIEZAS DE LINEA|LIMPIEZAS DE AREA|NOMBRE RESPONSABLE DE TURNO)/i;
+  const ENV_SEC_RE = /CONTROL\s+DE\s+ENVASADO/i;
+  const CIERRE_SEC_RE = /(CONTROL\s+FINAL|INCIDENCIAS|LIMPIEZAS\s+DE|NOMBRE\s+RESPONSABLE)/i;
+  const AUTO_INICIO_RE = /(DATOS GENERALES|PRESIONES\s+PASTER|INTEGRIDAD\s+PANELES|ENVASE\s+PRIMARIO|ENVASE\s+SECUNDARIO|ENVASE\s+TERCIARIO|ACCESORIOS|CONTROL\s+DE\s+INICIO)/i;
 
-  const cleanSectionName = (s) => U(s).replace(/^\d{1,2}\s+/, '').replace(/\s*\d+\/\d+.*$/, '').replace(/\s+ALERGENO.*$/, '').trim();
-  const cleanLabelName = (s) => U(String(s || '').split('\n')[0]).replace(/^\d{1,2}(?:\.\d{1,2})?\s+/, '').replace(/\s*\*$/, '').trim();
+  const cleanSectionName = (s) => U(s)
+    .replace(/^\d{1,3}\s+/, '')
+    .replace(/\s*(KEYBOARD_ARROW_DOWN|KEYBOARD_ARROW_UP|EXPAND_MORE|EXPAND_LESS|CHEVRON_RIGHT)\b.*$/i, '')
+    .replace(/\s*\d+\/\d+.*$/, '')
+    .replace(/\s+ALERGENO.*$/, '')
+    .replace(/\s+N[º°O.]?\s*\d+$/i, '')
+    .trim();
+
+  const cleanLabelName = (s) => U(String(s || '').split('\n')[0]).replace(/^\d{1,3}(?:\.\d{1,3})?\s+/, '').replace(/\s*\*$/, '').trim();
 
   let forcedSec = '';
 
   const getSectionHeader = () => {
-    const h1 = QA('h1').filter(e => !inPanel(e) && vis(e)).map(e => e.textContent.replace(/\s+/g, ' ').trim())
-      .find(t => t.length <= 80 && SECTION_NAMES_RE.test(t.replace(/^\d{1,2}\s+/, '')));
-    if (h1) return cleanSectionName(h1);
-    const candidates = QA('h1, h2, h3, span, div').filter(el => {
-      if (!el.offsetWidth || inPanel(el)) return false;
-      const r = el.getBoundingClientRect();
-      if (r.top < 0 || r.top > 220) return false;
-      const txt = T(el);
-      return txt.length >= 8 && txt.length <= 75 && SECTION_NAMES_RE.test(txt.replace(/^\d{1,2}\s+/, ''));
-    });
-    if (!candidates.length) return '';
-    candidates.sort((a, b) => T(a).length - T(b).length);
-    return cleanSectionName(T(candidates[0]));
+    if (forcedSec) return cleanSectionName(forcedSec);
+    // 1. Cualquier h1 visible en la vista de controles (vale para cualquier formato nuevo)
+    const h1s = QA('h1, h2').filter(e => !inPanel(e) && vis(e))
+      .map(e => ({ el: e, txt: cleanText(e), r: e.getBoundingClientRect() }))
+      .filter(x => x.r.top >= 0 && x.r.top < 240 && x.txt.length >= 3 && x.txt.length <= 100 && !/^(solved|secciones|menu)$/i.test(x.txt));
+    h1s.sort((a, b) => a.r.top - b.r.top || a.txt.length - b.txt.length);
+    if (h1s.length) return cleanSectionName(h1s[0].txt);
+    return '';
   };
 
   const CARD_SEL = 'solved-control-card-expanded, solved-control-card-collapsed';
   const cardCount = () => QA(CARD_SEL).filter(c => !inPanel(c)).length;
   const anyCards = () => cardCount() > 0;
 
-  const isDoneCollapsed = c => !!collapsedValue(c) || /check_circle|error_outline|cancel/.test(QA('mat-icon', c).map(e => e.textContent).join(' '));
+  const ICON_WORDS = /^(cancel|close|clear|search|arrow_drop_down|arrow_drop_up|expand_more|expand_less|keyboard_arrow_down|keyboard_arrow_up|chevron_right|chevron_left|check|check_circle|error_outline|add|remove|delete|edit|done|more_vert|info|help|camera_alt|photo_camera|attach_file|save|x|v|>)$/i;
+
   const collapsedValue = c => {
     const h3 = Q('h3', c);
     const sib = h3 && h3.nextElementSibling;
     const mob = Q('div[class*="md:hidden"] .truncate', c);
-    return ((sib && sib.textContent) || (mob && mob.textContent) || '').replace(/\s+/g, ' ').trim();
+    const direct = ((sib && cleanText(sib)) || (mob && cleanText(mob)) || '').trim();
+    if (direct && !ICON_WORDS.test(direct)) return direct;
+    // Fallback genérico: buscar primer texto corto de valor dentro de la tarjeta colapsada distinto del título
+    const lblU = U(h3 ? cleanText(h3) : '');
+    const cands = QA('span, p, div', c)
+      .filter(e => !e.closest('h3, mat-icon, .material-icons, button'))
+      .filter(e => [...e.children].every(ch => /^(MAT-ICON|SVG|I)$/i.test(ch.tagName)))
+      .map(cleanText)
+      .filter(t => t && t.length <= 100 && !ICON_WORDS.test(t) && U(t) !== lblU && !/^\d+\/\d+$/.test(t) && !/obligatori|requerid|modificado por/i.test(t));
+    return cands[0] || '';
   };
-  const expandAllCardsIfNeeded = async () => {
-    const pend = QA('solved-control-card-collapsed').filter(c => !inPanel(c) && !isDoneCollapsed(c));
-    for (const c of pend) { (Q('button', c) || c).click(); await W(250); }
+
+  const isDoneCollapsed = c => !!collapsedValue(c) || /check_circle|error_outline|cancel/.test(QA('mat-icon', c).map(e => e.textContent).join(' '));
+
+  // Al rellenar: solo despliega pendientes. Al grabar: despliega también las completadas cuyo valor no se lea bien colapsadas.
+  const expandAllCardsIfNeeded = async (forRecord = false) => {
+    const allCollapsed = QA('solved-control-card-collapsed').filter(c => !inPanel(c));
+    const toOpen = forRecord
+      ? allCollapsed.filter(c => !collapsedValue(c))
+      : allCollapsed.filter(c => !isDoneCollapsed(c));
+    for (const c of toOpen) {
+      if (stopFlag) break;
+      (Q('button', c) || c).click();
+      await W(240);
+    }
   };
 
   const getCards = () => {
@@ -396,32 +440,42 @@
     const nodes = QA(CARD_SEL).filter(c => !inPanel(c));
     return nodes.map(card => {
       const h3 = Q('h3', card);
-      const label = (h3 ? h3.textContent : '').replace(/\s+/g, ' ').trim();
+      const label = (h3 ? cleanText(h3) : '').replace(/\s+/g, ' ').trim();
+      const cSec = cleanSectionName(sec);
+      const cLbl = cleanLabelName(label);
+      const key = (cSec ? cSec + ' :: ' : '') + cLbl;
+
       if (card.tagName.toLowerCase() === 'solved-control-card-collapsed') {
-        const cSec0 = cleanSectionName(sec), cLbl0 = cleanLabelName(label);
-        return { card, sec: cSec0, label, cLbl: cLbl0, key: (cSec0 ? cSec0 + ' :: ' : '') + cLbl0, kind: 'done',
-          value: isDoneCollapsed(card) ? collapsedValue(card) : '', autoInput: null, chips: [], fileInput: null, matSel: null, textInputs: [] };
+        return {
+          card, sec: cSec, label, cLbl, key, kind: 'done',
+          value: isDoneCollapsed(card) ? collapsedValue(card) : '',
+          autoInput: null, chips: [], toggleBtns: [], fileInput: null, matSel: null, nativeSel: null, radios: [], checkEl: null, textInputs: []
+        };
       }
-      const autoInput = Q('[placeholder*="usc"]', card);
+
+      const autoInput = Q('[placeholder*="usc"], input[role="combobox"]', card);
       const chips = QA('button.chip', card);
+      const toggleBtns = QA('mat-button-toggle', card);
       const fileInput = Q('input[type="file"]', card) || (card.parentElement && Q('input[type="file"]', card.parentElement));
       const matSel = Q('mat-select, [role="combobox"]:not(input), [aria-haspopup="listbox"]:not(input)', card);
       const nativeSel = Q('select', card);
-      const radios = QA('[role="radio"], mat-radio-button, input[type="radio"]', card);
-      const textInputs = QA('input:not([type="file"]):not([type="hidden"]), textarea', card)
+      const radios = QA('mat-radio-button, [role="radio"], input[type="radio"]', card);
+      const checkEl = Q('mat-slide-toggle, mat-checkbox, input[type="checkbox"], [role="switch"], [role="checkbox"]', card);
+      const textInputs = QA('input:not([type="file"]):not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), textarea', card)
         .filter(i => i.id !== 'controlComment' && !/comentario/i.test(i.getAttribute('placeholder') || '') && !(i.labels && [...i.labels].some(l => /comentario/i.test(l.textContent))));
+
       let kind = 'text';
       if (fileInput) kind = 'file';
       else if (autoInput) kind = 'auto';
       else if (chips.length) kind = 'chip';
+      else if (toggleBtns.length) kind = 'togglegroup';
       else if (nativeSel) kind = 'nsel';
       else if (radios.length) kind = 'radio';
+      else if (checkEl && !textInputs.length) kind = 'checkbox';
       else if (matSel && !textInputs.length) kind = 'select';
-      else if (textInputs.some(i => i.type === 'date' || i.type === 'time' || /fecha|hora/i.test(label))) kind = 'datetime';
+      else if (textInputs.some(i => i.type === 'date' || i.type === 'time' || i.type === 'datetime-local' || /fecha|hora/i.test(label))) kind = 'datetime';
 
-      const cSec = cleanSectionName(sec);
-      const cLbl = cleanLabelName(label);
-      return { card, sec: cSec, label, cLbl, key: (cSec ? cSec + ' :: ' : '') + cLbl, kind, autoInput, chips, fileInput, matSel, nativeSel, radios, textInputs };
+      return { card, sec: cSec, label, cLbl, key, kind, autoInput, chips, toggleBtns, fileInput, matSel, nativeSel, radios, checkEl, textInputs };
     });
   };
 
@@ -442,24 +496,23 @@
   const getSelectedChipText = (chips) => {
     if (!chips || !chips.length) return '';
     for (const b of chips) {
-      if (['aria-pressed', 'aria-selected', 'aria-checked'].some(a => b.getAttribute(a) === 'true')) return T(b);
+      if (['aria-pressed', 'aria-selected', 'aria-checked'].some(a => b.getAttribute(a) === 'true')) return cleanText(b) || T(b);
     }
     const solvedHit = chips.filter(b => /(^|\s)bg-(?!transparent\b)[a-z]+-\d{2,3}(\s|$)/.test(String(b.className || '')));
-    if (solvedHit.length === 1) return T(solvedHit[0]);
+    if (solvedHit.length === 1) return cleanText(solvedHit[0]) || T(solvedHit[0]);
     if (chips.every(b => /(^|\s)bg-transparent(\s|$)/.test(String(b.className || '')))) return '';
     const clsHit = chips.filter(b => { const c = String(b.className || ''); return CLS_ON.test(c) && !CLS_OFF.test(c); });
-    if (clsHit.length === 1) return T(clsHit[0]);
+    if (clsHit.length === 1) return cleanText(clsHit[0]) || T(clsHit[0]);
     const scored = chips.map(b => {
       let s = 0;
       try { s = colorScore(getComputedStyle(b).backgroundColor); } catch (e) {}
       return { b, s };
     }).sort((x, y) => y.s - x.s);
-    if (scored.length === 1) return scored[0].s > 0.25 ? T(scored[0].b) : '';
-    if (scored[0].s - scored[1].s > 0.05) return T(scored[0].b);
+    if (scored.length === 1) return scored[0].s > 0.25 ? (cleanText(scored[0].b) || T(scored[0].b)) : '';
+    if (scored[0].s - scored[1].s > 0.05) return cleanText(scored[0].b) || T(scored[0].b);
     return '';
   };
 
-  const ICON_WORDS = /^(cancel|close|clear|search|arrow_drop_down|arrow_drop_up|expand_more|expand_less|keyboard_arrow_down|keyboard_arrow_up|check|check_circle|add|remove|delete|edit|done|more_vert|info|help|camera_alt|photo_camera|attach_file|save|x|v|>)$/i;
   const readAutoValue = (c) => {
     const iv = (c.autoInput.value || '').trim();
     if (iv) return iv;
@@ -478,46 +531,116 @@
     return pick ? cleanText(pick) : '';
   };
 
+  const readCheckState = (el) => {
+    if (!el) return null;
+    const inp = el.tagName === 'INPUT' ? el : Q('input[type="checkbox"]', el);
+    if (inp) return !!inp.checked;
+    const aria = el.getAttribute('aria-checked');
+    if (aria === 'true' || aria === 'false') return aria === 'true';
+    const b = Q('button[role="switch"], button[role="checkbox"]', el);
+    if (b && b.getAttribute('aria-checked')) return b.getAttribute('aria-checked') === 'true';
+    return /checked|selected/i.test(String(el.className || ''));
+  };
+
   const readCardCurrentValue = (c) => {
     if (c.kind === 'done') return c.value || '';
     if (c.kind === 'chip') return getSelectedChipText(c.chips);
+    if (c.kind === 'togglegroup') {
+      const on = c.toggleBtns.find(b => /checked/i.test(String(b.className || '')) || Q('button[aria-pressed="true"]', b));
+      return on ? cleanText(on) : '';
+    }
+    if (c.kind === 'radio') {
+      const on = c.radios.find(r => {
+        const inp = r.tagName === 'INPUT' ? r : Q('input[type="radio"]', r);
+        return (inp && inp.checked) || r.getAttribute('aria-checked') === 'true' || /radio-checked/i.test(String(r.className || ''));
+      });
+      return on ? (cleanText(on) || on.value || '') : '';
+    }
+    if (c.kind === 'checkbox') {
+      const st = readCheckState(c.checkEl);
+      return st === null ? '' : (st ? 'TRUE' : 'FALSE');
+    }
+    if (c.kind === 'nsel' && c.nativeSel) {
+      const opt = c.nativeSel.options[c.nativeSel.selectedIndex];
+      const txt = opt ? cleanText(opt) : '';
+      return c.nativeSel.value ? (txt || c.nativeSel.value) : '';
+    }
     if (c.kind === 'auto' && c.autoInput) return readAutoValue(c);
-    if (c.kind === 'select' && c.matSel) return cleanText(c.matSel);
+    if (c.kind === 'select' && c.matSel) {
+      const txt = cleanText(c.matSel);
+      return /^(seleccionar|elegir|select)\b/i.test(txt) ? '' : txt;
+    }
     if (c.textInputs[0]) return (c.textInputs[0].value || '').trim();
     return '';
   };
 
-  const TARGET_SECTION_RE = /(DATOS GENERALES|PRESIONES\s+PASTER|INTEGRIDAD\s+PANELES|ENVASE\s+PRIMARIO|ENVASE\s+SECUNDARIO|ENVASE\s+TERCIARIO|ACCESORIOS|CONTROL\s+DE\s+INICIO)/i;
-  const ENV_SEC_RE = /CONTROL\s+DE\s+ENVASADO/i;
+  // =========================================================================
+  // DETECTOR UNIVERSAL DE TARJETAS DE SECCIÓN EN LA VISTA ÍNDICE DE SOLVED
+  // =========================================================================
+  const extractSectionTitleFromCard = (box, fallbackIdx) => {
+    const bTxt = T(box);
+    const m = bTxt.match(/^(\d{1,3})\s+([^\n]+)/);
+    let num = fallbackIdx;
+    let rawTitle = '';
+    if (m) {
+      num = +m[1];
+      rawTitle = m[2];
+    } else {
+      const firstLine = bTxt.split('\n').map(x => x.trim()).find(x => x && !ICON_WORDS.test(x) && !/^\d+\s+Controles\b/i.test(x) && !/^\d+\/\d+$/.test(x));
+      rawTitle = firstLine || '';
+    }
+    rawTitle = rawTitle
+      .replace(/\s*(keyboard_arrow_down|keyboard_arrow_up|expand_more|expand_less|chevron_right)\b.*$/i, '')
+      .replace(/\s*\d+\/\d+.*$/i, '')
+      .replace(/\s*\d+\s+Controles.*$/i, '')
+      .trim();
+    return { num, rawTitle };
+  };
 
-  const findSectionListItems = (filterRe = TARGET_SECTION_RE, withEnv = false) => {
+  // filterRe = null -> devuelve TODAS las secciones del parte abierto (Motor Genérico)
+  const findSectionListItems = (filterRe = null, includeEnv = true) => {
     const ctrlLinks = QA('a, button, span, div').filter(el => {
       if (!el.offsetWidth || inPanel(el)) return false;
+      if (el.closest('[data-testid="add-section-btn"]')) return false;
       const txt = T(el);
-      return txt.length < 35 && /^\d+\s+Controles\b/i.test(txt);
+      return txt.length > 0 && txt.length < 40 && /^\d+\s+Controles\b/i.test(txt);
     });
     const items = [];
     const seenCards = new Set();
+    let seq = 1;
     for (const link of ctrlLinks) {
       let box = link.parentElement;
-      for (let up = 0; up < 8 && box; up++) {
+      let picked = null;
+      for (let up = 0; up < 9 && box && box !== D.body; up++) {
+        if (box.tagName.toLowerCase() === 'solved-checklist-preview-tidy') break;
         const bTxt = T(box);
-        const m = bTxt.match(/^(\d{1,2})\s+([^\n]+)/);
-        if (m && bTxt.length < 380 && /\b\d+\s+Controles\b/i.test(bTxt)) {
-          const num = +m[1];
-          const rawTitle = m[2].replace(/\s*(keyboard_arrow_down|expand_more|v)?\s*\d+\/\d+.*$/i, '').trim();
-          if (!seenCards.has(box) && (!filterRe || filterRe.test(rawTitle) || (withEnv && ENV_SEC_RE.test(rawTitle)))) {
-            seenCards.add(box);
-            items.push({ num, title: rawTitle, card: box, link });
-          }
-          break;
+        const childCtrlCount = QA('a, button, span, div', box).filter(x => x.offsetWidth && /^\d+\s+Controles\b/i.test(T(x)) && !x.children.length).length;
+        if (childCtrlCount > 1) break;
+        if (bTxt.length < 450 && /\b\d+\s+Controles\b/i.test(bTxt)) {
+          if (/^\d{1,3}\s+/.test(bTxt)) { picked = box; break; }
+          picked = box;
         }
         box = box.parentElement;
       }
+      if (!picked || seenCards.has(picked)) continue;
+      seenCards.add(picked);
+
+      const { num, rawTitle } = extractSectionTitleFromCard(picked, seq++);
+      if (!rawTitle) continue;
+      if (!includeEnv && ENV_SEC_RE.test(rawTitle)) continue;
+      if (filterRe && !filterRe.test(rawTitle) && !(includeEnv && ENV_SEC_RE.test(rawTitle))) continue;
+
+      const clickTarget = link.closest('button, a, [role="button"]') || link;
+      items.push({ num, title: rawTitle, cleanSec: cleanSectionName(rawTitle), card: picked, link: clickTarget });
     }
     return items.sort((a, b) => a.num - b.num);
   };
 
+  const onIndexPage = () => findSectionListItems(null, true).length > 0;
+
+  // =========================================================================
+  // CORRESPONDENCIA DE FOTOS, PRESETS Y REGLAS AUTOMÁTICAS
+  // =========================================================================
   const matchPhotoSlot = (c) => {
     const sU = U(c.sec), lU = U(c.label);
     if (/BIDON|PEGATINA/.test(lU)) return null;
@@ -546,12 +669,37 @@
   };
 
   const secFam = s => U(s).split(' ').slice(0, 3).join(' ');
+
+  const presetHasSectionData = (pData, cleanSec) => {
+    if (!cleanSec) return false;
+    const prefix = cleanSec + ' :: ';
+    if (Object.keys(pData).some(k => k.startsWith(prefix) && pData[k] !== '')) return true;
+    const pp = cfg.presetPos && cfg.presetPos[cfg.activePreset];
+    if (pp && Array.isArray(pp[cleanSec]) && pp[cleanSec].some(x => x && x.v)) return true;
+    return Object.keys(pData).some(k => {
+      const i = k.indexOf(' :: ');
+      return i > 0 && pData[k] !== '' && secFam(k.slice(0, i)) === secFam(cleanSec);
+    });
+  };
+
   const lookupPreset = (pData, c) => {
+    // 1. Coincidencia exacta por SECCION :: ETIQUETA
     if (c.key in pData && pData[c.key] !== '') return pData[c.key];
     const legacyKey = (c.sec ? c.sec + ' :: ' : '') + c.label;
     if (legacyKey in pData && pData[legacyKey] !== '') return pData[legacyKey];
     if (c.cLbl in pData && pData[c.cLbl] !== '') return pData[c.cLbl];
     if (c.label in pData && pData[c.label] !== '') return pData[c.label];
+
+    // 2. Misma sección exacta + etiqueta limpia
+    const exactSecKey = Object.keys(pData).find(k => {
+      if (pData[k] === '') return false;
+      const i = k.indexOf(' :: ');
+      if (i < 0) return false;
+      return U(k.slice(0, i)) === c.sec && U(k.slice(i + 4)) === c.cLbl;
+    });
+    if (exactSecKey) return pData[exactSecKey];
+
+    // 3. Misma familia de sección + etiqueta limpia
     const foundKey = Object.keys(pData).find(k => {
       if (pData[k] === '') return false;
       const i = k.indexOf(' :: ');
@@ -560,6 +708,8 @@
       return !c.sec || /OPERARIO/.test(c.cLbl) || secFam(k.slice(0, i)) === secFam(c.sec);
     });
     if (foundKey) return pData[foundKey];
+
+    // 4. Coincidencia difusa de prefijo dentro de la misma sección
     const fuzzy = Object.keys(pData).find(k => {
       if (pData[k] === '') return false;
       const i = k.indexOf(' :: ');
@@ -593,14 +743,14 @@
     if (/OPERARIO/.test(lU)) return opVal();
     if (/ALERGENO/.test(lU)) return 'No';
     if (c.kind === 'chip') {
-      const okBtn = c.chips.find(b => U(T(b)) === 'OK');
-      if (okBtn) return T(okBtn);
+      const okBtn = c.chips.find(b => U(cleanText(b) || T(b)) === 'OK');
+      if (okBtn) return cleanText(okBtn) || T(okBtn);
     }
     return '';
   };
 
   const clickChipSafe = (chips, targetText) => {
-    const btn = chips.find(b => U(T(b)) === U(targetText));
+    const btn = chips.find(b => U(cleanText(b) || T(b)) === U(targetText));
     if (!btn) return false;
     const curSel = getSelectedChipText(chips);
     if (U(curSel) !== U(targetText)) btn.click();
@@ -638,7 +788,7 @@
 
   const selectNative = (sel, val) => {
     const v = U(val);
-    const o = [...sel.options].find(x => U(x.textContent) === v) || [...sel.options].find(x => U(x.textContent).includes(v) && v.length >= 2);
+    const o = [...sel.options].find(x => U(x.textContent) === v || U(x.value) === v) || [...sel.options].find(x => U(x.textContent).includes(v) && v.length >= 2);
     if (!o) return false;
     const d = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
     if (d && d.set) d.set.call(sel, o.value); else sel.value = o.value;
@@ -646,6 +796,7 @@
     sel.dispatchEvent(new Event('change', { bubbles: true }));
     return true;
   };
+
   const clickByText = (card, val) => {
     const v = U(val);
     const els = QA('button, [role="option"], [role="radio"], [role="button"], label, mat-radio-button, mat-button-toggle, mat-chip, mat-chip-option, li, span, div', card)
@@ -655,6 +806,7 @@
     (leaf.closest('button, [role="option"], [role="radio"], label, mat-radio-button, mat-button-toggle') || leaf).click();
     return true;
   };
+
   const busyIn = root => QA('mat-progress-spinner, mat-spinner, mat-progress-bar, [role="progressbar"], .animate-spin', root).some(e => vis(e) && !inPanel(e));
   const waitUpload = async (card, before, maxMs = 18000) => {
     const t0 = Date.now();
@@ -717,8 +869,11 @@
 
   let stopFlag = false;
 
+  // =========================================================================
+  // GRABACIÓN Y RELLENADO DE UNA SECCIÓN (MOTOR GENÉRICO)
+  // =========================================================================
   const recordCurrentSection = async () => {
-    await expandAllCardsIfNeeded();
+    await expandAllCardsIfNeeded(true);
     const cards = getCards();
     const pData = getActivePresetData();
     let recorded = 0;
@@ -730,6 +885,7 @@
       if (val) {
         pData[c.key] = val;
         recorded++;
+        addLog('ok', `⏺️ [${c.sec}] ${c.cLbl} (${c.kind}) = "${val}"`);
       }
     }
     const sec = cards[0] && cards[0].sec;
@@ -761,7 +917,7 @@
 
   // Helper genérico para escribir cualquier valor resuelto en una tarjeta
   const applyValueToCard = async (c, val, failed) => {
-    if (!val) return;
+    if (val === '' || val == null) return;
     if (c.kind === 'datetime') {
       c.textInputs.forEach(inp => {
         if (inp.type === 'date') setVal(inp, val);
@@ -771,6 +927,17 @@
       });
     } else if (c.kind === 'chip') {
       if (!clickChipSafe(c.chips, val)) failed.push(c.label);
+    } else if (c.kind === 'togglegroup') {
+      const btn = c.toggleBtns.find(b => U(cleanText(b)) === U(val));
+      if (btn) (Q('button', btn) || btn).click();
+      else failed.push(c.label + ' (toggle "' + val + '" no hallado)');
+    } else if (c.kind === 'checkbox') {
+      const want = /^(true|1|si|sí|yes|ok)$/i.test(String(val));
+      const cur = readCheckState(c.checkEl);
+      if (cur !== want) {
+        const clickEl = Q('button, input, label', c.checkEl) || c.checkEl;
+        clickEl.click();
+      }
     } else if (c.kind === 'auto') {
       if (!(await selectAutocomplete(c, val))) failed.push(c.label);
     } else if (c.kind === 'nsel') {
@@ -804,7 +971,7 @@
   };
 
   const applyPresetToCurrentSection = async (statusFn) => {
-    await expandAllCardsIfNeeded();
+    await expandAllCardsIfNeeded(false);
     const cards = getCards();
     const failed = [];
     for (let ci = 0; ci < cards.length; ci++) {
@@ -819,6 +986,7 @@
           if (await attachPegatina(c.fileInput)) {
             if (statusFn) statusFn(`📷 ${c.label} → subiendo la pegatina de hoy...`);
             if (!(await waitUpload(c.card, b0))) failed.push(c.label + ' (no pude confirmar que la foto se subiera: revísala)');
+            else addLog('ok', `📷 Pegatina subida en [${c.sec}] ${c.cLbl}`);
           } else failed.push(c.label + ' (falta la foto de la pegatina de hoy)');
           continue;
         }
@@ -829,44 +997,94 @@
           if (res) {
             if (statusFn) statusFn(`📷 ${c.label} → subiendo foto #${res.index}/${res.total}...`);
             if (!(await waitUpload(c.card, b0))) failed.push(c.label + ' (no pude confirmar que la foto se subiera: revísala)');
+            else addLog('ok', `📷 Foto (${slotId}) subida en [${c.sec}] ${c.cLbl}`);
           } else failed.push(c.label + ' (NO HAY FOTOS en la pestaña 3 para ' + (PHOTO_SLOTS.find(x => x.id === slotId) || {}).label + ')');
+        } else {
+          addLog('warn', `⚠️ Foto sin categoría asignada: [${c.sec}] ${c.label}`);
         }
         continue;
       }
 
       const val = getAutoValueForCard(c, ci);
       if (!val) {
-        if (c.kind !== 'datetime' && !/HORA/.test(c.cLbl)) failed.push(c.label.split('\n')[0] + ' (sin dato grabado en el preset)');
+        if (c.kind !== 'datetime' && !/HORA/.test(c.cLbl)) {
+          failed.push(c.label.split('\n')[0] + ' (sin dato grabado en el preset)');
+          addLog('warn', `⚠️ Sin dato para [${c.sec}] ${c.cLbl} (${c.kind})`);
+        }
         continue;
       }
+      const prevFails = failed.length;
       await applyValueToCard(c, val, failed);
+      if (failed.length === prevFails) addLog('ok', `✅ [${c.sec}] ${c.cLbl} = "${val}"`);
+      else addLog('err', `❌ Fallo en [${c.sec}] ${c.cLbl}: ${failed[failed.length - 1]}`);
       await W(90);
     }
     return failed;
   };
 
+  // =========================================================================
+  // MOTOR DE RECORRIDO 100% AUTOMÁTICO (ENTRA, GRABA/RELLENA, GUARDA, SALE)
+  // =========================================================================
+  const buildAutoPlan = (mode) => {
+    const allItems = findSectionListItems(null, true);
+    const pData = getActivePresetData();
+    const plan = [];
+    let envRecordedOnce = false;
+    const seenClean = new Set();
+
+    for (const it of allItems) {
+      const isEnv = ENV_SEC_RE.test(it.title);
+      const isCierre = CIERRE_SEC_RE.test(it.title);
+
+      if (mode === 'record') {
+        if (isEnv) {
+          if (envRecordedOnce) continue;
+          envRecordedOnce = true;
+          plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: 'env' });
+          continue;
+        }
+        if (/LIMPIEZA/i.test(it.title)) {
+          if (!cfg.includeCierreInBatch) continue;
+          plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: 'limp' });
+          continue;
+        }
+        if (isCierre && !cfg.includeCierreInBatch) continue;
+        if (seenClean.has(it.cleanSec) && /\bn[º°o.]?\s*[2-9]\d*\b/i.test(it.title)) continue;
+        seenClean.add(it.cleanSec);
+        plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: 'gen' });
+      } else {
+        if (isEnv) continue;
+        if (isCierre && !cfg.includeCierreInBatch) continue;
+        if (presetHasSectionData(pData, it.cleanSec) || AUTO_INICIO_RE.test(it.title) || Object.keys(pData).length === 0) {
+          plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: isCierre ? 'cierre' : 'gen' });
+        }
+      }
+    }
+    return plan;
+  };
+
   const runBatchSections = async (mode, statusFn) => {
     const failedAll = [];
-    const withEnv = mode === 'record';
-    let envTaken = false;
-    const initialList = findSectionListItems(TARGET_SECTION_RE, withEnv).filter(it => {
-      if (!ENV_SEC_RE.test(it.title)) return true;
-      if (envTaken) return false;
-      envTaken = true; return true;
-    });
-    if (!initialList.length) {
+    const plan = buildAutoPlan(mode);
+    addLog('info', `=== INICIO ${mode === 'record' ? 'GRABACIÓN AUTO 100%' : 'RELLENADO AUTO 100%'} (${plan.length} secciones) ===`);
+
+    if (!plan.length) {
       if (anyCards()) {
-        if (mode === 'record') return { n: ENV_SEC_RE.test(getSectionHeader()) ? await recordEnvSection(getPresetEnv()) : await recordCurrentSection(), failedAll };
+        if (mode === 'record') {
+          const n = ENV_SEC_RE.test(getSectionHeader()) ? await recordEnvSection(getPresetEnv()) : await recordCurrentSection();
+          return { n, sections: 1, failedAll };
+        }
         failedAll.push(...await applyPresetToCurrentSection(statusFn));
+        await waitIdle();
         await saveSection();
-        return { n: 1, failedAll };
+        return { n: 1, sections: 1, failedAll };
       }
-      alert('No se detectan las secciones 1–9. Asegúrate de tener abierto el parte 003-n en pantalla.');
-      return { n: 0, failedAll };
+      alert('No se detectan secciones en pantalla. Abre un parte de Solved (pantalla de Secciones) o entra en una sección.');
+      return { n: 0, sections: 0, failedAll };
     }
 
-    const plan = initialList.map(it => ({ num: it.num, title: it.title }));
     let totalCount = 0;
+    let sectionsDone = 0;
 
     for (let idx = 0; idx < plan.length; idx++) {
       if (stopFlag) break;
@@ -874,24 +1092,29 @@
 
       let currentItem = null;
       for (let t = 0; t < 35 && !stopFlag; t++) {
-        const list = findSectionListItems(TARGET_SECTION_RE, withEnv);
-        currentItem = list.find(x => x.num === target.num && x.title === target.title) || list.find(x => x.title === target.title);
+        const list = findSectionListItems(null, true);
+        currentItem = list.find(x => x.num === target.num && x.title === target.title) || list.find(x => x.title === target.title) || list.find(x => x.cleanSec === target.cleanSec);
         if (currentItem) break;
         await W(200);
       }
-      if (!currentItem) continue;
+      if (!currentItem) {
+        addLog('warn', `No se encontró en lista la sección: ${target.num}. ${target.title}`);
+        continue;
+      }
 
       const verb = mode === 'record' ? 'Grabando' : 'Rellenando';
-      if (statusFn) statusFn(`[${idx + 1}/${plan.length}] ${verb} ${target.num}. ${target.title}...`);
+      const tag = `[${idx + 1}/${plan.length}] ${target.num}. ${target.title}`;
+      if (statusFn) statusFn(`${verb} ${tag}...`);
+      addLog('info', `➡️ Entrando en ${tag}`);
+
       currentItem.card.scrollIntoView({ block: 'center' });
       await W(250);
       currentItem.link.click();
 
-      const tag = `[${idx + 1}/${plan.length}] ${target.title}`;
       let opened = false;
-      for (let t = 0; t < 40 && !stopFlag; t++) {
-        if (anyCards() || (t > 5 && findSectionListItems(TARGET_SECTION_RE, false).length === 0)) { opened = true; break; }
-        if (statusFn && t && !(t % 5)) statusFn(`${tag}: esperando a que abra (${(t / 5) | 0} s)...`);
+      for (let t = 0; t < 45 && !stopFlag; t++) {
+        if (anyCards() || (t > 6 && !onIndexPage())) { opened = true; break; }
+        if (statusFn && t && !(t % 5)) statusFn(`${tag}: abriendo (${(t / 5) | 0} s)...`);
         await W(200);
       }
       if (opened) {
@@ -901,45 +1124,65 @@
           await W(200);
         }
       }
-      await W(700);
+      await W(650);
 
-      if (!opened) failedAll.push(target.num + '. ' + target.title + ' (no se abrió)');
-      else {
-        forcedSec = cleanSectionName(target.title);
+      if (!opened) {
+        failedAll.push(`${target.num}. ${target.title} (no se abrió)`);
+        addLog('err', `❌ No se abrió ${tag}`);
+      } else {
+        forcedSec = target.cleanSec;
         try {
-          await expandAllCardsIfNeeded();
+          await expandAllCardsIfNeeded(mode === 'record');
           if (!cardCount()) {
             failedAll.push(`${target.num}. ${target.title} (sin controles visibles)`);
+            addLog('warn', `⚠️ Sin controles visibles en ${tag}`);
           } else if (mode === 'record') {
-            const n = ENV_SEC_RE.test(target.title) ? await recordEnvSection(getPresetEnv()) : await recordCurrentSection();
+            let n = 0;
+            if (target.role === 'env') n = await recordEnvSection(getPresetEnv());
+            else if (target.role === 'limp') n = await recordLimpiezaSection();
+            else n = await recordCurrentSection();
             totalCount += n;
-            if (statusFn) statusFn(`[${idx + 1}/${plan.length}] Grabados ${n} datos de ${target.title}`);
+            sectionsDone++;
+            if (statusFn) statusFn(`${tag}: grabados ${n} datos`);
+            addLog('ok', `✅ ${tag}: ${n} datos grabados`);
           } else {
-            const f = await applyPresetToCurrentSection(lbl => { if (statusFn) statusFn(`[${idx + 1}/${plan.length}] ${target.title} → ${lbl}`); });
-            f.forEach(x => failedAll.push(target.num + '. ' + x));
+            const f = target.role === 'cierre'
+              ? await applyCierreToSection(target.title, lbl => { if (statusFn) statusFn(`${tag} → ${lbl}`); })
+              : await applyPresetToCurrentSection(lbl => { if (statusFn) statusFn(`${tag} → ${lbl}`); });
+            f.forEach(x => failedAll.push(`${target.num}. ${x}`));
             totalCount++;
-            await W(1200);
-            if (statusFn) statusFn(`[${idx + 1}/${plan.length}] Esperando a que terminen las subidas...`);
+            sectionsDone++;
+            await W(1000);
+            if (statusFn) statusFn(`${tag}: esperando subidas...`);
             await waitIdle();
-            if (statusFn) statusFn(`[${idx + 1}/${plan.length}] Guardando ${target.title}...`);
-            if (!(await saveSection())) failedAll.push(target.num + '. (no se encontró el botón Guardar)');
+            if (statusFn) statusFn(`${tag}: guardando...`);
+            if (!(await saveSection())) {
+              failedAll.push(`${target.num}. ${target.title} (no se encontró botón Guardar)`);
+              addLog('warn', `⚠️ No se encontró botón Guardar en ${tag}`);
+            } else {
+              addLog('ok', `💾 Guardada ${tag}`);
+            }
           }
         } finally { forcedSec = ''; }
       }
       await W(400);
 
-      if (statusFn) statusFn(`${tag}: volviendo a la lista...`);
-      for (let tryBack = 0; tryBack < 2 && !stopFlag && findSectionListItems(TARGET_SECTION_RE, false).length === 0; tryBack++) {
-        const backBtn = findBackBtn();
-        if (backBtn) backBtn.click(); else history.back();
-        for (let t = 0; t < 25 && !stopFlag; t++) {
-          if (findSectionListItems(TARGET_SECTION_RE, false).length > 0) break;
-          await W(200);
+      if (!onIndexPage()) {
+        if (statusFn) statusFn(`${tag}: volviendo a Secciones...`);
+        for (let tryBack = 0; tryBack < 2 && !stopFlag && !onIndexPage(); tryBack++) {
+          const backBtn = findBackBtn();
+          if (backBtn) backBtn.click(); else history.back();
+          for (let t = 0; t < 28 && !stopFlag; t++) {
+            if (onIndexPage()) break;
+            await W(200);
+          }
         }
+        await W(450);
       }
-      await W(500);
     }
-    return { n: totalCount, failedAll };
+
+    addLog(failedAll.length ? 'warn' : 'ok', `=== FIN AUTO: ${sectionsDone}/${plan.length} secciones, ${totalCount} ops, ${failedAll.length} avisos ===`);
+    return { n: totalCount, sections: sectionsDone, failedAll };
   };
 
   // =========================================================================
@@ -1007,7 +1250,7 @@
   const setNum = (inp, v) => { let t = String(v); if (/^-?\d+,\d+$/.test(t)) t = t.replace(',', '.'); setVal(inp, t); };
 
   const recordEnvSection = async (env = getPresetEnv()) => {
-    await expandAllCardsIfNeeded();
+    await expandAllCardsIfNeeded(true);
     let n = 0;
     for (const c of getCards()) {
       const u = c.cLbl;
@@ -1055,7 +1298,7 @@
         else if (c.textInputs[0]) setVal(c.textInputs[0], opVal());
       } else {
         const isPeso = !pr && isPesoLabel(u);
-        const val = String((pr ? env.p[pr.id] : isPeso ? pesoVal : env.f[c.label]) ?? '').trim();
+        const val = String((pr ? env.p[pr.id] : isPeso ? pesoVal : (env.f[c.label] ?? env.f[c.cLbl])) ?? '').trim();
         if (!val || val === '--') {
           if (pr || isPeso) failed.push(c.label + ' (sin valor en la pestaña 2)');
         } else if (c.kind === 'chip') {
@@ -1078,7 +1321,7 @@
   };
 
   // =========================================================================
-  // MOTOR DE CIERRE Y CONTROL FINAL (Secciones 29 a 33)
+  // MOTOR DE CIERRE Y CONTROL FINAL
   // =========================================================================
   const calcTotalFabricado = () => {
     const c = cfg.cierre;
@@ -1092,13 +1335,12 @@
   };
 
   const applyCierreToSection = async (secTitle, statusFn) => {
-    await expandAllCardsIfNeeded();
+    await expandAllCardsIfNeeded(false);
     const cards = getCards();
     const failed = [];
     const sU = U(secTitle || getSectionHeader());
     const cData = cfg.cierre;
 
-    // Sección 30: Incidencias -> Todo N/A o Sin incidencias
     if (/INCIDENCIA/.test(sU)) {
       for (const c of cards) {
         if (stopFlag || c.kind === 'done') continue;
@@ -1114,22 +1356,17 @@
       return failed;
     }
 
-    // Sección 33: Responsable de turno
     if (/RESPONSABLE/.test(sU)) {
       for (const c of cards) {
         if (stopFlag || c.kind === 'done') continue;
         const lU = c.cLbl;
-        if (/OPERARIO/.test(lU)) {
-          await applyValueToCard(c, opVal(), failed);
-        } else if (cData.responsable) {
-          await applyValueToCard(c, cData.responsable, failed);
-        }
+        if (/OPERARIO/.test(lU)) await applyValueToCard(c, opVal(), failed);
+        else if (cData.responsable) await applyValueToCard(c, cData.responsable, failed);
         await W(80);
       }
       return failed;
     }
 
-    // Secciones 31 y 32: Limpiezas de línea y área (usa datos grabados + operario)
     if (/LIMPIEZA/.test(sU)) {
       for (const c of cards) {
         if (stopFlag || c.kind === 'done') continue;
@@ -1150,7 +1387,6 @@
       return failed;
     }
 
-    // Sección 29: Control Final
     const env = getPresetEnv();
     const hFin = cData.horaFin || env.t2 || '';
     const totCant = calcTotalFabricado();
@@ -1199,7 +1435,7 @@
   };
 
   const recordLimpiezaSection = async () => {
-    await expandAllCardsIfNeeded();
+    await expandAllCardsIfNeeded(true);
     let n = 0;
     for (const c of getCards()) {
       if (c.kind === 'file' || c.kind === 'datetime' || /HORA|FECHA|OPERARIO/.test(c.cLbl)) continue;
@@ -1215,12 +1451,11 @@
   };
 
   const runCierreSections = async (mode, statusFn) => {
-    // mode: 'final' (solo 29), 'na' (solo 30), 'limp' (31-32), 'all' (29, 30, 31, 32, 33)
     const reMap = {
       final: /CONTROL\s+FINAL/i,
       na: /INCIDENCIAS/i,
       limp: /LIMPIEZAS\s+DE/i,
-      all: /(CONTROL\s+FINAL|INCIDENCIAS|LIMPIEZAS\s+DE|NOMBRE\s+RESPONSABLE)/i
+      all: CIERRE_SEC_RE
     };
     const filterRe = reMap[mode] || reMap.all;
     const failedAll = [];
@@ -1234,11 +1469,11 @@
         await saveSection();
         return { n: 1, failedAll };
       }
-      alert('No se ven las secciones de cierre en pantalla. Ve a la lista principal del parte 003-n.');
+      alert('No se ven las secciones de cierre en pantalla. Ve a la lista principal del parte.');
       return { n: 0, failedAll };
     }
 
-    const plan = initialList.map(it => ({ num: it.num, title: it.title }));
+    const plan = initialList.map(it => ({ num: it.num, title: it.title, cleanSec: it.cleanSec }));
     let count = 0;
 
     for (let idx = 0; idx < plan.length; idx++) {
@@ -1265,7 +1500,7 @@
       await W(600);
 
       if (anyCards()) {
-        forcedSec = cleanSectionName(target.title);
+        forcedSec = target.cleanSec;
         try {
           const f = await applyCierreToSection(target.title, lbl => {
             if (statusFn) statusFn(`[${idx + 1}/${plan.length}] ${target.title} → ${lbl}`);
@@ -1279,11 +1514,11 @@
       }
       await W(350);
 
-      for (let tryBack = 0; tryBack < 2 && !stopFlag && findSectionListItems(filterRe, false).length === 0; tryBack++) {
+      for (let tryBack = 0; tryBack < 2 && !stopFlag && !onIndexPage(); tryBack++) {
         const backBtn = findBackBtn();
         if (backBtn) backBtn.click(); else history.back();
         for (let t = 0; t < 25 && !stopFlag; t++) {
-          if (findSectionListItems(filterRe, false).length > 0) break;
+          if (onIndexPage()) break;
           await W(200);
         }
       }
@@ -1292,15 +1527,74 @@
     return { n: count, failedAll };
   };
 
+  // =========================================================================
+  // GENERADOR DE DIAGNÓSTICO PROFUNDO PARA GEMINI (logs/diagnostico_ultimo.json)
+  // =========================================================================
+  const buildDiagnosticSnapshot = () => {
+    const sectionsIndex = findSectionListItems(null, true).map(it => ({
+      num: it.num,
+      title: it.title,
+      cleanSec: it.cleanSec,
+      isEnv: ENV_SEC_RE.test(it.title),
+      isCierre: CIERRE_SEC_RE.test(it.title)
+    }));
+
+    const cards = getCards().map((c, idx) => ({
+      idx,
+      tag: c.card.tagName.toLowerCase(),
+      sec: c.sec,
+      label: c.label,
+      cLbl: c.cLbl,
+      key: c.key,
+      kind: c.kind,
+      currentValue: readCardCurrentValue(c),
+      chips: (c.chips || []).map(b => cleanText(b) || T(b)),
+      toggles: (c.toggleBtns || []).map(b => cleanText(b)),
+      radios: (c.radios || []).map(r => cleanText(r)),
+      hasFileInput: !!c.fileInput,
+      photoSlotGuess: c.kind === 'file' ? matchPhotoSlot(c) : null,
+      textInputs: (c.textInputs || []).map(i => ({
+        tag: i.tagName.toLowerCase(),
+        type: i.type || '',
+        placeholder: i.getAttribute('placeholder') || '',
+        value: i.value || ''
+      })),
+      hasAuto: !!c.autoInput,
+      hasMatSel: !!c.matSel,
+      hasNativeSel: !!c.nativeSel
+    }));
+
+    const saveB = findSaveBtn();
+    const backB = findBackBtn();
+
+    lastDiagSnapshot = {
+      generatedAt: new Date().toISOString(),
+      version: VERSION,
+      url: location.href,
+      title: D.title,
+      viewport: { w: innerWidth, h: innerHeight },
+      activePreset: cfg.activePreset,
+      sectionHeader: getSectionHeader(),
+      onIndexPage: sectionsIndex.length > 0,
+      hasSaveBtn: !!saveB,
+      hasBackBtn: !!backB,
+      sectionsIndex,
+      cardsCount: cards.length,
+      cards,
+      recentLogs: diagLogs.slice(-150)
+    };
+    addLog('ok', `📸 Diagnóstico generado: ${sectionsIndex.length} secciones en lista, ${cards.length} tarjetas visibles.`);
+    return lastDiagSnapshot;
+  };
 
   // =========================================================================
-  // MOTOR DE SINCRONIZACIÓN GITHUB PLUG & PLAY (Presets + Fotos + Script)
-  // Credenciales en clave separada para NO subir nunca el token al repo.
+  // MOTOR DE SINCRONIZACIÓN GITHUB PLUG & PLAY (Presets + Fotos + Script + Log)
   // =========================================================================
   const GH_KEY = 'sv003_gh_v1';
   let ghCfg = (() => {
     try { return J.parse(L[GH_KEY] || 'null'); } catch (e) { return null; }
-  })() || { repo: '', branch: 'main', token: '' };
+  })() || { repo: 'akramjabbari95-afk/solved', branch: 'main', token: '' };
+  if (!ghCfg.repo) ghCfg.repo = 'akramjabbari95-afk/solved';
   const saveGh = () => { try { L[GH_KEY] = J.stringify(ghCfg); } catch (e) {} };
 
   const bytesToB64 = (bytes) => {
@@ -1336,7 +1630,7 @@
 
   const ghTest = async (requireWrite = false) => {
     const r = parseRepo();
-    if (!r) throw new Error('Escribe el repo en formato usuario/repositorio (ej: miusuario/solved-003n).');
+    if (!r) throw new Error('Escribe el repo en formato usuario/repositorio (ej: akramjabbari95-afk/solved).');
     if (requireWrite && !r.token) throw new Error('Para SUBIR cambios a GitHub hace falta pegar tu Token PAT (para descargar en repo público no hace falta).');
     let resp;
     try {
@@ -1346,7 +1640,6 @@
     }
     if (resp.status === 401) throw new Error('Token inválido o caducado (401).');
     if (resp.status === 403 && !r.token) {
-      // Límite sin token en api.github.com: validar directamente contra raw.githubusercontent.com
       const rawCheck = await fetch(`https://raw.githubusercontent.com/${r.owner}/${r.repo}/${encodeURIComponent(r.branch)}/script.js?_=${Date.now()}`);
       if (rawCheck.ok) return { full_name: `${r.owner}/${r.repo}`, private: false, default_branch: r.branch };
       throw new Error('Límite temporal de API sin token y no se pudo leer script.js en raw.');
@@ -1361,7 +1654,6 @@
 
   const ghGetFile = async (path) => {
     const r = parseRepo();
-    // Modo público sin token: lectura directa por raw.githubusercontent.com (sin límite de 60 req/hora)
     if (!r.token) {
       const rawUrl = `https://raw.githubusercontent.com/${r.owner}/${r.repo}/${encodeURIComponent(r.branch)}/${path}?_=${Date.now()}`;
       const resp = await fetch(rawUrl);
@@ -1408,7 +1700,6 @@
     return await resp.json();
   };
 
-  // Subir Presets + Fotos incrementales a GitHub
   const syncPushToGitHub = async (statusFn) => {
     await ghTest(true);
     if (statusFn) statusFn('Subiendo presets.json...');
@@ -1417,7 +1708,6 @@
     delete exportCfg.loteManualDate;
     await ghPutFile('presets.json', strToB64(J.stringify(exportCfg, null, 2)), 'Sync presets desde tablet');
 
-    // Leer índice actual de fotos en GitHub para subir solo las fotos nuevas (ahorra tiempo y datos)
     if (statusFn) statusFn('Comprobando índice de fotos en GitHub...');
     let remoteIndex = {};
     let idxSha = null;
@@ -1452,7 +1742,15 @@
     return { uploadedPhotos };
   };
 
-  // Subir un archivo local (.js / .txt) como script.js directamente a GitHub
+  const syncPushLogToGitHub = async (statusFn) => {
+    await ghTest(true);
+    const snap = lastDiagSnapshot || buildDiagnosticSnapshot();
+    if (statusFn) statusFn('Subiendo logs/diagnostico_ultimo.json...');
+    await ghPutFile('logs/diagnostico_ultimo.json', strToB64(J.stringify(snap, null, 2)), `Log diagnóstico v${VERSION}`);
+    addLog('ok', '☁️ Subido logs/diagnostico_ultimo.json a GitHub');
+    return snap;
+  };
+
   const syncPushScriptToGitHub = async (file, statusFn) => {
     await ghTest(true);
     if (statusFn) statusFn('Leyendo archivo ' + file.name + '...');
@@ -1460,7 +1758,6 @@
     if (!txt || txt.trim().length < 200) throw new Error('El archivo parece vacío o demasiado corto.');
     if (statusFn) statusFn('Subiendo ' + file.name + ' como script.js a GitHub...');
     await ghPutFile('script.js', strToB64(txt), 'Actualizar script.js (' + file.name + ')');
-    // También actualizar la copia local en Solved Hub de esta misma tablet
     try {
       const hub = J.parse(L['sv_hub'] || '{}') || {};
       const keyName = Object.keys(hub).find(k => /003|solved/i.test(k)) || 'Auto_Solved_003n';
@@ -1470,7 +1767,6 @@
     return { sizeKB: M.round(txt.length / 1024), txt };
   };
 
-  // Descargar Presets + Fotos + script.js (si existe) desde GitHub
   const syncPullFromGitHub = async (statusFn) => {
     await ghTest(false);
     let presetsOk = false, downloadedPhotos = 0, scriptUpdated = false;
@@ -1484,6 +1780,7 @@
         cfg.date = TODAY();
         if (!cfg.cierre) cfg.cierre = DEFAULT_CFG.cierre;
         if (!cfg.cierre.limpiezaMem) cfg.cierre.limpiezaMem = {};
+        if (typeof cfg.includeCierreInBatch !== 'boolean') cfg.includeCierreInBatch = false;
         saveCfg();
         presetsOk = true;
       }
@@ -1526,7 +1823,6 @@
       }
     }
 
-    // Comprobar si hay un script.js actualizado en el repositorio (editado por Claude u otra IA)
     if (statusFn) statusFn('Comprobando script.js en el repositorio...');
     const sFile = await ghGetFile('script.js');
     if (sFile) {
@@ -1548,7 +1844,7 @@
   };
 
   // =========================================================================
-  // INTERFAZ VISUAL FLOTANTE + PASTILLA MINIMIZABLE + MODO SIGILO (X)
+  // INTERFAZ VISUAL FLOTANTE + PASTILLA MINIMIZABLE
   // =========================================================================
   const E = (tag, txt, css) => {
     const e = D.createElement(tag);
@@ -1572,10 +1868,9 @@
     return d;
   };
 
-  // Pastilla flotante discretísima cuando está minimizado
   const pill = E('div', '', 'position:fixed;bottom:72px;right:10px;z-index:99999;display:none;align-items:center;gap:4px;background:#0369a1;color:#fff;border:1.5px solid #e0f2fe;border-radius:999px;padding:5px 10px;font:bold 12px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);user-select:none');
   pill.id = PILL_ID;
-  const pillOpenBtn = E('span', '⚡ 003-n ▲', 'cursor:pointer;padding-right:4px');
+  const pillOpenBtn = E('span', `⚡ v${VERSION} ▲`, 'cursor:pointer;padding-right:4px');
   const pillCloseBtn = E('span', '✕', 'cursor:pointer;background:rgba(255,255,255,.2);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:11px');
   pill.append(pillOpenBtn, pillCloseBtn);
   D.body.append(pill);
@@ -1583,20 +1878,9 @@
   const box = E('div', '', 'position:fixed;inset:6px 6px auto;z-index:99999;max-height:88vh;overflow:auto;background:#ffffff;color:#0f172a;border:2px solid #0284c7;border-radius:10px;padding:10px;font:13px/1.35 system-ui,sans-serif;box-shadow:0 10px 25px rgba(0,0,0,.28)');
   box.id = UI_ID;
 
-  const minimizePanel = () => {
-    box.style.display = 'none';
-    pill.style.display = 'flex';
-  };
-  const restorePanel = () => {
-    pill.style.display = 'none';
-    box.style.display = 'block';
-    render();
-  };
-  const destroyAll = () => {
-    stopFlag = true;
-    box.remove();
-    pill.remove();
-  };
+  const minimizePanel = () => { box.style.display = 'none'; pill.style.display = 'flex'; };
+  const restorePanel = () => { pill.style.display = 'none'; box.style.display = 'block'; render(); };
+  const destroyAll = () => { stopFlag = true; box.remove(); pill.remove(); };
 
   pillOpenBtn.onclick = restorePanel;
   pillCloseBtn.onclick = destroyAll;
@@ -1607,10 +1891,10 @@
     BTN('— Minimizar', '#0284c7', minimizePanel, 'padding:4px 9px;font-size:12px'),
     BTN('✕', '#dc2626', destroyAll, 'padding:4px 9px;font-size:12px')
   );
-  hdr.append(E('b', 'Auto Solved 003-n (v5.3)', 'font-size:14px;color:#0369a1'), hdrBtns);
+  hdr.append(E('b', `Auto Solved Genérico (v${VERSION})`, 'font-size:14px;color:#0369a1'), hdrBtns);
   box.append(hdr);
 
-  const tabsBar = E('div', '', 'display:flex;gap:4px;margin-bottom:8px');
+  const tabsBar = E('div', '', 'display:flex;gap:3px;margin-bottom:8px');
   const body = E('div');
   box.append(tabsBar, body);
 
@@ -1624,18 +1908,19 @@
     const mkTab = (id, label) => {
       const active = cfg.tab === id;
       return BTN(label, active ? '#0284c7' : '#e2e8f0', () => { cfg.tab = id; saveCfg(); render(); },
-        `flex:1;color:${active ? '#fff' : '#334155'};padding:7px 2px;font-size:11.5px`);
+        `flex:1;color:${active ? '#fff' : '#334155'};padding:7px 2px;font-size:11px`);
     };
     tabsBar.append(
       mkTab('gen', '1.Inicio'),
       mkTab('env', '2.Envase'),
       mkTab('pho', '3.Fotos'),
       mkTab('end', '4.Cierre'),
-      mkTab('gh', '☁️GitHub')
+      mkTab('gh', '☁️GH'),
+      mkTab('log', '🔍Log')
     );
 
     // ---------------------------------------------------------------------
-    // PESTAÑA 1: GRABAR DATOS Y PRESETS (Secciones 1 a 9)
+    // PESTAÑA 1: MOTOR GENÉRICO (GRABAR Y RELLENAR 100% AUTOMÁTICO)
     // ---------------------------------------------------------------------
     if (cfg.tab === 'gen') {
       const inSection = anyCards();
@@ -1653,7 +1938,7 @@
       pSel.onchange = () => { cfg.activePreset = pSel.value; saveCfg(); render(); };
 
       const newPresetBtn = BTN('+ Nuevo', '#0284c7', () => {
-        const name = prompt('Nombre del nuevo Preset (ej. Bidones Zumo, BIB 10kg):')?.trim();
+        const name = prompt('Nombre del nuevo Preset (ej. PET Aloe 0.5L, Bidones Zumo):')?.trim();
         if (!name) return;
         if (!cfg.presets[name]) cfg.presets[name] = {};
         cfg.activePreset = name;
@@ -1677,7 +1962,6 @@
         saveCfg(); render();
       }, 'flex:1;padding:6px 6px;font-size:11.5px');
 
-      // Botón Nuevo Día: limpia foto de pegatina vieja, pone fecha de hoy y lote nuevo
       const newDayBtn = BTN('🔄 Nuevo día', '#0f766e', async () => {
         cfg.date = TODAY();
         cfg.loteManual = '';
@@ -1712,7 +1996,7 @@
       codInp.oninput = () => { cfg.codProd = fixCod(codInp.value); saveCfg(); };
       codInp.onchange = () => { cfg.codProd = fixCod(codInp.value); codInp.value = cfg.codProd; saveCfg(); };
 
-      const loteInp = INP('text', getLote(), 'Ej: 26121501', 'font-weight:bold');
+      const loteInp = INP('text', getLote(), 'Ej: 26121701', 'font-weight:bold');
       loteInp.oninput = loteInp.onchange = () => {
         cfg.loteManual = loteInp.value.trim();
         cfg.loteManualDate = cfg.date;
@@ -1757,7 +2041,7 @@
         edBox.append(E('div', `Editando Preset: "${cfg.activePreset}" (rangos: valor±margen, ej. 2.3±0.2)`, 'font-weight:bold;font-size:12px;color:#0f172a;margin-bottom:5px'));
         const keys = Object.keys(pData).sort();
         if (!keys.length) {
-          edBox.append(E('div', 'Este preset está vacío. Entra en una sección con datos y pulsa "🔴 Grabar esta sección".', 'font-size:12px;color:#64748b'));
+          edBox.append(E('div', 'Este preset está vacío. Usa "🔴 Grabar TODO (Auto 100%)" desde la lista de secciones.', 'font-size:12px;color:#64748b'));
         } else {
           keys.forEach(k => {
             const r = E('div', '', 'display:flex;gap:4px;align-items:center;margin:3px 0;border-bottom:1px dashed #e2e8f0;padding-bottom:2px');
@@ -1768,12 +2052,11 @@
             edBox.append(r);
           });
         }
-        // Exportar / Importar copia de seguridad JSON
         const expBtn = BTN('💾 Exportar Backup', '#0369a1', () => {
           const blob = new Blob([J.stringify(cfg, null, 2)], { type: 'application/json' });
           const a = D.createElement('a');
           a.href = URL.createObjectURL(blob);
-          a.download = `Backup_Solved_003n_${TODAY()}.json`;
+          a.download = `Backup_Solved_${TODAY()}.json`;
           a.click();
           URL.revokeObjectURL(a.href);
         }, 'flex:1;padding:5px;font-size:11.5px');
@@ -1816,35 +2099,45 @@
           }, 'flex:1')
         ));
       } else {
-        const detectedNow = findSectionListItems(TARGET_SECTION_RE, false).length;
+        const recCount = buildAutoPlan('record').length;
+        const fillCount = buildAutoPlan('fill').length;
+
+        const chkLbl = E('label', '', 'display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#334155;margin:4px 0;cursor:pointer');
+        const chkCierre = E('input');
+        chkCierre.type = 'checkbox';
+        chkCierre.checked = !!cfg.includeCierreInBatch;
+        chkCierre.onchange = () => { cfg.includeCierreInBatch = chkCierre.checked; saveCfg(); render(); };
+        chkLbl.append(chkCierre, E('span', 'Incluir también Cierre (Final / Incidencias / Limpiezas)'));
+        body.append(chkLbl);
+
         body.append(E('div',
           savedCount
-            ? `✅ Preset "${cfg.activePreset}" (${savedCount} datos) + automáticos (Lote ${getLote()}, Tª 6–8 ºC, OKs y fotos aleatorias).`
-            : `ℹ️ Automático activo: Fecha, Lote (${getLote()}), Tª 6–8 ºC, Alérgeno=No y OKs. Graba un parte hecho con el botón rojo.`,
+            ? `✅ Motor Genérico activo — Preset "${cfg.activePreset}" (${savedCount} datos). Detectadas ${recCount} secciones para grabar / ${fillCount} para rellenar.`
+            : `ℹ️ Motor Genérico listo para cualquier formato. Detectadas ${recCount} secciones. Abre un parte ya hecho y pulsa "Grabar TODO".`,
           `font-size:11.5px;color:${savedCount ? '#166534' : '#1e40af'};background:${savedCount ? '#dcfce7' : '#dbeafe'};padding:6px;border-radius:6px;margin:4px 0`
         ));
 
         const runBatchUI = async (mode) => {
           stopFlag = false;
           const liveBar = E('div', '', 'display:flex;gap:6px;align-items:center');
-          const liveTxt = E('span', mode === 'record' ? 'Iniciando grabación...' : 'Iniciando rellenado...', `flex:1;font-size:12px;font-weight:bold;color:${mode === 'record' ? '#b91c1c' : '#15803d'}`);
+          const liveTxt = E('span', mode === 'record' ? 'Iniciando grabación 100% automática...' : 'Iniciando rellenado 100% automático...', `flex:1;font-size:12px;font-weight:bold;color:${mode === 'record' ? '#b91c1c' : '#15803d'}`);
           const stopB = BTN('⏹ Parar', mode === 'record' ? '#64748b' : '#dc2626', () => { stopFlag = true; }, 'padding:5px 9px;font-size:12px');
           liveBar.append(liveTxt, stopB);
           tabsBar.style.display = 'none';
           body.replaceChildren(liveBar);
-          let res = { n: 0, failedAll: [] };
+          let res = { n: 0, sections: 0, failedAll: [] };
           try { res = await runBatchSections(mode, t => { liveTxt.textContent = t; }); }
-          catch (e) { alert('ERR: ' + e.message); }
+          catch (e) { addLog('err', 'EXCEPCIÓN: ' + e.message); alert('ERR: ' + e.message); }
           finally { forcedSec = ''; tabsBar.style.display = 'flex'; await render(); }
-          const warn = res.failedAll.length ? `\n\n⚠️ Revisa a mano:\n- ${res.failedAll.join('\n- ')}` : '';
+          const warn = res.failedAll.length ? `\n\n⚠️ Revisa a mano (detalle en 🔍Log):\n- ${res.failedAll.slice(0, 15).join('\n- ')}` : '';
           if (stopFlag) alert((mode === 'record' ? 'Grabación' : 'Rellenado') + ' detenido.' + warn);
-          else if (mode === 'record') alert(`✅ Grabados ${res.n} datos en "${cfg.activePreset}".` + warn);
-          else alert('✅ Secciones 1 a 9 rellenadas y guardadas. Solo falta la hora de inicio.' + warn);
+          else if (mode === 'record') alert(`✅ Grabación automática terminada: ${res.sections} secciones, ${res.n} datos en "${cfg.activePreset}".` + warn);
+          else alert(`✅ Rellenadas y guardadas ${res.sections} secciones.` + warn);
         };
 
         body.append(
-          ROW(BTN(`🔴 Grabar TODO (1–9 + envase 1) [${detectedNow}]`, '#dc2626', () => runBatchUI('record'), 'flex:1')),
-          ROW(BTN(`🚀 Rellenar TODO (Secc. 1–9) [${detectedNow}]`, '#16a34a', () => runBatchUI('fill'), 'flex:1'))
+          ROW(BTN(`🔴 Grabar TODO Auto 100% [${recCount} secc.]`, '#dc2626', () => runBatchUI('record'), 'flex:1')),
+          ROW(BTN(`🚀 Rellenar TODO Auto 100% [${fillCount} secc.]`, '#16a34a', () => runBatchUI('fill'), 'flex:1'))
         );
       }
     }
@@ -2001,7 +2294,7 @@
     }
 
     // ---------------------------------------------------------------------
-    // PESTAÑA 3: BANCO DE FOTOS ALEATORIAS (10+ POR CATEGORÍA)
+    // PESTAÑA 3: BANCO DE FOTOS ALEATORIAS
     // ---------------------------------------------------------------------
     if (cfg.tab === 'pho') {
       body.append(E('div', 'Sube 10 o más fotos en cada grupo. Se comprimen solas para que no pesen y suban al instante.',
@@ -2085,7 +2378,7 @@
     }
 
     // ---------------------------------------------------------------------
-    // PESTAÑA 4: CIERRE Y CONTROL FINAL (Secciones 29 a 33)
+    // PESTAÑA 4: CIERRE Y CONTROL FINAL
     // ---------------------------------------------------------------------
     if (cfg.tab === 'end') {
       const c = cfg.cierre;
@@ -2122,7 +2415,7 @@
 
       const boxEnd = E('div', '', 'border:1.5px solid #0284c7;border-radius:8px;padding:7px;margin-bottom:6px;background:#f0f9ff');
       boxEnd.append(
-        E('div', '29. Control Final (suma turnos, OKs, mermas=0 y fotos filtros)', 'font-weight:800;font-size:12px;color:#0369a1;margin-bottom:4px'),
+        E('div', 'Control Final (suma turnos, OKs, mermas=0 y fotos filtros)', 'font-weight:800;font-size:12px;color:#0369a1;margin-bottom:4px'),
         ROW(E('span', 'Turnos 1/2/3:', LB), t1I, t2I, t3I),
         ROW(E('span', 'Total / Hora fin:', LB), totI, hFinI),
         ROW(E('span', 'Mermas 1/2/3:', LB), m1I, m2I, m3I),
@@ -2147,10 +2440,10 @@
       };
 
       body.append(
-        ROW(BTN('🏁 Rellenar 29. Control Final', '#16a34a', () => runEndUI('final', 'Control Final'), 'flex:1')),
+        ROW(BTN('🏁 Rellenar Control Final', '#16a34a', () => runEndUI('final', 'Control Final'), 'flex:1')),
         ROW(
-          BTN('🚫 30. Sin incidencias (N/A)', '#0369a1', () => runEndUI('na', 'Incidencias N/A'), 'flex:1;font-size:12px'),
-          BTN('🧹 Rellenar Limpiezas (31–32)', '#0f766e', () => runEndUI('limp', 'Limpiezas'), 'flex:1;font-size:12px')
+          BTN('🚫 Sin incidencias (N/A)', '#0369a1', () => runEndUI('na', 'Incidencias N/A'), 'flex:1;font-size:12px'),
+          BTN('🧹 Rellenar Limpiezas', '#0f766e', () => runEndUI('limp', 'Limpiezas'), 'flex:1;font-size:12px')
         )
       );
 
@@ -2163,7 +2456,7 @@
         const limpKeys = Object.keys(c.limpiezaMem || {}).length;
         body.append(E('div',
           limpKeys ? `✅ Plantilla de limpieza guardada (${limpKeys} campos).`
-            : '💡 Consejo: abre una Limpieza de línea ya hecha y pulsa el botón rojo para memorizarla.',
+            : '💡 Consejo: abre una Limpieza ya hecha y pulsa el botón rojo para memorizarla.',
           'font-size:11px;color:#475569;margin-top:4px'));
       }
     }
@@ -2173,7 +2466,7 @@
     // ---------------------------------------------------------------------
     if (cfg.tab === 'gh') {
       const LB = 'font-size:12px;font-weight:700;width:84px;color:#0f172a';
-      const repoI = INP('text', ghCfg.repo || '', 'usuario/repositorio (ej: miuser/solved-003n)');
+      const repoI = INP('text', ghCfg.repo || '', 'akramjabbari95-afk/solved');
       repoI.oninput = repoI.onchange = () => { ghCfg.repo = repoI.value.trim(); saveGh(); };
 
       const brI = INP('text', ghCfg.branch || 'main', 'main', 'max-width:95px');
@@ -2261,12 +2554,70 @@
           const upScBtn = BTN('📤 Subir archivo como script.js a GitHub', '#7c3aed', () => scInp.click(), 'flex:1;font-size:12px');
           return ROW(scInp, upScBtn);
         })(),
-        E('div', 'Repo público: pon solo usuario/repo para descargar en cualquier tablet sin token. El Token PAT solo hace falta si quieres subir cambios desde la tablet (o si el repo es privado).',
+        E('div', 'Repo público: descarga sin token en cualquier tablet. Token PAT solo para subir cambios o logs.',
           'font-size:11px;color:#475569;background:#f8fafc;padding:6px;border-radius:6px;margin-top:4px')
+      );
+    }
+
+    // ---------------------------------------------------------------------
+    // PESTAÑA 6: DIAGNÓSTICO Y LOG PARA GEMINI
+    // ---------------------------------------------------------------------
+    if (cfg.tab === 'log') {
+      const statusLog = E('div', '', 'font-size:12px;font-weight:600;color:#0369a1;margin:4px 0');
+      logBoxEl = E('div', '', 'background:#0f172a;color:#e2e8f0;border-radius:7px;padding:8px;font:11px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:6px 0');
+      logBoxEl.textContent = diagLogs.length
+        ? diagLogs.slice(-100).map(e => `[${e.t}] ${e.msg}`).join('\n')
+        : 'Sin eventos todavía. Usa Grabar, Rellenar o pulsa Escanear pantalla.';
+
+      body.append(
+        ROW(BTN('📸 Escanear pantalla actual (Diagnóstico)', '#0f766e', () => {
+          const snap = buildDiagnosticSnapshot();
+          statusLog.style.color = '#15803d';
+          statusLog.textContent = `✅ Escaneado: ${snap.sectionsIndex.length} secciones en lista, ${snap.cardsCount} tarjetas en pantalla.`;
+        }, 'flex:1')),
+        ROW(
+          BTN('☁️ Subir Log a GitHub', '#7c3aed', async () => {
+            statusLog.style.color = '#0369a1';
+            statusLog.textContent = 'Subiendo logs/diagnostico_ultimo.json...';
+            try {
+              await syncPushLogToGitHub(t => { statusLog.textContent = t; });
+              statusLog.style.color = '#15803d';
+              statusLog.textContent = '✅ Subido a logs/diagnostico_ultimo.json en GitHub.';
+            } catch (e) {
+              statusLog.style.color = '#dc2626';
+              statusLog.textContent = '❌ ' + e.message;
+            }
+          }, 'flex:1;font-size:12px'),
+          BTN('📋 Copiar', '#0284c7', async () => {
+            const snap = lastDiagSnapshot || buildDiagnosticSnapshot();
+            const txt = J.stringify(snap, null, 2);
+            try { await navigator.clipboard.writeText(txt); }
+            catch (e) {
+              const ta = E('textarea'); ta.value = txt; D.body.append(ta); ta.select(); D.execCommand('copy'); ta.remove();
+            }
+            statusLog.style.color = '#15803d';
+            statusLog.textContent = '✅ Log JSON copiado al portapapeles.';
+          }, 'padding:8px 10px;font-size:12px'),
+          BTN('💾 .json', '#475569', () => {
+            const snap = lastDiagSnapshot || buildDiagnosticSnapshot();
+            const blob = new Blob([J.stringify(snap, null, 2)], { type: 'application/json' });
+            const a = D.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `diagnostico_solved_${TODAY()}.json`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+            statusLog.style.color = '#15803d';
+            statusLog.textContent = '✅ Archivo .json descargado.';
+          }, 'padding:8px 10px;font-size:12px')
+        ),
+        statusLog,
+        logBoxEl,
+        ROW(BTN('Limpiar log', '#64748b', () => { diagLogs.length = 0; lastDiagSnapshot = null; render(); }, 'padding:5px 10px;font-size:11.5px'))
       );
     }
   };
 
   D.body.append(box);
+  addLog('ok', `Auto Solved Genérico v${VERSION} cargado en ${location.pathname}`);
   await render();
 })();
