@@ -1,235 +1,308 @@
 {
-  "generatedAt": "2026-12-17T19:03:25.785Z",
+  "generatedAt": "2026-12-17T20:14:27.642Z",
   "version": "6.0",
-  "url": "https://app.trysolved.com/checklist/preview/LZkGnK4YKoswMHmWQSMQ/section/15",
+  "url": "https://app.trysolved.com/checklist/preview/LZkGnK4YKoswMHmWQSMQ",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 792
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "CONTROL DE ENVASADO",
-  "onIndexPage": false,
-  "hasSaveBtn": true,
+  "sectionHeader": "",
+  "onIndexPage": true,
+  "hasSaveBtn": false,
   "hasBackBtn": true,
-  "sectionsIndex": [],
-  "cardsCount": 10,
-  "cards": [
+  "sectionsIndex": [
     {
-      "idx": 0,
-      "tag": "solved-control-card-collapsed",
-      "sec": "CONTROL DE ENVASADO",
-      "label": "NÚMERO DE ENVASE",
-      "cLbl": "NUMERO DE ENVASE",
-      "key": "CONTROL DE ENVASADO :: NUMERO DE ENVASE",
-      "kind": "done",
-      "currentValue": "31",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
+      "num": 1,
+      "title": "DATOS GENERALES",
+      "cleanSec": "DATOS GENERALES",
+      "isEnv": false,
+      "isCierre": false
     },
     {
-      "idx": 1,
-      "tag": "solved-control-card-collapsed",
-      "sec": "CONTROL DE ENVASADO",
-      "label": "HORA",
-      "cLbl": "HORA",
-      "key": "CONTROL DE ENVASADO :: HORA",
-      "kind": "done",
-      "currentValue": "17/12/2026",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
+      "num": 2,
+      "title": "CONTROL DE PRESIONES PASTER 2",
+      "cleanSec": "CONTROL DE PRESIONES PASTER 2",
+      "isEnv": false,
+      "isCierre": false
     },
     {
-      "idx": 2,
-      "tag": "solved-control-card-collapsed",
-      "sec": "CONTROL DE ENVASADO",
-      "label": "CAUDAL PASTER 2 (L/h) (FT-01)",
-      "cLbl": "CAUDAL PASTER 2 (L/H) (FT-01)",
-      "key": "CONTROL DE ENVASADO :: CAUDAL PASTER 2 (L/H) (FT-01)",
-      "kind": "done",
-      "currentValue": "2.500",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
+      "num": 3,
+      "title": "CONTROL INTEGRIDAD PANELES PASTER 2",
+      "cleanSec": "CONTROL INTEGRIDAD PANELES PASTER 2",
+      "isEnv": false,
+      "isCierre": false
     },
     {
-      "idx": 3,
-      "tag": "solved-control-card-collapsed",
-      "sec": "CONTROL DE ENVASADO",
-      "label": "TEMPERATURA PASTEURIZACIÓN (ºC) (PCC) TT-02",
-      "cLbl": "TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02",
-      "key": "CONTROL DE ENVASADO :: TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02",
-      "kind": "done",
-      "currentValue": "94,6",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
+      "num": 3,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
     },
     {
-      "idx": 4,
-      "tag": "solved-control-card-expanded",
-      "sec": "CONTROL DE ENVASADO",
-      "label": "TEMPERATURA ENFRIAMIENTO (ºC) TT-06",
-      "cLbl": "TEMPERATURA ENFRIAMIENTO (ºC) TT-06",
-      "key": "CONTROL DE ENVASADO :: TEMPERATURA ENFRIAMIENTO (ºC) TT-06",
-      "kind": "text",
-      "currentValue": "",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "textInputs": [
-        {
-          "tag": "input",
-          "type": "text",
-          "placeholder": "Introducir número",
-          "value": ""
-        }
-      ],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
+      "num": 3,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
     },
     {
-      "idx": 5,
-      "tag": "solved-control-card-expanded",
-      "sec": "CONTROL DE ENVASADO",
-      "label": "Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC)",
-      "cLbl": "Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC)",
-      "key": "CONTROL DE ENVASADO :: Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC)",
-      "kind": "text",
-      "currentValue": "",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "textInputs": [
-        {
-          "tag": "input",
-          "type": "text",
-          "placeholder": "Introducir número",
-          "value": ""
-        }
-      ],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
+      "num": 3,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
     },
     {
-      "idx": 6,
-      "tag": "solved-control-card-collapsed",
-      "sec": "CONTROL DE ENVASADO",
-      "label": "CABEZAL",
-      "cLbl": "CABEZAL",
-      "key": "CONTROL DE ENVASADO :: CABEZAL",
-      "kind": "done",
-      "currentValue": "CABEZAL A",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
+      "num": 3,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
     },
     {
-      "idx": 7,
-      "tag": "solved-control-card-expanded",
-      "sec": "CONTROL DE ENVASADO",
-      "label": "COMPROBACIÓN DE PESO (KG)",
-      "cLbl": "COMPROBACION DE PESO (KG)",
-      "key": "CONTROL DE ENVASADO :: COMPROBACION DE PESO (KG)",
-      "kind": "text",
-      "currentValue": "",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "textInputs": [
-        {
-          "tag": "input",
-          "type": "text",
-          "placeholder": "Introducir número",
-          "value": ""
-        }
-      ],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
+      "num": 3,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
     },
     {
-      "idx": 8,
-      "tag": "solved-control-card-expanded",
-      "sec": "CONTROL DE ENVASADO",
-      "label": "PESO VERIFICADO",
-      "cLbl": "PESO VERIFICADO",
-      "key": "CONTROL DE ENVASADO :: PESO VERIFICADO",
-      "kind": "chip",
-      "currentValue": "OK",
-      "chips": [
-        "NO OK",
-        "OK"
-      ],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
+      "num": 4,
+      "title": "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL",
+      "cleanSec": "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL",
+      "isEnv": false,
+      "isCierre": false
     },
     {
-      "idx": 9,
-      "tag": "solved-control-card-collapsed",
-      "sec": "CONTROL DE ENVASADO",
-      "label": "OPERARIO",
-      "cLbl": "OPERARIO",
-      "key": "CONTROL DE ENVASADO :: OPERARIO",
-      "kind": "done",
-      "currentValue": "286 JABBARI EL AZMI AKRAM",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
+      "num": 4,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 5,
+      "title": "ENVASE PRIMARIO",
+      "cleanSec": "ENVASE PRIMARIO",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 5,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 6,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 6,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 6,
+      "title": "ENVASE SECUNDARIO",
+      "cleanSec": "ENVASE SECUNDARIO",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 7,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 7,
+      "title": "ENVASE TERCIARIO",
+      "cleanSec": "ENVASE TERCIARIO",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 8,
+      "title": "ACCESORIOS",
+      "cleanSec": "ACCESORIOS",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 9,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 9,
+      "title": "CONTROL DE INICIO",
+      "cleanSec": "CONTROL DE INICIO",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "CONTROL DE ENVASADO nº1",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 11,
+      "title": "CONTROL DE ENVASADO nº2",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 11,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 12,
+      "title": "CONTROL DE ENVASADO nº3",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 13,
+      "title": "CONTROL DE ENVASADO nº4",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 14,
+      "title": "CONTROL DE ENVASADO nº5",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 15,
+      "title": "CONTROL DE ENVASADO nº6",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 15,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 16,
+      "title": "CONTROL DE ENVASADO nº7",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 17,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 17,
+      "title": "CONTROL FINAL",
+      "cleanSec": "CONTROL FINAL",
+      "isEnv": false,
+      "isCierre": true
+    },
+    {
+      "num": 18,
+      "title": "INCIDENCIAS",
+      "cleanSec": "INCIDENCIAS",
+      "isEnv": false,
+      "isCierre": true
+    },
+    {
+      "num": 19,
+      "title": "LIMPIEZAS DE LINEA",
+      "cleanSec": "LIMPIEZAS DE LINEA",
+      "isEnv": false,
+      "isCierre": true
+    },
+    {
+      "num": 20,
+      "title": "LIMPIEZAS DE ÁREA",
+      "cleanSec": "LIMPIEZAS DE AREA",
+      "isEnv": false,
+      "isCierre": true
+    },
+    {
+      "num": 21,
+      "title": "NOMBRE RESPONSABLE DE TURNO",
+      "cleanSec": "NOMBRE RESPONSABLE DE TURNO",
+      "isEnv": false,
+      "isCierre": true
     }
   ],
+  "cardsCount": 0,
+  "cards": [],
   "presets": {
     "active": "PET aloe vera 0,5 l",
     "counts": {
@@ -329,69 +402,16 @@
   "envJumpMin": 15,
   "envAutoNow": true,
   "limpiezaKeys": 0,
-  "lastRun": {
-    "kind": "envasado-siguientes-dos",
-    "at": "2026-12-17T19:02:53.176Z",
-    "failsCount": 3,
-    "fails": [
-      "TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (sin valor en la pestaña 2)",
-      "Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC) (sin valor en la pestaña 2)",
-      "COMPROBACIÓN DE PESO (KG) (sin valor en la pestaña 2)"
-    ],
-    "info": {
-      "hechos": 1,
-      "ultimoEnvase": 31,
-      "ultimaHora": "20:17",
-      "parado": false,
-      "completado": false,
-      "motivoArranque": "pantalla-rellena",
-      "arrancoEnEnvase": 31,
-      "secuencia": [
-        1,
-        2,
-        11,
-        12,
-        21,
-        22,
-        31,
-        32,
-        41,
-        42,
-        51,
-        52,
-        61,
-        62,
-        71,
-        72,
-        81,
-        82,
-        91,
-        92
-      ],
-      "huboSesion": false,
-      "pantallaRellena": true,
-      "envaseEnPantalla": 22
-    }
-  },
+  "lastRun": null,
   "repo": {
     "name": "akramjabbari95-afk/solved",
     "branch": "main"
   },
   "recentLogs": [
     {
-      "t": "20:02:12",
+      "t": "21:14:24",
       "level": "ok",
       "msg": "Auto Solved Genérico v6.0 cargado en /checklist/preview/LZkGnK4YKoswMHmWQSMQ"
-    },
-    {
-      "t": "20:02:41",
-      "level": "ok",
-      "msg": "💾 Envase #31 guardado"
-    },
-    {
-      "t": "20:02:51",
-      "level": "err",
-      "msg": "❌ No se pudo abrir envase 32: Solved volvió a la lista de Secciones tras guardar"
     }
   ]
 }
