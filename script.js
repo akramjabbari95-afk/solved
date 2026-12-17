@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.1)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.2)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '6.1';
+  const VERSION = '6.2';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1264,6 +1264,97 @@
     return e;
   };
 
+  // =========================================================================
+  // DETECTOR DE PRESET EQUIVOCADO (compara lo que hay en pantalla con cada preset)
+  // =========================================================================
+  const FIT_SKIP_RE = /^FECHA\b|HORA|OPERARIO|^LOTE\b|ENVASE/;
+
+  // Puntuacion en una seccion normal: cuantas etiquetas de pantalla tienen dato en ese preset
+  const scorePresetGen = (name, cards) => {
+    const pData = cfg.presets[name] || {};
+    let hits = 0, total = 0;
+    for (const c of cards) {
+      if (!c.cLbl || FIT_SKIP_RE.test(c.cLbl)) continue;
+      total++;
+      if (lookupPreset(pData, c)) hits++;
+    }
+    return { hits, total };
+  };
+
+  // Puntuacion en la seccion de envasado: los valores viven en presetEnv, no en presets
+  const scorePresetEnv = (name, cards) => {
+    const e = (cfg.presetEnv && cfg.presetEnv[name]) || null;
+    let hits = 0, total = 0;
+    for (const c of cards) {
+      const u = U(c.label);
+      const pr = paramFor(c);
+      if (pr) {
+        if (pr.chip) continue;
+        total++;
+        if (e && String((e.p || {})[pr.id] || '').trim()) hits++;
+      } else if (isPesoLabel(u)) {
+        total++;
+        if (e && String(e.peso || '').trim()) hits++;
+      } else if (c.cLbl && !FIT_SKIP_RE.test(c.cLbl)) {
+        total++;
+        if (e && e.f && (e.f[c.label] != null || e.f[c.cLbl] != null)) hits++;
+      }
+    }
+    return { hits, total };
+  };
+
+  // Puntuacion desde la lista de secciones (cuando no hay ninguna seccion abierta)
+  const scorePresetBySections = (name) => {
+    const pData = cfg.presets[name] || {};
+    const items = findSectionListItems(null, true);
+    let hits = 0;
+    for (const it of items) if (presetHasSectionData(pData, it.cleanSec)) hits++;
+    return { hits, total: items.length };
+  };
+
+  const presetFitScore = (name) => {
+    const cards = getCards().filter(c => c.kind !== 'file');
+    if (cards.length) {
+      return ENV_SEC_RE.test(getSectionHeader() || '') ? scorePresetEnv(name, cards) : scorePresetGen(name, cards);
+    }
+    return scorePresetBySections(name);
+  };
+
+  // Avisa si otro preset encaja claramente mejor que el activo.
+  // Devuelve true si se puede continuar; false si hay que parar (preset cambiado o duda).
+  const confirmPresetFit = async () => {
+    try {
+      const names = Object.keys(cfg.presets || {});
+      if (names.length < 2) return true;
+      const act = presetFitScore(cfg.activePreset);
+      if (!act.total) return true;
+      let best = cfg.activePreset, bestHits = act.hits;
+      for (const n of names) {
+        if (n === cfg.activePreset) continue;
+        const sc = presetFitScore(n);
+        if (sc.hits > bestHits) { best = n; bestHits = sc.hits; }
+      }
+      if (best === cfg.activePreset || bestHits < act.hits + 3) return true;
+      const msg = `El preset activo no parece el de este parte.\n\n` +
+        `Activo: "${cfg.activePreset}" → ${act.hits} de ${act.total} campos\n` +
+        `Encaja mejor: "${best}" → ${bestHits} de ${act.total} campos\n\n` +
+        `Aceptar = cambiar a "${best}" (luego vuelve a pulsar)\nCancelar = seguir con "${cfg.activePreset}"`;
+      if (confirm(msg)) {
+        cfg.activePreset = best;
+        cfg.envSession = null;
+        saveCfg();
+        addLog('warn', `🔁 Preset cambiado a "${best}": encajaba mejor con esta sección`);
+        await render();
+        return false;
+      }
+      addLog('warn', `⚠️ Se continúa con "${cfg.activePreset}" aunque encajaba mejor "${best}"`);
+      return true;
+    } catch (e) {
+      addLog('warn', '⚠️ No se pudo comprobar si el preset encaja: ' + e.message);
+      return true;
+    }
+  };
+
   const normNum = v => {
     let t = String(v || '').trim();
     if (/^[1-9]\d{0,2}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
@@ -2156,6 +2247,7 @@
             alert(`✅ Grabados ${n} datos en "${cfg.activePreset}".`);
           }, 'flex:1'),
           BTN('▶ Rellenar sección', '#16a34a', async () => {
+            if (!(await confirmPresetFit())) return;
             stopFlag = false;
             statusBox.textContent = 'Rellenando sección...';
             const failed = await applyPresetToCurrentSection(t => statusBox.textContent = t);
@@ -2184,6 +2276,7 @@
         ));
 
         const runBatchUI = async (mode) => {
+          if (mode === 'fill' && !(await confirmPresetFit())) return;
           stopFlag = false;
           const liveBar = E('div', '', 'display:flex;gap:6px;align-items:center');
           const liveTxt = E('span', mode === 'record' ? 'Iniciando grabación 100% automática...' : 'Iniciando rellenado 100% automático...', `flex:1;font-size:12px;font-weight:bold;color:${mode === 'record' ? '#b91c1c' : '#15803d'}`);
@@ -2451,6 +2544,7 @@
 
       const runEnv = async (semiTwo) => {
         if (!anyCards()) { alert('Abre primero una sección de "CONTROL DE ENVASADO" en Solved.'); return; }
+        if (!(await confirmPresetFit())) return;
         syncHoraFinAuto();
         saveCfg();
         const { a, b, bi, sq } = buildEnvSeq();
