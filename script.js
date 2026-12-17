@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v5.9)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.0)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '5.9';
+  const VERSION = '6.0';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1616,6 +1616,7 @@
         } catch (x) { return null; }
       })(),
       envSession: cfg.envSession || null,
+      envLast: cfg.envLast || null,
       envConfig: (() => {
         try {
           const e = getPresetEnv();
@@ -1836,9 +1837,18 @@
     if (pFile) {
       const parsed = J.parse(pFile.text());
       if (parsed && parsed.presets) {
+        // Conservar el punto de la tirada y el lote del dia: traer presets del repo no debe perderlos
+        const keepSession = cfg.envSession || null;
+        const keepLast = cfg.envLast || null;
+        const keepLote = cfg.loteManual || '';
+        const keepLoteDate = cfg.loteManualDate || '';
         cfg = normalizeCfg(parsed, true);
+        if (keepSession) cfg.envSession = keepSession;
+        if (keepLast) cfg.envLast = keepLast;
+        if (keepLote) { cfg.loteManual = keepLote; cfg.loteManualDate = keepLoteDate; }
         saveCfg();
         presetsOk = true;
+        if (keepSession || keepLast) addLog('info', 'ℹ️ Sincronización: se conservó por dónde ibas en la tirada');
       }
     }
 
@@ -2385,11 +2395,16 @@
 
       const openNextEnvSection = async (stopBtn, label) => {
         if (!anyCards() && onIndexPage()) {
+          addLog('err', `❌ No se pudo abrir ${label}: Solved volvió a la lista de Secciones tras guardar`);
           alert('Has vuelto a la lista de Secciones tras guardar. Abre la última sección de "CONTROL DE ENVASADO" y vuelve a pulsar.');
           return false;
         }
         const addBtn = QA('button, a, div, span').reverse().find(x => x.offsetWidth && !inPanel(x) && x.children.length < 3 && /adir secc/i.test(T(x)));
-        if (!addBtn) { alert('No se encontró el botón Añadir sección'); return false; }
+        if (!addBtn) {
+          addLog('err', `❌ No se pudo abrir ${label}: no se encontró el botón "Añadir sección"`);
+          alert('No se encontró el botón Añadir sección');
+          return false;
+        }
         const u0 = location.href;
         const firstCard0 = Q(CARD_SEL);
         stopBtn.textContent = `⏹ PARAR — Abriendo ${label}...`;
@@ -2407,7 +2422,9 @@
         await waitIdle(8000);
         await W(450);
         if (!stopFlag) await expandAllCardsIfNeeded(false);
-        return !stopFlag && anyCards();
+        const okOpen = !stopFlag && anyCards();
+        if (!okOpen && !stopFlag) addLog('err', `❌ No se pudo abrir ${label}: la sección nueva no cargó controles a tiempo`);
+        return okOpen;
       };
 
       const runEnv = async (semiTwo) => {
@@ -2427,10 +2444,17 @@
         let prevV = 0;
         let baseLastSec = null;
         let needNewForFirst = false;
+        let startReason = '';
+
+        // Marca del último envase del día, independiente de la clave de sesión:
+        // sobrevive a cambios de rango y a las sincronizaciones con GitHub
+        const lastMark = (cfg.envLast && cfg.envLast.date === cfg.date && cfg.envLast.preset === cfg.activePreset)
+          ? cfg.envLast : null;
 
         // Ambos modos ("Siguientes dos" y "Todo automático") respetan la sesión activa y evitan sobrescribir envases ya rellenos
         const hasValidSess = !!(cfg.envSession && cfg.envSession.key === key);
         if (hasValidSess) {
+          startReason = 'sesion';
           startIdx = Number(cfg.envSession.nextIdx || 0);
           prevV = Number(cfg.envSession.lastEv || 0);
           const sessSec = Number(cfg.envSession.lastSec);
@@ -2438,6 +2462,7 @@
           needNewForFirst = insp.isAlreadyFilled;
           // Si el usuario avanzó manualmente más envases en pantalla, resincronizar desde la pantalla actual
           if (insp.isAlreadyFilled && insp.envNum !== null && insp.envNum !== prevV) {
+            startReason = 'sesion+pantalla';
             const nextPos = sq.findIndex(v => v > insp.envNum);
             startIdx = nextPos === -1 ? sq.length : nextPos;
             prevV = insp.envNum;
@@ -2445,6 +2470,7 @@
           }
         } else if (insp.isAlreadyFilled) {
           // Sin sesión guardada pero la sección abierta ya tiene >= 2 parámetros rellenos: no sobrescribirla
+          startReason = 'pantalla-rellena';
           needNewForFirst = true;
           if (insp.envNum !== null) {
             const nextPos = sq.findIndex(v => v > insp.envNum);
@@ -2454,8 +2480,36 @@
             startIdx = M.min(1, sq.length);
           }
           baseLastSec = relSec(insp.timeSec !== null ? insp.timeSec : toSec(NOW_HHMM()), s1);
+        } else if (lastMark && Number(lastMark.ev) > 0) {
+          // Sin sesión y con la sección en pantalla vacía: usar la marca del último envase del día
+          const nextPos = sq.findIndex(v => v > Number(lastMark.ev));
+          const propIdx = nextPos === -1 ? sq.length : nextPos;
+          if (propIdx >= sq.length) {
+            cfg.envSession = null;
+            sv();
+            alert(`✅ La última marca de hoy dice que ya llegaste al envase ${lastMark.ev}, final de la tirada.`);
+            await render();
+            return;
+          }
+          const propEv = sq[propIdx];
+          const horaTxt = lastMark.hhmm ? ` a las ${lastMark.hhmm}` : '';
+          if (!confirm(`No tengo la sesión guardada, pero hoy ibas por el envase ${lastMark.ev}${horaTxt}.\n\n¿Sigo desde el envase ${propEv}?\n\nAceptar = seguir desde ${propEv}\nCancelar = no hacer nada`)) {
+            await render();
+            return;
+          }
+          startReason = 'marca-ultimo-envase';
+          startIdx = propIdx;
+          prevV = Number(lastMark.ev);
+          needNewForFirst = insp.isAlreadyFilled;
+          baseLastSec = relSec(lastMark.sec != null ? Number(lastMark.sec) : toSec(NOW_HHMM()), s1);
         } else {
-          // Sección nueva vacía al inicio de la tirada
+          // Ni sesión, ni pantalla rellena, ni marca del día: no empezar la tirada de cero por mi cuenta
+          if (!confirm(`No sé por dónde va la tirada: no hay sesión guardada y la sección en pantalla está vacía.\n\n¿Empiezo desde el primer envase (${sq[0]}) a las ${env.t1}?\n\nSi ibas por la mitad: pulsa Cancelar, abre la última sección ya rellenada y vuelve a pulsar.`)) {
+            addLog('warn', '⚠️ Envasado cancelado: no se pudo determinar por dónde iba la tirada');
+            await render();
+            return;
+          }
+          startReason = 'desde-cero-confirmado';
           startIdx = 0;
           needNewForFirst = false;
           baseLastSec = null;
@@ -2550,11 +2604,19 @@
             lastDoneSec = curT;
 
             // Marcar progreso tras confirmar el guardado para poder alternar o reanudar sin saltarse envases
+            const secNorm = ((lastDoneSec % 86400) + 86400) % 86400;
             cfg.envSession = {
               key,
               nextIdx: i + 1,
               lastEv: lastDoneEv,
-              lastSec: ((lastDoneSec % 86400) + 86400) % 86400
+              lastSec: secNorm
+            };
+            cfg.envLast = {
+              date: cfg.date,
+              preset: cfg.activePreset,
+              ev: lastDoneEv,
+              sec: secNorm,
+              hhmm: fromSec(lastDoneSec)
             };
             sv();
 
@@ -2584,7 +2646,7 @@
           await render();
         }
 
-        setLastRun(semiTwo ? 'envasado-siguientes-dos' : 'envasado-todo', [...new Set(failedEnv)], { hechos: doneCount, ultimoEnvase: lastDoneEv, ultimaHora: fromSec(lastDoneSec), parado: !!stopFlag, completado: completedAll });
+        setLastRun(semiTwo ? 'envasado-siguientes-dos' : 'envasado-todo', [...new Set(failedEnv)], { hechos: doneCount, ultimoEnvase: lastDoneEv, ultimaHora: fromSec(lastDoneSec), parado: !!stopFlag, completado: completedAll, motivoArranque: startReason, arrancoEnEnvase: sq[startIdx], secuencia: sq, huboSesion: hasValidSess, pantallaRellena: insp.isAlreadyFilled, envaseEnPantalla: insp.envNum });
         if (failedEnv.length) alert('⚠️ Revisa:\n- ' + [...new Set(failedEnv)].join('\n- '));
         else if (doneCount > 0 && !stopFlag) {
           const left = sq.length - (cfg.envSession ? cfg.envSession.nextIdx : sq.length);
