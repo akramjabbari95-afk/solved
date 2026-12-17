@@ -1,454 +1,977 @@
 {
-  "generatedAt": "2026-12-16T06:07:55.482Z",
-  "version": "4.0.0",
-  "url": "https://app.trysolved.com/checklist/preview/15bNjp4cwG2ifWN9mVe7",
+  "generatedAt": "2026-12-17T16:10:13.415Z",
+  "version": "5.4",
+  "url": "https://app.trysolved.com/checklist/preview/ueELTlNR1g1aQTtYyTKD/section/20",
   "title": "Solved",
   "viewport": {
     "w": 600,
-    "h": 786
+    "h": 792
   },
-  "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
-  "summary": {
-    "totalControls": 5,
-    "byKind": {
-      "file": 2,
-      "input": 1,
-      "btngroup": 2
-    },
-    "fileInputsCount": 2,
-    "photoButtonsCount": 5,
-    "formImagesCount": 2,
-    "liveInterceptedPhotos": 0
-  },
-  "accordions": [
+  "activePreset": "ASEPT BAGUSAT. 220KG",
+  "sectionHeader": "CONTROL DE ENVASADO",
+  "onIndexPage": false,
+  "hasSaveBtn": true,
+  "hasBackBtn": true,
+  "sectionsIndex": [],
+  "cardsCount": 10,
+  "cards": [
     {
-      "tag": "button",
-      "expanded": "false",
-      "text": "notifications 6",
-      "cls": "mat-mdc-tooltip-trigger w-8 h-10 md:w-9 md:h-11 xl:w-10"
+      "idx": 0,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "NÚMERO DE ENVASE",
+      "cLbl": "NUMERO DE ENVASE",
+      "key": "CONTROL DE ENVASADO :: NUMERO DE ENVASE",
+      "kind": "done",
+      "currentValue": "52",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "tag": "button",
-      "expanded": "false",
-      "text": "S",
-      "cls": "mat-mdc-tooltip-trigger flex items-center justify-center cursor-pointer bg-transparent"
-    },
-    {
-      "tag": "button",
-      "expanded": "false",
-      "text": "more_vert",
-      "cls": "mat-mdc-menu-trigger flex items-center justify-center w-8 h-8"
-    }
-  ],
-  "fileInputsAndMedia": {
-    "fileInputs": [
-      {
-        "domIdx": 0,
-        "section": "General",
-        "label": "Riverbend",
-        "meta": {
+      "idx": 1,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "HORA",
+      "cLbl": "HORA",
+      "key": "CONTROL DE ENVASADO :: HORA",
+      "kind": "datetime",
+      "currentValue": "2026-12-17",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [
+        {
           "tag": "input",
-          "cls": "",
-          "attrs": {
-            "type": "file",
-            "accept": "image/*"
-          },
-          "vis": false,
-          "text": ""
+          "type": "date",
+          "placeholder": "",
+          "value": "2026-12-17"
         },
-        "ancestors": [
-          "div.relative.group",
-          "div.w-full.flex.justify-center",
-          "div.flex.flex-col.items-center.gap-y-2.m-1",
-          "div.flex-shrink-0.bg-white.p-1",
-          "div.flex.flex-col.h-full"
-        ],
-        "filesCount": 0
-      },
-      {
-        "domIdx": 1,
-        "section": "General",
-        "label": "Auto Solved 003-n (v5.3)",
-        "meta": {
+        {
           "tag": "input",
-          "cls": "",
-          "attrs": {
-            "type": "file",
-            "accept": ".js,.txt"
-          },
-          "vis": false,
-          "text": ""
-        },
-        "ancestors": [
-          "div",
-          "div",
-          "div"
-        ],
-        "filesCount": 0
-      }
-    ],
-    "photoButtons": [
-      {
-        "section": "General",
-        "label": "4 ENVASE PRIMARIO (botella PET) keyboard_arrow_down 4/4 SALA MEZCLAS 2 4 Controles chevron_right",
-        "meta": {
-          "tag": "button",
-          "cls": "inline-flex items-center px-3 py-2 md:px-3 md:py-2 xl:px-3.5 xl:py-2",
-          "attrs": {
-            "data-testid": "add-section-btn"
-          },
-          "vis": true,
-          "text": "add_circle_outline Añadir sección ENVASE PRIMARIO (botella PET)"
-        },
-        "ancestors": [
-          "div.flex.justify-center.py-1.5.md:py-1.5",
-          "div.space-y-2.md:space-y-2.xl:space-y-2.5.md:max-w-[96%].mx-auto",
-          "div.rounded-lg.shadow-sm.border.border-gray-200.p-3",
-          "solved-checklist-preview-tidy"
-        ],
-        "hasChildFileInput": false
-      },
-      {
-        "section": "General",
-        "label": "5 ENVASE PRIMARIO (tapón) keyboard_arrow_down 4/4 SALA MEZCLAS 2 4 Controles chevron_right",
-        "meta": {
-          "tag": "button",
-          "cls": "inline-flex items-center px-3 py-2 md:px-3 md:py-2 xl:px-3.5 xl:py-2",
-          "attrs": {
-            "data-testid": "add-section-btn"
-          },
-          "vis": true,
-          "text": "add_circle_outline Añadir sección ENVASE PRIMARIO (tapón)"
-        },
-        "ancestors": [
-          "div.flex.justify-center.py-1.5.md:py-1.5",
-          "div.space-y-2.md:space-y-2.xl:space-y-2.5.md:max-w-[96%].mx-auto",
-          "div.rounded-lg.shadow-sm.border.border-gray-200.p-3",
-          "solved-checklist-preview-tidy"
-        ],
-        "hasChildFileInput": false
-      },
-      {
-        "section": "General",
-        "label": "6 ENVASE PRIMARIO (etiqueta) keyboard_arrow_down 4/4 SALA MEZCLAS 2 4 Controles chevron_right",
-        "meta": {
-          "tag": "button",
-          "cls": "inline-flex items-center px-3 py-2 md:px-3 md:py-2 xl:px-3.5 xl:py-2",
-          "attrs": {
-            "data-testid": "add-section-btn"
-          },
-          "vis": true,
-          "text": "add_circle_outline Añadir sección ENVASE PRIMARIO (etiqueta)"
-        },
-        "ancestors": [
-          "div.flex.justify-center.py-1.5.md:py-1.5",
-          "div.space-y-2.md:space-y-2.xl:space-y-2.5.md:max-w-[96%].mx-auto",
-          "div.rounded-lg.shadow-sm.border.border-gray-200.p-3",
-          "solved-checklist-preview-tidy"
-        ],
-        "hasChildFileInput": false
-      },
-      {
-        "section": "General",
-        "label": "7 ENVASE SECUNDARIO (caja) keyboard_arrow_down 3/3 SALA MEZCLAS 2 3 Controles chevron_right",
-        "meta": {
-          "tag": "button",
-          "cls": "inline-flex items-center px-3 py-2 md:px-3 md:py-2 xl:px-3.5 xl:py-2",
-          "attrs": {
-            "data-testid": "add-section-btn"
-          },
-          "vis": true,
-          "text": "add_circle_outline Añadir sección ENVASE SECUNDARIO (caja)"
-        },
-        "ancestors": [
-          "div.flex.justify-center.py-1.5.md:py-1.5",
-          "div.space-y-2.md:space-y-2.xl:space-y-2.5.md:max-w-[96%].mx-auto",
-          "div.rounded-lg.shadow-sm.border.border-gray-200.p-3",
-          "solved-checklist-preview-tidy"
-        ],
-        "hasChildFileInput": false
-      },
-      {
-        "section": "General",
-        "label": "15 CONTROL DE ENVASADO nº5 keyboard_arrow_down 12/12 HORA:11/12/2026 14:10 SALA MEZCLAS 2 12 Controles chevron_right",
-        "meta": {
-          "tag": "button",
-          "cls": "inline-flex items-center px-3 py-2 md:px-3 md:py-2 xl:px-3.5 xl:py-2",
-          "attrs": {
-            "data-testid": "add-section-btn"
-          },
-          "vis": true,
-          "text": "add_circle_outline Añadir sección CONTROL DE ENVASADO"
-        },
-        "ancestors": [
-          "div.flex.justify-center.py-1.5.md:py-1.5",
-          "div.space-y-2.md:space-y-2.xl:space-y-2.5.md:max-w-[96%].mx-auto",
-          "div.rounded-lg.shadow-sm.border.border-gray-200.p-3",
-          "solved-checklist-preview-tidy"
-        ],
-        "hasChildFileInput": false
-      }
-    ],
-    "formImages": [
-      {
-        "section": "General",
-        "label": "Solved",
-        "srcPrefix": "https://app.trysolved.com/assets/logo/solvedJustLogoWhite.png",
-        "w": 168,
-        "h": 171,
-        "ancestors": [
-          "a.hidden",
-          "div.navbar-logo-container",
-          "mat-toolbar.mat-toolbar.mat-toolbar-single-row",
-          "solved-root"
-        ]
-      },
-      {
-        "section": "General",
-        "label": "Riverbend",
-        "srcPrefix": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3",
-        "w": 200,
-        "h": 200,
-        "ancestors": [
-          "div.relative.rounded-xl.overflow-hidden.bg-white.shadow-md",
-          "div.relative.group",
-          "div.w-full.flex.justify-center",
-          "div.flex.flex-col.items-center.gap-y-2.m-1"
-        ]
-      }
-    ]
-  },
-  "controls": [
-    {
-      "key": "general||riverbend||file||0",
-      "kind": "file",
-      "section": "General",
-      "label": "Riverbend",
-      "occ": 0,
-      "value": "files:0",
-      "meta": {
-        "tag": "input",
-        "cls": "",
-        "attrs": {
-          "type": "file",
-          "accept": "image/*"
-        },
-        "vis": false,
-        "text": ""
-      },
-      "ancestors": [
-        "div.relative.group",
-        "div.w-full.flex.justify-center",
-        "div.flex.flex-col.items-center.gap-y-2.m-1"
-      ]
-    },
-    {
-      "key": "general||search||input||0",
-      "kind": "input",
-      "subType": "text",
-      "section": "General",
-      "label": "search",
-      "occ": 0,
-      "value": "",
-      "meta": {
-        "tag": "input",
-        "cls": "w-full pl-10 pr-10 py-2 text-sm border border-gray-300 rounded-lg",
-        "attrs": {
-          "type": "text",
-          "placeholder": "Buscar secciones..."
-        },
-        "vis": true,
-        "text": ""
-      },
-      "ancestors": [
-        "div.relative",
-        "div.md:max-w-[96%].mx-auto.mt-2.mb-1",
-        "div.rounded-lg.shadow-sm.border.border-gray-200.p-3"
-      ]
-    },
-    {
-      "key": "general||auto solved 003-n (v5.3)||file||0",
-      "kind": "file",
-      "section": "General",
-      "label": "Auto Solved 003-n (v5.3)",
-      "occ": 0,
-      "value": "files:0",
-      "meta": {
-        "tag": "input",
-        "cls": "",
-        "attrs": {
-          "type": "file",
-          "accept": ".js,.txt"
-        },
-        "vis": false,
-        "text": ""
-      },
-      "ancestors": [
-        "div",
-        "div",
-        "div"
-      ]
-    },
-    {
-      "key": "general||id: 26_11504 003-s control de proceso de paster linea pet. parametros tecnicos rev 2 encargados +5||btngroup||0",
-      "kind": "btngroup",
-      "section": "General",
-      "label": "ID: 26_11504 003-s CONTROL DE PROCESO DE PASTER LÍNEA PET. PARÁMETROS TÉCNICOS rev 2 Encargados +5",
-      "occ": 0,
-      "value": "check_circle",
-      "options": [
-        "check_circle",
-        "not_interested"
+          "type": "time",
+          "placeholder": "",
+          "value": "16:19"
+        }
       ],
-      "meta": {
-        "tag": "div",
-        "cls": "flex items-center gap-1.5 px-1 mt-2",
-        "attrs": {},
-        "vis": true,
-        "text": "check_circle not_interested delete cancel more_vert"
-      },
-      "ancestors": [
-        "div.p-1.md:p-1.5.xl:p-2.5",
-        "div.shadow-sm.border.border-gray-200.rounded-lg.mx-auto",
-        "solved-checklist-preview-tidy"
-      ]
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "key": "general||not_interested||btngroup||0",
-      "kind": "btngroup",
-      "section": "General",
-      "label": "not_interested",
-      "occ": 0,
-      "value": "delete",
-      "options": [
-        "delete",
-        "cancel",
-        "more_vert"
+      "idx": 2,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "CAUDAL PASTER 2 (L/h) (FT-01)",
+      "cLbl": "CAUDAL PASTER 2 (L/H) (FT-01)",
+      "key": "CONTROL DE ENVASADO :: CAUDAL PASTER 2 (L/H) (FT-01)",
+      "kind": "done",
+      "currentValue": "8.500",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 3,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "TEMPERATURA PASTEURIZACIÓN (ºC) (PCC) TT-02",
+      "cLbl": "TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02",
+      "key": "CONTROL DE ENVASADO :: TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02",
+      "kind": "done",
+      "currentValue": "89,2",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 4,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "TEMPERATURA ENFRIAMIENTO (ºC) TT-06",
+      "cLbl": "TEMPERATURA ENFRIAMIENTO (ºC) TT-06",
+      "key": "CONTROL DE ENVASADO :: TEMPERATURA ENFRIAMIENTO (ºC) TT-06",
+      "kind": "done",
+      "currentValue": "16,4",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 5,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC)",
+      "cLbl": "Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC)",
+      "key": "CONTROL DE ENVASADO :: Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC)",
+      "kind": "done",
+      "currentValue": "100,5",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 6,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "CABEZAL",
+      "cLbl": "CABEZAL",
+      "key": "CONTROL DE ENVASADO :: CABEZAL",
+      "kind": "done",
+      "currentValue": "CABEZAL B",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 7,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "COMPROBACIÓN DE PESO (KG)",
+      "cLbl": "COMPROBACION DE PESO (KG)",
+      "key": "CONTROL DE ENVASADO :: COMPROBACION DE PESO (KG)",
+      "kind": "done",
+      "currentValue": "220,4",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 8,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "PESO VERIFICADO",
+      "cLbl": "PESO VERIFICADO",
+      "key": "CONTROL DE ENVASADO :: PESO VERIFICADO",
+      "kind": "chip",
+      "currentValue": "OK",
+      "chips": [
+        "NO OK",
+        "OK"
       ],
-      "meta": {
-        "tag": "div",
-        "cls": "flex items-center gap-1.5 ml-auto",
-        "attrs": {},
-        "vis": true,
-        "text": "delete cancel more_vert"
-      },
-      "ancestors": [
-        "div.flex.items-center.gap-1.5.px-1.mt-2",
-        "div.p-1.md:p-1.5.xl:p-2.5",
-        "div.shadow-sm.border.border-gray-200.rounded-lg.mx-auto"
-      ]
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 9,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "OPERARIO",
+      "cLbl": "OPERARIO",
+      "key": "CONTROL DE ENVASADO :: OPERARIO",
+      "kind": "done",
+      "currentValue": "286 JABBARI EL AZMI AKRAM",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     }
   ],
   "recentLogs": [
     {
-      "t": "07:01:57",
+      "t": "15:12:35",
       "level": "ok",
-      "msg": "Motor Genérico v4.0.0 iniciado en /checklist"
+      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
     },
     {
-      "t": "07:02:16",
-      "level": "info",
-      "msg": "Descargando desde GitHub..."
-    },
-    {
-      "t": "07:02:17",
-      "level": "warn",
-      "msg": "No existe presets_generico.json en GitHub."
-    },
-    {
-      "t": "07:03:15",
-      "level": "info",
-      "msg": "=== INICIO GRABACION PRESET \"PET aloe vera 0,5 l\" ==="
-    },
-    {
-      "t": "07:03:16",
-      "level": "info",
-      "msg": "Auto-desplegadas 2 secciones/acordeones."
-    },
-    {
-      "t": "07:03:16",
-      "level": "warn",
-      "msg": "Foto en [General] Riverbend: miniatura detectada pero bloqueada por CORS (https://firebasestorage.googleapis.com/v0/b/try-solved.appsp). Súbela una vez con el panel abierto o en pestaña 📷 Fotos."
-    },
-    {
-      "t": "07:03:16",
-      "level": "info",
-      "msg": "Hueco foto vacio detectado: [General] Riverbend (fileIdx=0)"
-    },
-    {
-      "t": "07:03:16",
-      "level": "info",
-      "msg": "Hueco foto vacio detectado: [General] Auto Solved 003-n (v5.3) (fileIdx=1)"
-    },
-    {
-      "t": "07:03:16",
+      "t": "15:12:35",
       "level": "ok",
-      "msg": "=== PRESET \"PET aloe vera 0,5 l\" GRABADO: 2 campos, 0 fotos (escaneados 5 controles) ==="
+      "msg": "✅ [25/42] 10. Controles: 8 datos grabados"
     },
     {
-      "t": "07:04:19",
+      "t": "15:12:36",
       "level": "info",
-      "msg": "=== INICIO RELLENO \"PET aloe vera 0,5 l\" (COMPLETO) ==="
+      "msg": "➡️ Entrando en [26/42] 10. Controles"
     },
     {
-      "t": "07:04:19",
-      "level": "info",
-      "msg": "Auto-desplegadas 2 secciones/acordeones."
-    },
-    {
-      "t": "07:04:19",
-      "level": "info",
-      "msg": "Buscando huecos de foto en pagina: 2 input[type=\"file\"] detectados."
-    },
-    {
-      "t": "07:04:19",
+      "t": "15:12:37",
       "level": "ok",
-      "msg": "=== FIN RELLENO: ✅ Campos: 0 rellenados, 2 ya igual, ⚠️ 0 no hallados | 📷 Fotos: 0/0 ==="
+      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
     },
     {
-      "t": "07:04:38",
-      "level": "info",
-      "msg": "=== INICIO GRABACION PRESET \"PET aloe vera 0,5 l\" ==="
-    },
-    {
-      "t": "07:04:39",
-      "level": "info",
-      "msg": "Auto-desplegadas 2 secciones/acordeones."
-    },
-    {
-      "t": "07:04:39",
-      "level": "warn",
-      "msg": "Foto en [General] Riverbend: miniatura detectada pero bloqueada por CORS (https://firebasestorage.googleapis.com/v0/b/try-solved.appsp). Súbela una vez con el panel abierto o en pestaña 📷 Fotos."
-    },
-    {
-      "t": "07:04:39",
-      "level": "info",
-      "msg": "Hueco foto vacio detectado: [General] Riverbend (fileIdx=0)"
-    },
-    {
-      "t": "07:04:39",
-      "level": "info",
-      "msg": "Hueco foto vacio detectado: [General] Auto Solved 003-n (v5.3) (fileIdx=1)"
-    },
-    {
-      "t": "07:04:39",
+      "t": "15:12:37",
       "level": "ok",
-      "msg": "=== PRESET \"PET aloe vera 0,5 l\" GRABADO: 2 campos, 0 fotos (escaneados 5 controles) ==="
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
     },
     {
-      "t": "07:07:45",
-      "level": "info",
-      "msg": "📸 Generando diagnostico completo del DOM..."
-    },
-    {
-      "t": "07:07:45",
+      "t": "15:12:37",
       "level": "ok",
-      "msg": "✅ Diagnostico listo: 5 controles, 2 input[file], 5 botones foto, 2 imgs."
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
     },
     {
-      "t": "07:07:55",
+      "t": "15:12:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
+    },
+    {
+      "t": "15:12:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
+    },
+    {
+      "t": "15:12:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
+    },
+    {
+      "t": "15:12:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
+    },
+    {
+      "t": "15:12:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
+    },
+    {
+      "t": "15:12:37",
+      "level": "ok",
+      "msg": "✅ [26/42] 10. Controles: 8 datos grabados"
+    },
+    {
+      "t": "15:12:38",
       "level": "info",
-      "msg": "📸 Generando diagnostico completo del DOM..."
+      "msg": "➡️ Entrando en [27/42] 10. Controles"
+    },
+    {
+      "t": "15:12:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
+    },
+    {
+      "t": "15:12:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
+    },
+    {
+      "t": "15:12:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
+    },
+    {
+      "t": "15:12:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
+    },
+    {
+      "t": "15:12:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
+    },
+    {
+      "t": "15:12:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
+    },
+    {
+      "t": "15:12:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
+    },
+    {
+      "t": "15:12:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
+    },
+    {
+      "t": "15:12:39",
+      "level": "ok",
+      "msg": "✅ [27/42] 10. Controles: 8 datos grabados"
+    },
+    {
+      "t": "15:12:40",
+      "level": "info",
+      "msg": "➡️ Entrando en [28/42] 10. Controles"
+    },
+    {
+      "t": "15:12:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
+    },
+    {
+      "t": "15:12:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
+    },
+    {
+      "t": "15:12:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
+    },
+    {
+      "t": "15:12:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
+    },
+    {
+      "t": "15:12:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
+    },
+    {
+      "t": "15:12:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
+    },
+    {
+      "t": "15:12:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
+    },
+    {
+      "t": "15:12:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
+    },
+    {
+      "t": "15:12:41",
+      "level": "ok",
+      "msg": "✅ [28/42] 10. Controles: 8 datos grabados"
+    },
+    {
+      "t": "15:12:42",
+      "level": "info",
+      "msg": "➡️ Entrando en [29/42] 10. Controles"
+    },
+    {
+      "t": "15:12:43",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
+    },
+    {
+      "t": "15:12:43",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
+    },
+    {
+      "t": "15:12:43",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
+    },
+    {
+      "t": "15:12:43",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
+    },
+    {
+      "t": "15:12:43",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
+    },
+    {
+      "t": "15:12:43",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
+    },
+    {
+      "t": "15:12:43",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
+    },
+    {
+      "t": "15:12:43",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
+    },
+    {
+      "t": "15:12:43",
+      "level": "ok",
+      "msg": "✅ [29/42] 10. Controles: 8 datos grabados"
+    },
+    {
+      "t": "15:12:44",
+      "level": "info",
+      "msg": "➡️ Entrando en [30/42] 10. Controles"
+    },
+    {
+      "t": "15:12:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
+    },
+    {
+      "t": "15:12:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
+    },
+    {
+      "t": "15:12:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
+    },
+    {
+      "t": "15:12:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
+    },
+    {
+      "t": "15:12:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
+    },
+    {
+      "t": "15:12:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
+    },
+    {
+      "t": "15:12:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
+    },
+    {
+      "t": "15:12:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
+    },
+    {
+      "t": "15:12:45",
+      "level": "ok",
+      "msg": "✅ [30/42] 10. Controles: 8 datos grabados"
+    },
+    {
+      "t": "15:12:46",
+      "level": "info",
+      "msg": "➡️ Entrando en [31/42] 10. Controles"
+    },
+    {
+      "t": "15:12:47",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
+    },
+    {
+      "t": "15:12:47",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
+    },
+    {
+      "t": "15:12:47",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
+    },
+    {
+      "t": "15:12:47",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
+    },
+    {
+      "t": "15:12:47",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
+    },
+    {
+      "t": "15:12:47",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
+    },
+    {
+      "t": "15:12:47",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
+    },
+    {
+      "t": "15:12:47",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
+    },
+    {
+      "t": "15:12:47",
+      "level": "ok",
+      "msg": "✅ [31/42] 10. Controles: 8 datos grabados"
+    },
+    {
+      "t": "15:12:48",
+      "level": "info",
+      "msg": "➡️ Entrando en [32/42] 10. Controles"
+    },
+    {
+      "t": "15:12:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
+    },
+    {
+      "t": "15:12:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
+    },
+    {
+      "t": "15:12:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
+    },
+    {
+      "t": "15:12:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
+    },
+    {
+      "t": "15:12:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
+    },
+    {
+      "t": "15:12:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
+    },
+    {
+      "t": "15:12:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
+    },
+    {
+      "t": "15:12:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
+    },
+    {
+      "t": "15:12:49",
+      "level": "ok",
+      "msg": "✅ [32/42] 10. Controles: 8 datos grabados"
+    },
+    {
+      "t": "15:12:51",
+      "level": "info",
+      "msg": "➡️ Entrando en [33/42] 10. Controles"
+    },
+    {
+      "t": "15:12:52",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
+    },
+    {
+      "t": "15:12:52",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
+    },
+    {
+      "t": "15:12:52",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
+    },
+    {
+      "t": "15:12:52",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
+    },
+    {
+      "t": "15:12:52",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
+    },
+    {
+      "t": "15:12:52",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
+    },
+    {
+      "t": "15:12:52",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
+    },
+    {
+      "t": "15:12:52",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
+    },
+    {
+      "t": "15:12:52",
+      "level": "ok",
+      "msg": "✅ [33/42] 10. Controles: 8 datos grabados"
+    },
+    {
+      "t": "15:12:53",
+      "level": "info",
+      "msg": "➡️ Entrando en [34/42] 10. Controles"
+    },
+    {
+      "t": "15:12:54",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] NUMERO DE ENVASE (done) = \"1\""
+    },
+    {
+      "t": "15:12:54",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER 2 (L/H) (FT-01) (done) = \"3500\""
+    },
+    {
+      "t": "15:12:54",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02 (done) = \"91,2\""
+    },
+    {
+      "t": "15:12:54",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) TT-06 (done) = \"16,2\""
+    },
+    {
+      "t": "15:12:54",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] Tª CAMARA (ºC) PCC (TT-A01) (>90ºC) (done) = \"95,2\""
+    },
+    {
+      "t": "15:12:54",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION TANQUE PCC (PT0101) (0-3BAR) (done) = \"0,32\""
+    },
+    {
+      "t": "15:12:54",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL MASICO (PULSOS) (done) = \"9700\""
+    },
+    {
+      "t": "15:12:54",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] COMPROBACION DE PESO (KG) (done) = \"10,1\""
+    },
+    {
+      "t": "15:12:54",
+      "level": "ok",
+      "msg": "✅ [34/42] 10. Controles: 8 datos grabados"
+    },
+    {
+      "t": "15:12:55",
+      "level": "info",
+      "msg": "➡️ Entrando en [35/42] 11. Controles"
+    },
+    {
+      "t": "15:12:56",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ZONAS (done) = \"BTD, LLENADORA BIB, PASTER 2\""
+    },
+    {
+      "t": "15:12:56",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TIPO (done) = \"LIMPIEZA SOSA\""
+    },
+    {
+      "t": "15:12:56",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONDUCTIVIDAD SOSA (MS) (SOLO PARA LIMPIEZA SOSA) (done) = \"145\""
+    },
+    {
+      "t": "15:12:56",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA SOSA (ºC) (SOLO PARA LIMPIEZA SOSA) (done) = \"45\""
+    },
+    {
+      "t": "15:12:56",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] POST ALERGENO (done) = \"NO\""
+    },
+    {
+      "t": "15:12:56",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PH AGUA DE ENJUAGUE (SOLO PARA LIMPIEZA SOSA) (done) = \"OK\""
+    },
+    {
+      "t": "15:12:56",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ANALISIS DE SO2 EN AGUA DE ENJUAGUE (PPM) (LABORATORIO) (SOLO PARA LIMPIEZAS POST ALERGENO) (done) = \"N/A\""
+    },
+    {
+      "t": "15:12:56",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ANALISTA LABORATORIO (done) = \"Julieta\""
+    },
+    {
+      "t": "15:12:56",
+      "level": "ok",
+      "msg": "✅ [35/42] 11. Controles: 8 datos grabados"
+    },
+    {
+      "t": "15:12:57",
+      "level": "info",
+      "msg": "➡️ Entrando en [36/42] 15. Controles"
+    },
+    {
+      "t": "15:12:58",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] FABRICACION TURNO 1 (done) = \"360\""
+    },
+    {
+      "t": "15:12:58",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] FABRICACION TURNO 2 (done) = \"91\""
+    },
+    {
+      "t": "15:12:58",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] FABRICACION TURNO 3 (done) = \"0\""
+    },
+    {
+      "t": "15:12:58",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ESTADO FINAL DEL FILTRO MALLA (done) = \"OK\""
+    },
+    {
+      "t": "15:12:58",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ESTADO FINAL DEL FILTRO METALICO (done) = \"OK\""
+    },
+    {
+      "t": "15:12:58",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTROL DE ETIQUETADO FINAL (done) = \"OK\""
+    },
+    {
+      "t": "15:12:58",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CANTIDAD PRODUCTO ENVASADO (UNIDADES) (done) = \"451\""
+    },
+    {
+      "t": "15:12:58",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] MERMAS MATERIAL AUXILIAR - ENVASE PRIMARIO (UNIDADES) (done) = \"3\""
+    },
+    {
+      "t": "15:12:58",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] MERMAS MATERIAL AUXILIAR - ENVASE SECUNDARIO (UNIDADES) (done) = \"1\""
+    },
+    {
+      "t": "15:12:58",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] MERMAS MATERIAL AUXILIAR - ENVASE TERCIARIO (UNIDADES) (done) = \"0\""
+    },
+    {
+      "t": "15:12:58",
+      "level": "ok",
+      "msg": "✅ [36/42] 15. Controles: 10 datos grabados"
+    },
+    {
+      "t": "15:12:59",
+      "level": "info",
+      "msg": "➡️ Entrando en [37/42] 17. Controles"
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TAMANO DEL FILTRO MALLA (MICRAS) (done) = \"400\""
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ESTADO INICIAL DEL FILTRO MALLA (done) = \"OK\""
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TAMANO DEL FILTRO METALICO PASTER 2 (MICRAS) (done) = \"0,5\""
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ESTADO INICIAL DEL FILTRO METALICO (done) = \"OK\""
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEST DE RECIRCULACION DEL PASTER 2 (done) = \"OK\""
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA DE RECIRCULACION PASTER 2 (done) = \"90\""
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEST DE RECIRCULACION CABEZAL DE LLENADO (done) = \"OK\""
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA DE RECIRCULACION CABEZAL DE LLENADO (done) = \"100\""
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LIMPIEZA DE EQUIPOS/UTENSILIOS (done) = \"OK\""
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTROL DE MATERIAL DE ENVASADO (done) = \"OK\""
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTROL DE ETIQUETADO INICIAL (done) = \"OK\""
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...) (done) = \"OK\""
+    },
+    {
+      "t": "15:13:00",
+      "level": "ok",
+      "msg": "✅ [37/42] 17. Controles: 12 datos grabados"
+    },
+    {
+      "t": "15:13:01",
+      "level": "info",
+      "msg": "➡️ Entrando en [38/42] 25. CONTROL FINAL"
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] FABRICACION TURNO 1 (done) = \"360\""
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] FABRICACION TURNO 2 (done) = \"91\""
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] FABRICACION TURNO 3 (done) = \"0\""
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] ESTADO FINAL DEL FILTRO MALLA (done) = \"OK\""
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] ESTADO FINAL DEL FILTRO METALICO (done) = \"OK\""
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] CONTROL DE ETIQUETADO FINAL (done) = \"OK\""
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] CANTIDAD PRODUCTO ENVASADO (UNIDADES) (done) = \"451\""
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] MERMAS MATERIAL AUXILIAR - ENVASE PRIMARIO (UNIDADES) (done) = \"3\""
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] MERMAS MATERIAL AUXILIAR - ENVASE SECUNDARIO (UNIDADES) (done) = \"1\""
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] MERMAS MATERIAL AUXILIAR - ENVASE TERCIARIO (UNIDADES) (done) = \"0\""
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "✅ [38/42] 25. CONTROL FINAL: 10 datos grabados"
+    },
+    {
+      "t": "15:13:03",
+      "level": "info",
+      "msg": "➡️ Entrando en [39/42] 26. INCIDENCIAS"
+    },
+    {
+      "t": "15:13:04",
+      "level": "ok",
+      "msg": "⏺️ [INCIDENCIAS] DESCRIPCION (done) = \"N/A\""
+    },
+    {
+      "t": "15:13:04",
+      "level": "ok",
+      "msg": "✅ [39/42] 26. INCIDENCIAS: 1 datos grabados"
+    },
+    {
+      "t": "15:13:05",
+      "level": "info",
+      "msg": "➡️ Entrando en [40/42] 27. LIMPIEZAS DE LINEA"
+    },
+    {
+      "t": "15:13:06",
+      "level": "ok",
+      "msg": "✅ [40/42] 27. LIMPIEZAS DE LINEA: 8 datos grabados"
+    },
+    {
+      "t": "15:13:07",
+      "level": "info",
+      "msg": "➡️ Entrando en [41/42] 28. LIMPIEZAS DE ÁREA"
+    },
+    {
+      "t": "15:13:08",
+      "level": "ok",
+      "msg": "✅ [41/42] 28. LIMPIEZAS DE ÁREA: 2 datos grabados"
+    },
+    {
+      "t": "15:13:09",
+      "level": "info",
+      "msg": "➡️ Entrando en [42/42] 29. NOMBRE RESPONSABLE DE TURNO"
+    },
+    {
+      "t": "15:13:10",
+      "level": "ok",
+      "msg": "✅ [42/42] 29. NOMBRE RESPONSABLE DE TURNO: 0 datos grabados"
+    },
+    {
+      "t": "15:13:11",
+      "level": "ok",
+      "msg": "=== FIN AUTO: 42/42 secciones, 250 ops, 0 avisos ==="
     }
   ]
 }
