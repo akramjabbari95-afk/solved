@@ -1,308 +1,384 @@
 {
-  "generatedAt": "2026-12-17T20:14:27.642Z",
+  "generatedAt": "2026-12-17T20:14:40.829Z",
   "version": "6.0",
-  "url": "https://app.trysolved.com/checklist/preview/LZkGnK4YKoswMHmWQSMQ",
+  "url": "https://app.trysolved.com/checklist/preview/LZkGnK4YKoswMHmWQSMQ/section/16",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 792
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "",
-  "onIndexPage": true,
-  "hasSaveBtn": false,
+  "sectionHeader": "CONTROL FINAL",
+  "onIndexPage": false,
+  "hasSaveBtn": true,
   "hasBackBtn": true,
-  "sectionsIndex": [
+  "sectionsIndex": [],
+  "cardsCount": 15,
+  "cards": [
     {
-      "num": 1,
-      "title": "DATOS GENERALES",
-      "cleanSec": "DATOS GENERALES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 0,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "FABRICACIÓN TURNO 1",
+      "cLbl": "FABRICACION TURNO 1",
+      "key": "CONTROL FINAL :: FABRICACION TURNO 1",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "placeholder": "Mensaje",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 2,
-      "title": "CONTROL DE PRESIONES PASTER 2",
-      "cleanSec": "CONTROL DE PRESIONES PASTER 2",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 1,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "FABRICACIÓN TURNO 2",
+      "cLbl": "FABRICACION TURNO 2",
+      "key": "CONTROL FINAL :: FABRICACION TURNO 2",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "placeholder": "Mensaje",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 3,
-      "title": "CONTROL INTEGRIDAD PANELES PASTER 2",
-      "cleanSec": "CONTROL INTEGRIDAD PANELES PASTER 2",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 2,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "FABRICACIÓN TURNO 3",
+      "cLbl": "FABRICACION TURNO 3",
+      "key": "CONTROL FINAL :: FABRICACION TURNO 3",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "placeholder": "Mensaje",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 3,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 3,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Hora fin",
+      "cLbl": "HORA FIN",
+      "key": "CONTROL FINAL :: HORA FIN",
+      "kind": "datetime",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "date",
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "type": "time",
+          "placeholder": "",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 3,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 4,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Estado final del filtro malla",
+      "cLbl": "ESTADO FINAL DEL FILTRO MALLA",
+      "key": "CONTROL FINAL :: ESTADO FINAL DEL FILTRO MALLA",
+      "kind": "chip",
+      "currentValue": "",
+      "chips": [
+        "NO OK",
+        "OK"
+      ],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 3,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 5,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Estado final del filtro malla (adjuntar foto) *",
+      "cLbl": "ESTADO FINAL DEL FILTRO MALLA (ADJUNTAR FOTO)",
+      "key": "CONTROL FINAL :: ESTADO FINAL DEL FILTRO MALLA (ADJUNTAR FOTO)",
+      "kind": "file",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": true,
+      "photoSlotGuess": "final_malla",
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 3,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 6,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Estado final del filtro metálico",
+      "cLbl": "ESTADO FINAL DEL FILTRO METALICO",
+      "key": "CONTROL FINAL :: ESTADO FINAL DEL FILTRO METALICO",
+      "kind": "chip",
+      "currentValue": "",
+      "chips": [
+        "NO OK",
+        "OK"
+      ],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 3,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 7,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Estado final del filtro metálico (adjuntar foto) *",
+      "cLbl": "ESTADO FINAL DEL FILTRO METALICO (ADJUNTAR FOTO)",
+      "key": "CONTROL FINAL :: ESTADO FINAL DEL FILTRO METALICO (ADJUNTAR FOTO)",
+      "kind": "file",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": true,
+      "photoSlotGuess": "final_metal",
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 4,
-      "title": "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL",
-      "cleanSec": "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 8,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Control de etiquetado final",
+      "cLbl": "CONTROL DE ETIQUETADO FINAL",
+      "key": "CONTROL FINAL :: CONTROL DE ETIQUETADO FINAL",
+      "kind": "chip",
+      "currentValue": "",
+      "chips": [
+        "NO OK",
+        "OK"
+      ],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 9,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Control de etiquetado final (adjuntar imagen) *",
+      "cLbl": "CONTROL DE ETIQUETADO FINAL (ADJUNTAR IMAGEN)",
+      "key": "CONTROL FINAL :: CONTROL DE ETIQUETADO FINAL (ADJUNTAR IMAGEN)",
+      "kind": "file",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": true,
+      "photoSlotGuess": null,
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 5,
-      "title": "ENVASE PRIMARIO",
-      "cleanSec": "ENVASE PRIMARIO",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 10,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Cantidad producto envasado (unidades)",
+      "cLbl": "CANTIDAD PRODUCTO ENVASADO (UNIDADES)",
+      "key": "CONTROL FINAL :: CANTIDAD PRODUCTO ENVASADO (UNIDADES)",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 5,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 11,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Mermas material auxiliar - Envase primario (unidades)",
+      "cLbl": "MERMAS MATERIAL AUXILIAR - ENVASE PRIMARIO (UNIDADES)",
+      "key": "CONTROL FINAL :: MERMAS MATERIAL AUXILIAR - ENVASE PRIMARIO (UNIDADES)",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 6,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 12,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Mermas material auxiliar - Envase secundario (unidades)",
+      "cLbl": "MERMAS MATERIAL AUXILIAR - ENVASE SECUNDARIO (UNIDADES)",
+      "key": "CONTROL FINAL :: MERMAS MATERIAL AUXILIAR - ENVASE SECUNDARIO (UNIDADES)",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 6,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 13,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Mermas material auxiliar - Envase terciario (unidades)",
+      "cLbl": "MERMAS MATERIAL AUXILIAR - ENVASE TERCIARIO (UNIDADES)",
+      "key": "CONTROL FINAL :: MERMAS MATERIAL AUXILIAR - ENVASE TERCIARIO (UNIDADES)",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 6,
-      "title": "ENVASE SECUNDARIO",
-      "cleanSec": "ENVASE SECUNDARIO",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 7,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 7,
-      "title": "ENVASE TERCIARIO",
-      "cleanSec": "ENVASE TERCIARIO",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 8,
-      "title": "ACCESORIOS",
-      "cleanSec": "ACCESORIOS",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 9,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 9,
-      "title": "CONTROL DE INICIO",
-      "cleanSec": "CONTROL DE INICIO",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "CONTROL DE ENVASADO nº1",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 11,
-      "title": "CONTROL DE ENVASADO nº2",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 11,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "CONTROL DE ENVASADO nº3",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 13,
-      "title": "CONTROL DE ENVASADO nº4",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 14,
-      "title": "CONTROL DE ENVASADO nº5",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 15,
-      "title": "CONTROL DE ENVASADO nº6",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 15,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 16,
-      "title": "CONTROL DE ENVASADO nº7",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 17,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 17,
-      "title": "CONTROL FINAL",
-      "cleanSec": "CONTROL FINAL",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 18,
-      "title": "INCIDENCIAS",
-      "cleanSec": "INCIDENCIAS",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 19,
-      "title": "LIMPIEZAS DE LINEA",
-      "cleanSec": "LIMPIEZAS DE LINEA",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 20,
-      "title": "LIMPIEZAS DE ÁREA",
-      "cleanSec": "LIMPIEZAS DE AREA",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 21,
-      "title": "NOMBRE RESPONSABLE DE TURNO",
-      "cleanSec": "NOMBRE RESPONSABLE DE TURNO",
-      "isEnv": false,
-      "isCierre": true
+      "idx": 14,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Operario",
+      "cLbl": "OPERARIO",
+      "key": "CONTROL FINAL :: OPERARIO",
+      "kind": "auto",
+      "currentValue": "15",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Buscar...",
+          "value": ""
+        }
+      ],
+      "hasAuto": true,
+      "hasMatSel": false,
+      "hasNativeSel": false
     }
   ],
-  "cardsCount": 0,
-  "cards": [],
   "presets": {
     "active": "PET aloe vera 0,5 l",
     "counts": {
@@ -407,11 +483,5 @@
     "name": "akramjabbari95-afk/solved",
     "branch": "main"
   },
-  "recentLogs": [
-    {
-      "t": "21:14:24",
-      "level": "ok",
-      "msg": "Auto Solved Genérico v6.0 cargado en /checklist/preview/LZkGnK4YKoswMHmWQSMQ"
-    }
-  ]
+  "recentLogs": []
 }
