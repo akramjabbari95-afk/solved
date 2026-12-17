@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.0)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.1)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '6.0';
+  const VERSION = '6.1';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -2394,10 +2394,32 @@
       };
 
       const openNextEnvSection = async (stopBtn, label) => {
+        // Solved a veces devuelve al indice tras guardar: reentrar en la ultima seccion de envasado y seguir
         if (!anyCards() && onIndexPage()) {
-          addLog('err', `❌ No se pudo abrir ${label}: Solved volvió a la lista de Secciones tras guardar`);
-          alert('Has vuelto a la lista de Secciones tras guardar. Abre la última sección de "CONTROL DE ENVASADO" y vuelve a pulsar.');
-          return false;
+          addLog('info', `↩️ Solved volvió a la lista de Secciones; reentrando para abrir ${label}`);
+          stopBtn.textContent = `⏹ PARAR — Volviendo a la sección de envasado...`;
+          const envItems = findSectionListItems(null, true).filter(it => ENV_SEC_RE.test(it.title));
+          if (!envItems.length) {
+            addLog('err', `❌ No se pudo abrir ${label}: no hay ninguna sección de "CONTROL DE ENVASADO" en la lista`);
+            alert('No encuentro ninguna sección de "CONTROL DE ENVASADO" en la lista. Ábrela a mano y vuelve a pulsar.');
+            return false;
+          }
+          const backTo = envItems[envItems.length - 1];
+          backTo.card.scrollIntoView({ block: 'center' });
+          await W(250);
+          backTo.link.click();
+          for (let k = 0; k < 40 && !stopFlag; k++) {
+            if (anyCards()) break;
+            await W(250);
+          }
+          await waitIdle(8000);
+          await W(450);
+          if (!anyCards()) {
+            addLog('err', `❌ No se pudo abrir ${label}: la sección de envasado no cargó al reentrar`);
+            alert('No pude volver a entrar en la sección de envasado. Ábrela a mano y vuelve a pulsar.');
+            return false;
+          }
+          addLog('ok', `↩️ Reentrado en "${backTo.title}"`);
         }
         const addBtn = QA('button, a, div, span').reverse().find(x => x.offsetWidth && !inPanel(x) && x.children.length < 3 && /adir secc/i.test(T(x)));
         if (!addBtn) {
@@ -2435,6 +2457,29 @@
         const key = sessKey();
         const jumpSec = M.max(1, Number(cfg.envJumpMin || 15)) * 60;
         const insp = inspectCurrentEnvSection();
+
+        // Aviso previo: parametros que esta seccion pide y que el preset activo tiene vacios
+        const faltan = [];
+        for (const c of getCards()) {
+          if (c.kind === 'file') continue;
+          const u = U(c.label);
+          const pr = paramFor(c);
+          if (pr) {
+            if (!pr.chip && !String(env.p[pr.id] || '').trim()) faltan.push(pr.name);
+          } else if (isPesoLabel(u)) {
+            const pesoDef = env.peso || (env.base === 'bib20' ? '20.0-20.6' : env.base === 'bib10' ? '10.0-10.4' : '');
+            if (!String(pesoDef).trim()) faltan.push('Peso hoy (kg)');
+          }
+        }
+        const faltanUniq = [...new Set(faltan)];
+        if (faltanUniq.length) {
+          if (!confirm(`Faltan estos valores en la pestaña 2 para el preset "${cfg.activePreset}":\n\n- ${faltanUniq.join('\n- ')}\n\nSi sigues, esas casillas quedarán sin rellenar.\n\nAceptar = seguir igualmente\nCancelar = ir a ponerlos`)) {
+            addLog('warn', `⚠️ Envasado cancelado: faltan en "${cfg.activePreset}": ${faltanUniq.join(', ')}`);
+            await render();
+            return;
+          }
+          addLog('warn', `⚠️ Se arranca con parámetros vacíos: ${faltanUniq.join(', ')}`);
+        }
 
         const s1 = toSec(env.t1);
         let s2 = toSec(env.t2);
@@ -2646,7 +2691,7 @@
           await render();
         }
 
-        setLastRun(semiTwo ? 'envasado-siguientes-dos' : 'envasado-todo', [...new Set(failedEnv)], { hechos: doneCount, ultimoEnvase: lastDoneEv, ultimaHora: fromSec(lastDoneSec), parado: !!stopFlag, completado: completedAll, motivoArranque: startReason, arrancoEnEnvase: sq[startIdx], secuencia: sq, huboSesion: hasValidSess, pantallaRellena: insp.isAlreadyFilled, envaseEnPantalla: insp.envNum });
+        setLastRun(semiTwo ? 'envasado-siguientes-dos' : 'envasado-todo', [...new Set(failedEnv)], { hechos: doneCount, ultimoEnvase: lastDoneEv, ultimaHora: fromSec(lastDoneSec), parado: !!stopFlag, completado: completedAll, motivoArranque: startReason, arrancoEnEnvase: sq[startIdx], secuencia: sq, huboSesion: hasValidSess, pantallaRellena: insp.isAlreadyFilled, envaseEnPantalla: insp.envNum, parametrosVacios: faltanUniq });
         if (failedEnv.length) alert('⚠️ Revisa:\n- ' + [...new Set(failedEnv)].join('\n- '));
         else if (doneCount > 0 && !stopFlag) {
           const left = sq.length - (cfg.envSession ? cfg.envSession.nextIdx : sq.length);
