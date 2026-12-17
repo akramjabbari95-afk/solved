@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO AUTO-RECORRIDO + GITHUB SYNC + LOG (v5.4)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v5.8)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '5.4';
+  const VERSION = '5.8';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -22,6 +22,7 @@
   const Z = n => (n < 10 ? '0' : '') + n;
   const W = ms => new Promise(r => setTimeout(r, ms));
   const TODAY = () => { const d = new Date(); return d.getFullYear() + '-' + Z(d.getMonth() + 1) + '-' + Z(d.getDate()); };
+  const NOW_HHMM = () => { const d = new Date(); return Z(d.getHours()) + ':' + Z(d.getMinutes()); };
   const vis = el => !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
   const inPanel = el => {
     const bx = D.getElementById(UI_ID), pl = D.getElementById(PILL_ID);
@@ -133,10 +134,13 @@
     return (+p[0] || 0) * 3600 + (+p[1] || 0) * 60;
   };
   const fromSec = x => {
-    while (x >= 86400) x -= 86400;
-    const h = (x / 3600) | 0;
-    return Z(h) + ':' + Z(((x - h * 3600) / 60) | 0);
+    let n = M.round(Number(x) || 0);
+    while (n < 0) n += 86400;
+    while (n >= 86400) n -= 86400;
+    const h = (n / 3600) | 0;
+    return Z(h) + ':' + Z(((n - h * 3600) / 60) | 0);
   };
+  const relSec = (sec, baseSec) => (sec < baseSec - 21600 ? sec + 86400 : sec);
 
   // =========================================================================
   // BASE DE DATOS DE FOTOS ALEATORIAS EN INDEXEDDB
@@ -352,17 +356,24 @@
 
   let cfg = null;
   try { cfg = J.parse(L[CFG_KEY] || 'null'); } catch (e) {}
-  cfg = cfg || DEFAULT_CFG;
-  cfg.date = TODAY();
-  if (!cfg.loteSeq) cfg.loteSeq = '01';
-  if (!cfg.presets || !Object.keys(cfg.presets).length) cfg.presets = { 'Bidones Bicabezal': {}, 'Cajas BIB': {} };
-  if (!cfg.presets[cfg.activePreset]) cfg.activePreset = Object.keys(cfg.presets)[0];
-  if (!cfg.env) cfg.env = DEFAULT_ENV;
-  for (const k of ['bidones', 'bib10', 'bib20']) if (!cfg.env[k]) cfg.env[k] = DEFAULT_ENV[k];
-  if (!cfg.customEnvPresets) cfg.customEnvPresets = {};
-  if (!cfg.cierre) cfg.cierre = DEFAULT_CFG.cierre;
-  if (!cfg.cierre.limpiezaMem) cfg.cierre.limpiezaMem = {};
-  if (typeof cfg.includeCierreInBatch !== 'boolean') cfg.includeCierreInBatch = false;
+  const normalizeCfg = (target, resetSession = false) => {
+    const c = target || DEFAULT_CFG;
+    c.date = TODAY();
+    if (!c.loteSeq) c.loteSeq = '01';
+    if (!c.presets || !Object.keys(c.presets).length) c.presets = { 'Bidones Bicabezal': {}, 'Cajas BIB': {} };
+    if (!c.presets[c.activePreset]) c.activePreset = Object.keys(c.presets)[0];
+    if (!c.env) c.env = J.parse(J.stringify(DEFAULT_ENV));
+    for (const k of ['bidones', 'bib10', 'bib20']) if (!c.env[k]) c.env[k] = J.parse(J.stringify(DEFAULT_ENV[k]));
+    if (!c.customEnvPresets) c.customEnvPresets = {};
+    if (!c.cierre) c.cierre = J.parse(J.stringify(DEFAULT_CFG.cierre));
+    if (!c.cierre.limpiezaMem) c.cierre.limpiezaMem = {};
+    if (typeof c.includeCierreInBatch !== 'boolean') c.includeCierreInBatch = false;
+    c.envJumpMin = M.max(1, Number(c.envJumpMin) || 15);
+    if (typeof c.envAutoNow !== 'boolean') c.envAutoNow = true;
+    if (resetSession || !c.envSession || typeof c.envSession !== 'object') c.envSession = null;
+    return c;
+  };
+  cfg = normalizeCfg(cfg, false);
 
   const saveCfg = () => { try { L[CFG_KEY] = J.stringify(cfg); } catch (e) { alert('No se pudo guardar la configuración: ' + e.message); } };
   const getLote = () => (cfg.loteManual && cfg.loteManualDate === cfg.date) ? cfg.loteManual : makeDailyLote(cfg.date, cfg.loteSeq || '01');
@@ -1706,6 +1717,7 @@
     const exportCfg = J.parse(J.stringify(cfg));
     delete exportCfg.loteManual;
     delete exportCfg.loteManualDate;
+    delete exportCfg.envSession;
     await ghPutFile('presets.json', strToB64(J.stringify(exportCfg, null, 2)), 'Sync presets desde tablet');
 
     if (statusFn) statusFn('Comprobando índice de fotos en GitHub...');
@@ -1776,11 +1788,7 @@
     if (pFile) {
       const parsed = J.parse(pFile.text());
       if (parsed && parsed.presets) {
-        cfg = parsed;
-        cfg.date = TODAY();
-        if (!cfg.cierre) cfg.cierre = DEFAULT_CFG.cierre;
-        if (!cfg.cierre.limpiezaMem) cfg.cierre.limpiezaMem = {};
-        if (typeof cfg.includeCierreInBatch !== 'boolean') cfg.includeCierreInBatch = false;
+        cfg = normalizeCfg(parsed, true);
         saveCfg();
         presetsOk = true;
       }
@@ -1969,6 +1977,7 @@
         cfg.cierre.t1 = ''; cfg.cierre.t2 = ''; cfg.cierre.t3 = '';
         cfg.cierre.horaFin = ''; cfg.cierre.cantTotal = '';
         cfg.cierre.merma1 = '0'; cfg.cierre.merma2 = '0'; cfg.cierre.merma3 = '0';
+        cfg.envSession = null;
         saveCfg();
         render();
       }, 'flex:1;padding:6px 6px;font-size:11.5px');
@@ -2068,8 +2077,7 @@
           try {
             const parsed = J.parse(await f.text());
             if (parsed && parsed.presets) {
-              cfg = parsed;
-              cfg.date = TODAY();
+              cfg = normalizeCfg(parsed, true);
               saveCfg();
               render();
               alert('✅ Presets restaurados correctamente.');
@@ -2193,8 +2201,33 @@
         return ROW(E('span', label, lcss), vI, E('span', '±', 'font-weight:700'), gI, hint);
       };
 
+      const jSel = E('select', '', SELCSS + ';max-width:96px;font-weight:bold');
+      [5, 10, 15, 20, 30].forEach(mins => {
+        const o = E('option', `+${mins} min`);
+        o.value = String(mins);
+        o.selected = Number(cfg.envJumpMin || 15) === mins;
+        jSel.append(o);
+      });
+      jSel.onchange = () => { cfg.envJumpMin = Number(jSel.value) || 15; sv(); };
+
+      const autoNowChk = E('input');
+      autoNowChk.type = 'checkbox';
+      autoNowChk.checked = cfg.envAutoNow !== false;
+      autoNowChk.onchange = () => { cfg.envAutoNow = autoNowChk.checked; sv(); };
+      const autoNowLbl = E('label', '', 'display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:#0f766e;cursor:pointer');
+      autoNowLbl.append(autoNowChk, E('span', 'Hora fin = actual si es más tarde'));
+
+      const sessKey = () => `${cfg.date}|${cfg.activePreset}|${env.e1}|${env.e2}|${env.m}`;
+      const resetSessIfChanged = () => {
+        if (cfg.envSession && cfg.envSession.key !== sessKey()) { cfg.envSession = null; sv(); }
+      };
+      e1I.addEventListener('change', resetSessIfChanged);
+      e2I.addEventListener('change', resetSessIfChanged);
+      mI.addEventListener('change', resetSessIfChanged);
+
       body.append(
         ROW(E('span', 'Fecha/Horas:', LB), dI, t1I, t2I),
+        ROW(E('span', 'Salto semiauto:', LB), jSel, autoNowLbl),
         ROW(E('span', 'Desde/Tot/Paso:', LB), e1I, e2I, mI),
         ROW(E('span', 'Pausa envases (s):', LB), (() => { const pI = INP('number', String(cfg.envPause ?? 4), '4', 'max-width:70px'); pI.oninput = pI.onchange = () => { cfg.envPause = M.max(1, +pI.value || 4); saveCfg(); }; return pI; })()),
         pmRow('Peso hoy (kg):', () => env.peso, v => { env.peso = v; }, env.base === 'bidones' ? 'Ej: 280.6' : 'Vacío = ' + (env.base === 'bib20' ? '20.3±0.3' : '10.2±0.2'), LB + ';font-weight:700;color:#0369a1')
@@ -2226,12 +2259,10 @@
           alert(n ? `✅ Grabados ${n} datos de envasado en "${cfg.activePreset}".` : 'No hay datos contestados.');
         }, 'flex:1')));
       } else {
-        body.append(E('div', 'Abre "CONTROL DE ENVASADO nº1" en Solved antes de pulsar Iniciar.', 'font-size:12px;color:#b45309;background:#fef3c7;padding:6px;border-radius:6px;margin:4px 0'));
+        body.append(E('div', 'Abre una sección de "CONTROL DE ENVASADO" en Solved antes de pulsar Siguientes dos o Todo automático.', 'font-size:12px;color:#b45309;background:#fef3c7;padding:6px;border-radius:6px;margin:4px 0'));
       }
 
-      const goBtn = BTN('▶ Iniciar Control de Envasado', '#16a34a', async () => {
-        if (!anyCards()) { alert('Abre primero "CONTROL DE ENVASADO nº1" en Solved.'); return; }
-        saveCfg();
+      const buildEnvSeq = () => {
         const a = M.max(1, +env.e1 || 1);
         const b = M.max(a, +env.e2 || a);
         const bi = String(env.m).toLowerCase() === 'bi';
@@ -2241,56 +2272,287 @@
           sq.push(v);
           v = bi ? (v & 1 ? v + 1 : v + 9) : v + sp;
         }
+        return { a, b, bi, sp, sq };
+      };
+
+      const inspectCurrentEnvSection = () => {
+        let envNum = null;
+        let timeSec = null;
+        let filledParams = 0;
+        for (const c of getCards()) {
+          if (c.kind === 'file') continue;
+          const u = c.cLbl;
+          const pr = paramFor(c);
+          const v = String(readCardCurrentValue(c) || '').trim();
+          if (!v) continue;
+          if (!pr && /ENVASE/.test(u) && !isPesoLabel(u)) {
+            const mNum = v.match(/\d+/);
+            if (mNum) envNum = +mNum[0];
+          } else if (!pr && /HORA/.test(u)) {
+            const mTime = v.match(/(\d{1,2}):(\d{2})/);
+            if (mTime) timeSec = (+mTime[1]) * 3600 + (+mTime[2]) * 60;
+          } else if (pr || isPesoLabel(u) || (c.label in env.f) || (u in env.f)) {
+            filledParams++;
+          }
+        }
+        // Solo se considera ya rellena si hay >= 2 parámetros de proceso cubiertos (evita falsos positivos si Solved autonumera el envase)
+        return { envNum, timeSec, filledParams, isAlreadyFilled: filledParams >= 2 };
+      };
+
+      const syncHoraFinAuto = (minSec = null) => {
+        const baseSec = toSec(env.t1 || '08:00');
+        let targetRel = relSec(toSec(env.t2 || env.t1 || '08:00'), baseSec);
+        if (cfg.envAutoNow !== false) {
+          const nowRel = relSec(toSec(NOW_HHMM()), baseSec);
+          if (nowRel > targetRel) targetRel = nowRel;
+        }
+        if (minSec !== null && !isNaN(Number(minSec))) {
+          const minRel = relSec(((Number(minSec) % 86400) + 86400) % 86400, baseSec);
+          if (minRel > targetRel) targetRel = minRel;
+        }
+        const finalStr = fromSec(targetRel);
+        if (finalStr !== env.t2) {
+          env.t2 = finalStr;
+          cfg.cierre.horaFin = finalStr;
+          if (t2I && t2I.isConnected) t2I.value = finalStr;
+          sv();
+        }
+        return env.t2;
+      };
+
+      const saveEnvSectionSafe = async (stopBtn, ev) => {
+        stopBtn.textContent = `💾 Guardando envase ${ev}...`;
+        await W(450);
+        await waitIdle(10000);
+        const saved = await saveSection();
+        if (saved) {
+          await waitIdle(8000);
+          addLog('ok', `💾 Envase #${ev} guardado`);
+        } else {
+          addLog('info', `ℹ️ Envase #${ev}: sin botón Guardar visible (guardado automático de Solved)`);
+        }
+        return saved;
+      };
+
+      const openNextEnvSection = async (stopBtn, label) => {
+        if (!anyCards() && onIndexPage()) {
+          alert('Has vuelto a la lista de Secciones tras guardar. Abre la última sección de "CONTROL DE ENVASADO" y vuelve a pulsar.');
+          return false;
+        }
+        const addBtn = QA('button, a, div, span').reverse().find(x => x.offsetWidth && !inPanel(x) && x.children.length < 3 && /adir secc/i.test(T(x)));
+        if (!addBtn) { alert('No se encontró el botón Añadir sección'); return false; }
+        const u0 = location.href;
+        const firstCard0 = Q(CARD_SEL);
+        stopBtn.textContent = `⏹ PARAR — Abriendo ${label}...`;
+        addBtn.scrollIntoView({ block: 'center' });
+        await W(250);
+        (addBtn.closest('button, a') || addBtn).click();
+        for (let k = 0; k < 30 && !stopFlag; k++) {
+          await W(250);
+          if (location.href !== u0 || (firstCard0 && !firstCard0.isConnected)) break;
+        }
+        for (let k = 0; k < 32 && !stopFlag; k++) {
+          if (anyCards()) break;
+          await W(250);
+        }
+        await waitIdle(8000);
+        await W(450);
+        if (!stopFlag) await expandAllCardsIfNeeded(false);
+        return !stopFlag && anyCards();
+      };
+
+      const runEnv = async (semiTwo) => {
+        if (!anyCards()) { alert('Abre primero una sección de "CONTROL DE ENVASADO" en Solved.'); return; }
+        syncHoraFinAuto();
+        saveCfg();
+        const { a, b, bi, sq } = buildEnvSeq();
+        const key = sessKey();
+        const jumpSec = M.max(1, Number(cfg.envJumpMin || 15)) * 60;
+        const insp = inspectCurrentEnvSection();
 
         const s1 = toSec(env.t1);
         let s2 = toSec(env.t2);
         if (s2 < s1) s2 += 86400;
-        const dt = s2 - s1;
-        let curT = s1, prevV = 0;
+
+        let startIdx = 0;
+        let prevV = 0;
+        let baseLastSec = null;
+        let needNewForFirst = false;
+
+        // Ambos modos ("Siguientes dos" y "Todo automático") respetan la sesión activa y evitan sobrescribir envases ya rellenos
+        const hasValidSess = !!(cfg.envSession && cfg.envSession.key === key);
+        if (hasValidSess) {
+          startIdx = Number(cfg.envSession.nextIdx || 0);
+          prevV = Number(cfg.envSession.lastEv || 0);
+          const sessSec = Number(cfg.envSession.lastSec);
+          if (!isNaN(sessSec)) baseLastSec = relSec(((sessSec % 86400) + 86400) % 86400, s1);
+          needNewForFirst = insp.isAlreadyFilled;
+          // Si el usuario avanzó manualmente más envases en pantalla, resincronizar desde la pantalla actual
+          if (insp.isAlreadyFilled && insp.envNum !== null && insp.envNum !== prevV) {
+            const nextPos = sq.findIndex(v => v > insp.envNum);
+            startIdx = nextPos === -1 ? sq.length : nextPos;
+            prevV = insp.envNum;
+            if (insp.timeSec !== null) baseLastSec = relSec(insp.timeSec, s1);
+          }
+        } else if (insp.isAlreadyFilled) {
+          // Sin sesión guardada pero la sección abierta ya tiene >= 2 parámetros rellenos: no sobrescribirla
+          needNewForFirst = true;
+          if (insp.envNum !== null) {
+            const nextPos = sq.findIndex(v => v > insp.envNum);
+            startIdx = nextPos === -1 ? sq.length : nextPos;
+            prevV = insp.envNum;
+          } else {
+            startIdx = M.min(1, sq.length);
+          }
+          baseLastSec = relSec(insp.timeSec !== null ? insp.timeSec : toSec(NOW_HHMM()), s1);
+        } else {
+          // Sección nueva vacía al inicio de la tirada
+          startIdx = 0;
+          needNewForFirst = false;
+          baseLastSec = null;
+        }
+
+        if (startIdx >= sq.length) {
+          cfg.envSession = null;
+          sv();
+          alert(`✅ Ya completaste toda la tirada (${sq.length} envases). Se reinicia el contador para la próxima vez.`);
+          await render();
+          return;
+        }
+
+        const endIdx = semiTwo ? M.min(sq.length, startIdx + 2) : sq.length;
+        const firstEv = sq[startIdx];
+        const isFirstTwin = !!(bi && !(firstEv & 1) && prevV === firstEv - 1);
+
+        let curT = s1;
+        if (baseLastSec !== null) {
+          if (isFirstTwin) {
+            curT = baseLastSec + 70 + M.round(M.random() * 30);
+          } else if (semiTwo) {
+            curT = baseLastSec + jumpSec;
+          } else {
+            const remSpan = s2 - baseLastSec;
+            if (remSpan > 60 && b > prevV) {
+              const propT = baseLastSec + ((firstEv - prevV) / (b - prevV)) * remSpan;
+              curT = M.max(baseLastSec + 60, M.round(propT));
+            } else {
+              curT = baseLastSec + jumpSec;
+            }
+          }
+        }
+        const remStartT = curT;
+        const remStartEv = firstEv;
+        const remDt = M.max(0, s2 - remStartT);
 
         stopFlag = false;
         const failedEnv = [];
         const stopBtn = BTN('⏹ PARAR', '#dc2626', () => { stopFlag = true; }, 'flex:1');
+        tabsBar.style.display = 'none';
         body.replaceChildren(ROW(stopBtn));
 
+        let doneCount = 0;
+        let lastDoneEv = prevV;
+        let lastDoneSec = curT;
+        let completedAll = false;
+
         try {
-          for (let i = 0; i < sq.length; i++) {
+          for (let i = startIdx; i < endIdx; i++) {
             if (stopFlag) break;
             const ev = sq[i];
-            if (i > 0) {
-              if (bi && !(ev & 1) && prevV === ev - 1) {
+
+            if (i === startIdx && needNewForFirst) {
+              const okOpen = await openNextEnvSection(stopBtn, `envase ${ev}`);
+              if (!okOpen) break;
+            }
+
+            if (i > startIdx) {
+              const isTwin = !!(bi && !(ev & 1) && prevV === ev - 1);
+              if (isTwin) {
                 curT += 70 + M.round(M.random() * 30);
+              } else if (semiTwo) {
+                curT += jumpSec;
+              } else if (remDt > 60 && b > remStartEv) {
+                const tg = remStartT + ((ev - remStartEv) / (b - remStartEv)) * remDt;
+                curT = M.max(curT + 60, M.round(tg + (M.random() * 2 - 1) * M.min(60, remDt / 20)));
               } else {
-                const tg = s1 + (b > a ? ((ev - a) / (b - a)) * dt : 0);
-                curT = M.max(curT + 60, M.round(tg + (M.random() * 2 - 1) * M.min(60, dt / 20)));
+                const jitter = M.round((M.random() * 2 - 1) * M.min(90, jumpSec * 0.15));
+                curT += M.max(75, jumpSec + jitter);
               }
             }
+
             prevV = ev;
             const tm = fromSec(curT);
             stopBtn.textContent = `⏹ PARAR — Envase ${ev} (${tm})`;
+            await expandAllCardsIfNeeded(false);
             await fillEnvasadoBlock(ev, tm, i, env, failedEnv);
+            if (stopFlag) break;
 
-            if (stopFlag || i === sq.length - 1) break;
+            // Guardar el envase ANTES de marcarlo como completado en sesión
+            const savedOk = await saveEnvSectionSafe(stopBtn, ev);
+            const domOk = savedOk || inspectCurrentEnvSection().isAlreadyFilled;
+            if (!domOk) {
+              failedEnv.push(`Envase #${ev} (no se pudo confirmar guardado)`);
+              addLog('warn', `⚠️ Envase #${ev}: sin confirmación de guardado; sesión no avanzada`);
+              break;
+            }
+
+            doneCount++;
+            lastDoneEv = ev;
+            lastDoneSec = curT;
+
+            // Marcar progreso tras confirmar el guardado para poder alternar o reanudar sin saltarse envases
+            cfg.envSession = {
+              key,
+              nextIdx: i + 1,
+              lastEv: lastDoneEv,
+              lastSec: ((lastDoneSec % 86400) + 86400) % 86400
+            };
+            sv();
+
+            const isLastInRun = semiTwo ? (i === endIdx - 1) : (i === sq.length - 1);
+            if (i === sq.length - 1 && !stopFlag) completedAll = true;
+            if (stopFlag || isLastInRun) break;
+
             const pausa = M.max(1, +(cfg.envPause ?? 4) || 4);
             for (let sLeft = pausa; sLeft > 0 && !stopFlag; sLeft--) {
-              stopBtn.textContent = `⏹ PARAR — Envase ${ev} hecho. Siguiente en ${sLeft} s`;
+              stopBtn.textContent = `⏹ PARAR — Envase ${ev} guardado. Siguiente en ${sLeft} s`;
               await W(1000);
             }
             if (stopFlag) break;
-            const addBtn = QA('button, a, div, span').reverse().find(x => x.offsetWidth && !inPanel(x) && x.children.length < 3 && /adir secc/i.test(T(x)));
-            if (!addBtn) { alert('No se encontró el botón Añadir sección'); break; }
-            const u0 = location.href;
-            addBtn.scrollIntoView({ block: 'center' });
-            await W(250);
-            (addBtn.closest('button, a') || addBtn).click();
-            for (let k = 0; k < 25 && location.href === u0 && !stopFlag; k++) await W(250);
-            await W(900);
+            const okNext = await openNextEnvSection(stopBtn, `envase ${sq[i + 1]}`);
+            if (!okNext) break;
           }
-        } catch (e) { alert('ERR envasado: ' + e.message); }
-        await render();
+        } catch (e) {
+          addLog('err', 'ERR envasado: ' + e.message);
+          alert('ERR envasado: ' + e.message);
+        } finally {
+          if (doneCount > 0) syncHoraFinAuto(lastDoneSec);
+          if (completedAll) {
+            cfg.envSession = null;
+            sv();
+          }
+          tabsBar.style.display = 'flex';
+          await render();
+        }
+
         if (failedEnv.length) alert('⚠️ Revisa:\n- ' + [...new Set(failedEnv)].join('\n- '));
-      }, 'flex:1');
-      body.append(ROW(goBtn));
+        else if (doneCount > 0 && !stopFlag) {
+          const left = sq.length - (cfg.envSession ? cfg.envSession.nextIdx : sq.length);
+          addLog('ok', `✅ ${semiTwo ? 'Siguientes dos' : 'Envasado'} completado (último: #${lastDoneEv} a las ${fromSec(lastDoneSec)}). Restantes: ${left}`);
+        }
+      };
+
+      if (cfg.envSession && cfg.envSession.key === sessKey()) {
+        const sessTxt = E('span', `⏯ Último: #${cfg.envSession.lastEv} (${fromSec(cfg.envSession.lastSec)}) · próx. +${cfg.envJumpMin || 15} min`, 'flex:1;font-size:11.5px;font-weight:600;color:#0369a1');
+        const sessResetBtn = BTN('↺ Reiniciar', '#64748b', () => { cfg.envSession = null; sv(); render(); }, 'padding:4px 7px;font-size:11px');
+        const sessBox = E('div', '', 'display:flex;align-items:center;gap:6px;background:#e0f2fe;padding:5px 7px;border-radius:6px;margin:4px 0');
+        sessBox.append(sessTxt, sessResetBtn);
+        body.append(sessBox);
+      }
+
+      const twoBtn = BTN('▶▶ Siguientes dos', '#0284c7', () => runEnv(true), 'flex:1');
+      const goBtn = BTN('▶ Todo automático', '#16a34a', () => runEnv(false), 'flex:1');
+      body.append(ROW(twoBtn, goBtn));
     }
 
     // ---------------------------------------------------------------------
