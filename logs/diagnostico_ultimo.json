@@ -1,308 +1,145 @@
 {
-  "generatedAt": "2026-12-18T14:12:57.204Z",
+  "generatedAt": "2026-12-18T14:15:54.491Z",
   "version": "6.9",
-  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/4",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "",
-  "onIndexPage": true,
-  "hasSaveBtn": false,
+  "sectionHeader": "ENVASE PRIMARIO (BOTELLA PET)",
+  "onIndexPage": false,
+  "hasSaveBtn": true,
   "hasBackBtn": true,
-  "sectionsIndex": [
+  "sectionsIndex": [],
+  "cardsCount": 5,
+  "cards": [
     {
-      "num": 1,
-      "title": "DATOS GENERALES",
-      "cleanSec": "DATOS GENERALES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 0,
+      "tag": "solved-control-card-collapsed",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "label": "ARTÍCULO ENVASE PRIMARIO (botella PET) *",
+      "cLbl": "ARTICULO ENVASE PRIMARIO (BOTELLA PET)",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: ARTICULO ENVASE PRIMARIO (BOTELLA PET)",
+      "kind": "done",
+      "currentValue": "Env0047",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 1,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 1,
+      "tag": "solved-control-card-collapsed",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "label": "LOTE RVB *",
+      "cLbl": "LOTE RVB",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: LOTE RVB",
+      "kind": "done",
+      "currentValue": "26052502",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 1,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 2,
+      "tag": "solved-control-card-expanded",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "label": "LOTE PROV. (adjuntar imagen) *",
+      "cLbl": "LOTE PROV. (ADJUNTAR IMAGEN)",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: LOTE PROV. (ADJUNTAR IMAGEN)",
+      "kind": "file",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": true,
+      "photoSlotGuess": "primario",
+      "imgs": [
+        {
+          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2Fz2NyxmRHR5PYAUo02EXy%2F1797570862819_a8d7a119-4fb9-42f4-9091-35dcf1e49ed8.photo-1797570857617.jpg?alt=media&token=eb2acbf5-42ab-49c7-8f51-3fb8aa61a213",
+          "w": 1209,
+          "h": 1600,
+          "alt": ""
+        }
+      ],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 2,
-      "title": "CONTROL DE PRESIONES PASTER PET",
-      "cleanSec": "CONTROL DE PRESIONES PASTER PET",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 3,
+      "tag": "solved-control-card-collapsed",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "label": "¿PALET COMPLETO? *",
+      "cLbl": "¿PALET COMPLETO?",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: ¿PALET COMPLETO?",
+      "kind": "done",
+      "currentValue": "SI",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 3,
-      "title": "CONTROL INTEGRIDAD PANELES LÍNEA PET",
-      "cleanSec": "CONTROL INTEGRIDAD PANELES LINEA PET",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 3,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 3,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "DADOS ALOE VERA",
-      "cleanSec": "DADOS ALOE VERA",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 5,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 5,
-      "title": "ENVASE PRIMARIO (botella PET)",
-      "cleanSec": "ENVASE PRIMARIO (BOTELLA PET)",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 5,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 6,
-      "title": "ENVASE PRIMARIO (tapón)",
-      "cleanSec": "ENVASE PRIMARIO (TAPON)",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 7,
-      "title": "ENVASE PRIMARIO (etiqueta)",
-      "cleanSec": "ENVASE PRIMARIO (ETIQUETA)",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 8,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 8,
-      "title": "ENVASE SECUNDARIO (caja)",
-      "cleanSec": "ENVASE SECUNDARIO (CAJA)",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 9,
-      "title": "ETIQUETA DE CAJA",
-      "cleanSec": "ETIQUETA DE CAJA",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 9,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "ETIQUETA DE PALET",
-      "cleanSec": "ETIQUETA DE PALET",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 11,
-      "title": "CONTROL DE INICIO",
-      "cleanSec": "CONTROL DE INICIO",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "CONTROL DE ENVASADO nº1",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 13,
-      "title": "CONTROL DE ENVASADO nº2",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 14,
-      "title": "CONTROL DE ENVASADO nº3",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 15,
-      "title": "CONTROL DE ENVASADO nº4",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 16,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 16,
-      "title": "CONTROL DE ENVASADO nº5",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 17,
-      "title": "CONTROL FINAL",
-      "cleanSec": "CONTROL FINAL",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 18,
-      "title": "INCIDENCIAS",
-      "cleanSec": "INCIDENCIAS",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 19,
-      "title": "LIMPIEZAS DE LINEA",
-      "cleanSec": "LIMPIEZAS DE LINEA",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 20,
-      "title": "LIMPIEZAS DE ÁREA",
-      "cleanSec": "LIMPIEZAS DE AREA",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 21,
-      "title": "NOMBRE RESPONSABLE DE TURNO",
-      "cleanSec": "NOMBRE RESPONSABLE DE TURNO",
-      "isEnv": false,
-      "isCierre": true
+      "idx": 4,
+      "tag": "solved-control-card-expanded",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "label": "CANTIDAD BOTELLAS CONSUMIDAS",
+      "cLbl": "CANTIDAD BOTELLAS CONSUMIDAS",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: CANTIDAD BOTELLAS CONSUMIDAS",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     }
   ],
-  "cardsCount": 0,
-  "cards": [],
   "presets": {
     "active": "PET aloe vera 0,5 l",
     "counts": {
@@ -410,16 +247,6 @@
     "branch": "main"
   },
   "recentLogs": [
-    {
-      "t": "15:09:26",
-      "level": "ok",
-      "msg": "✅ [16/37] 5. Controles: 4 datos grabados"
-    },
-    {
-      "t": "15:09:27",
-      "level": "info",
-      "msg": "➡️ Entrando en [17/37] 6. ENVASE PRIMARIO (tapón)"
-    },
     {
       "t": "15:09:28",
       "level": "ok",
@@ -1159,6 +986,16 @@
       "t": "15:10:10",
       "level": "ok",
       "msg": "=== FIN AUTO: 37/37 secciones, 175 ops, 0 avisos ==="
+    },
+    {
+      "t": "15:12:57",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 41 secciones en lista, 0 tarjetas visibles."
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1512.json"
     }
   ]
 }
