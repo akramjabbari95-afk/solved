@@ -1,81 +1,37 @@
 {
-  "generatedAt": "2026-12-18T14:16:38.710Z",
+  "generatedAt": "2026-12-18T14:16:50.405Z",
   "version": "6.9",
-  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/7",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/8",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "ENVASE SECUNDARIO (CAJA)",
+  "sectionHeader": "ETIQUETA DE CAJA",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
   "sectionsIndex": [],
-  "cardsCount": 3,
+  "cardsCount": 1,
   "cards": [
     {
       "idx": 0,
-      "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE SECUNDARIO (CAJA)",
-      "label": "ARTÍCULO ENVASE SECUNDARIO (caja) *",
-      "cLbl": "ARTICULO ENVASE SECUNDARIO (CAJA)",
-      "key": "ENVASE SECUNDARIO (CAJA) :: ARTICULO ENVASE SECUNDARIO (CAJA)",
-      "kind": "done",
-      "currentValue": "Emb0042",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 1,
-      "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE SECUNDARIO (CAJA)",
-      "label": "LOTE RVB *",
-      "cLbl": "LOTE RVB",
-      "key": "ENVASE SECUNDARIO (CAJA) :: LOTE RVB",
-      "kind": "done",
-      "currentValue": "26060101",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 2,
       "tag": "solved-control-card-expanded",
-      "sec": "ENVASE SECUNDARIO (CAJA)",
-      "label": "LOTE PROV (adjuntar imagen) *",
-      "cLbl": "LOTE PROV (ADJUNTAR IMAGEN)",
-      "key": "ENVASE SECUNDARIO (CAJA) :: LOTE PROV (ADJUNTAR IMAGEN)",
+      "sec": "ETIQUETA DE CAJA",
+      "label": "ETIQUETA RIVERBEND CAJA TERMINADA (adjuntar imagen) *",
+      "cLbl": "ETIQUETA RIVERBEND CAJA TERMINADA (ADJUNTAR IMAGEN)",
+      "key": "ETIQUETA DE CAJA :: ETIQUETA RIVERBEND CAJA TERMINADA (ADJUNTAR IMAGEN)",
       "kind": "file",
       "currentValue": "",
       "chips": [],
       "toggles": [],
       "radios": [],
       "hasFileInput": true,
-      "photoSlotGuess": "secundario",
+      "photoSlotGuess": null,
       "imgs": [
         {
-          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2Fz2NyxmRHR5PYAUo02EXy%2F1797571008673_bec8e06a-9cab-47a3-a053-9e9c237f3d4c.photo-1797571001987.jpg?alt=media&token=537b33ab-0ed6-4f74-9349-5cfb43b3c66d",
+          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2Fz2NyxmRHR5PYAUo02EXy%2F1797585141988_6d795d34-9318-4738-946a-8012ef3971f4.photo-1797585138564.jpg?alt=media&token=8c4e7681-cd44-43d8-8d76-2eb38dd5da36",
           "w": 1209,
           "h": 1600,
           "alt": ""
@@ -196,16 +152,6 @@
     "branch": "main"
   },
   "recentLogs": [
-    {
-      "t": "15:09:31",
-      "level": "info",
-      "msg": "➡️ Entrando en [19/37] 8. Controles"
-    },
-    {
-      "t": "15:09:32",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] PRODUCTO (done) = \"71170701087060L-BEBIDAS ALOE VERA CONV. ELOA MAX 3% ORIGINAL BT rPET GREEN HF 0,5 LT 1512 UDS MRT 120X80X14 EUR\""
-    },
     {
       "t": "15:09:32",
       "level": "ok",
@@ -943,6 +889,16 @@
     },
     {
       "t": "15:16:32",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1516.json"
+    },
+    {
+      "t": "15:16:38",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 3 tarjetas visibles."
+    },
+    {
+      "t": "15:16:42",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1516.json"
     }
