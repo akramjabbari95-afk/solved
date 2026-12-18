@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-18T14:16:06.918Z",
+  "generatedAt": "2026-12-18T14:16:18.746Z",
   "version": "6.9",
-  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/4",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/5",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "ENVASE PRIMARIO (BOTELLA PET)",
+  "sectionHeader": "ENVASE PRIMARIO (TAPON)",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
@@ -18,12 +18,12 @@
     {
       "idx": 0,
       "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
-      "label": "ARTÍCULO ENVASE PRIMARIO (botella PET) *",
-      "cLbl": "ARTICULO ENVASE PRIMARIO (BOTELLA PET)",
-      "key": "ENVASE PRIMARIO (BOTELLA PET) :: ARTICULO ENVASE PRIMARIO (BOTELLA PET)",
+      "sec": "ENVASE PRIMARIO (TAPON)",
+      "label": "ARTÍCULO ENVASE PRIMARIO (tapones PET) *",
+      "cLbl": "ARTICULO ENVASE PRIMARIO (TAPONES PET)",
+      "key": "ENVASE PRIMARIO (TAPON) :: ARTICULO ENVASE PRIMARIO (TAPONES PET)",
       "kind": "done",
-      "currentValue": "Env0047",
+      "currentValue": "Env0049",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -40,12 +40,12 @@
     {
       "idx": 1,
       "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "sec": "ENVASE PRIMARIO (TAPON)",
       "label": "LOTE RVB *",
       "cLbl": "LOTE RVB",
-      "key": "ENVASE PRIMARIO (BOTELLA PET) :: LOTE RVB",
+      "key": "ENVASE PRIMARIO (TAPON) :: LOTE RVB",
       "kind": "done",
-      "currentValue": "26052502",
+      "currentValue": "26052901",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -62,10 +62,10 @@
     {
       "idx": 2,
       "tag": "solved-control-card-expanded",
-      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
-      "label": "LOTE PROV. (adjuntar imagen) *",
-      "cLbl": "LOTE PROV. (ADJUNTAR IMAGEN)",
-      "key": "ENVASE PRIMARIO (BOTELLA PET) :: LOTE PROV. (ADJUNTAR IMAGEN)",
+      "sec": "ENVASE PRIMARIO (TAPON)",
+      "label": "LOTE PROV. (escanear código) *",
+      "cLbl": "LOTE PROV. (ESCANEAR CODIGO)",
+      "key": "ENVASE PRIMARIO (TAPON) :: LOTE PROV. (ESCANEAR CODIGO)",
       "kind": "file",
       "currentValue": "",
       "chips": [],
@@ -75,7 +75,7 @@
       "photoSlotGuess": "primario",
       "imgs": [
         {
-          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2Fz2NyxmRHR5PYAUo02EXy%2F1797570862819_a8d7a119-4fb9-42f4-9091-35dcf1e49ed8.photo-1797570857617.jpg?alt=media&token=eb2acbf5-42ab-49c7-8f51-3fb8aa61a213",
+          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2Fz2NyxmRHR5PYAUo02EXy%2F1797571200154_89d050d1-ac47-4729-b02a-360eed295e16.photo-1797571199353.jpg?alt=media&token=ef6ba030-288e-4007-8663-0bdef49362d5",
           "w": 1209,
           "h": 1600,
           "alt": ""
@@ -91,10 +91,10 @@
     {
       "idx": 3,
       "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
-      "label": "¿PALET COMPLETO? *",
-      "cLbl": "¿PALET COMPLETO?",
-      "key": "ENVASE PRIMARIO (BOTELLA PET) :: ¿PALET COMPLETO?",
+      "sec": "ENVASE PRIMARIO (TAPON)",
+      "label": "¿CAJA COMPLETA? *",
+      "cLbl": "¿CAJA COMPLETA?",
+      "key": "ENVASE PRIMARIO (TAPON) :: ¿CAJA COMPLETA?",
       "kind": "done",
       "currentValue": "SI",
       "chips": [],
@@ -113,10 +113,10 @@
     {
       "idx": 4,
       "tag": "solved-control-card-expanded",
-      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
-      "label": "CANTIDAD BOTELLAS CONSUMIDAS",
-      "cLbl": "CANTIDAD BOTELLAS CONSUMIDAS",
-      "key": "ENVASE PRIMARIO (BOTELLA PET) :: CANTIDAD BOTELLAS CONSUMIDAS",
+      "sec": "ENVASE PRIMARIO (TAPON)",
+      "label": "PESO CAJA INCOMPLETA (g)",
+      "cLbl": "PESO CAJA INCOMPLETA (G)",
+      "key": "ENVASE PRIMARIO (TAPON) :: PESO CAJA INCOMPLETA (G)",
       "kind": "text",
       "currentValue": "",
       "chips": [],
@@ -247,16 +247,6 @@
     "branch": "main"
   },
   "recentLogs": [
-    {
-      "t": "15:09:28",
-      "level": "ok",
-      "msg": "✅ [17/37] 6. ENVASE PRIMARIO (tapón): 3 datos grabados"
-    },
-    {
-      "t": "15:09:29",
-      "level": "info",
-      "msg": "➡️ Entrando en [18/37] 7. ENVASE PRIMARIO (etiqueta)"
-    },
     {
       "t": "15:09:30",
       "level": "ok",
@@ -996,6 +986,16 @@
       "t": "15:16:00",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1515.json"
+    },
+    {
+      "t": "15:16:06",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
+    },
+    {
+      "t": "15:16:10",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1516.json"
     }
   ]
 }
