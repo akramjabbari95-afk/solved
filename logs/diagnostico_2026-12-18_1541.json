@@ -1,84 +1,33 @@
 {
-  "generatedAt": "2026-12-18T14:41:49.287Z",
+  "generatedAt": "2026-12-18T14:41:59.511Z",
   "version": "7.0",
-  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/7",
+  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/9",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "ENVASE SECUNDARIO (CAJA)",
+  "sectionHeader": "ETIQUETA DE PALET",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
   "sectionsIndex": [],
-  "cardsCount": 3,
+  "cardsCount": 1,
   "cards": [
     {
       "idx": 0,
       "tag": "solved-control-card-expanded",
-      "sec": "ENVASE SECUNDARIO (CAJA)",
-      "label": "ARTÍCULO ENVASE SECUNDARIO (caja) *",
-      "cLbl": "ARTICULO ENVASE SECUNDARIO (CAJA)",
-      "key": "ENVASE SECUNDARIO (CAJA) :: ARTICULO ENVASE SECUNDARIO (CAJA)",
-      "kind": "auto",
+      "sec": "ETIQUETA DE PALET",
+      "label": "ETIQUETA RIVERBEND PALET TERMINADO (adjuntar imagen) *",
+      "cLbl": "ETIQUETA RIVERBEND PALET TERMINADO (ADJUNTAR IMAGEN)",
+      "key": "ETIQUETA DE PALET :: ETIQUETA RIVERBEND PALET TERMINADO (ADJUNTAR IMAGEN)",
+      "kind": "file",
       "currentValue": "",
       "chips": [],
       "toggles": [],
       "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [
-        {
-          "tag": "input",
-          "type": "text",
-          "placeholder": "Buscar...",
-          "value": ""
-        }
-      ],
-      "hasAuto": true,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 1,
-      "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE SECUNDARIO (CAJA)",
-      "label": "LOTE RVB *",
-      "cLbl": "LOTE RVB",
-      "key": "ENVASE SECUNDARIO (CAJA) :: LOTE RVB",
-      "kind": "done",
-      "currentValue": "26051801",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 2,
-      "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE SECUNDARIO (CAJA)",
-      "label": "LOTE PROV (adjuntar imagen) *",
-      "cLbl": "LOTE PROV (ADJUNTAR IMAGEN)",
-      "key": "ENVASE SECUNDARIO (CAJA) :: LOTE PROV (ADJUNTAR IMAGEN)",
-      "kind": "done",
-      "currentValue": "1797604683251_0621d04a-f79b-4ad8-a040-856356fa4bc3.50e89155-da3b-48ca-8fec-a48538f3263b.photo-1797585189877.jpg",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
+      "hasFileInput": true,
       "photoSlotGuess": null,
       "imgs": [],
       "links": [],
@@ -249,16 +198,6 @@
     "branch": "main"
   },
   "recentLogs": [
-    {
-      "t": "15:25:11",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] ESTADO INICIAL DEL FILTRO METALICO LLENADORA (PCC) (done) = \"OK\""
-    },
-    {
-      "t": "15:25:11",
-      "level": "ok",
-      "msg": "📸 Foto guardada en el preset: [CONTROLES] ESTADO INICIAL DEL FILTRO METALICO LLENADORA (ADJUNTAR FOTO) (142 KB)"
-    },
     {
       "t": "15:25:11",
       "level": "ok",
@@ -996,6 +935,16 @@
     },
     {
       "t": "15:41:41",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1541.json"
+    },
+    {
+      "t": "15:41:49",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 3 tarjetas visibles."
+    },
+    {
+      "t": "15:41:53",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1541.json"
     }
