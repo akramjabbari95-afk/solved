@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.4)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.5)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.4';
+  const VERSION = '7.5';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1005,10 +1005,50 @@
     }
   };
 
-  const esperaOpciones = async (veces) => {
+  // Algunos buscadores no usan el desplegable de siempre: sacan la lista dentro de la propia tarjeta o en una ventana
+  const opcionesAmplias = (card) => {
+    const fuera = overlayOpts();
+    if (fuera.length) return fuera;
+    const zonas = [Q('[role="dialog"]'), Q('mat-dialog-container'), card].filter(Boolean);
+    const out = [];
+    for (const z of zonas) {
+      for (const e of QA('[role="option"], mat-option, .mat-mdc-option, li, tr, .result, .item, .option', z)) {
+        const t = cleanText(e);
+        if (!vis(e) || inPanel(e) || !t || t.length > 120) continue;
+        if ([...e.children].some(ch => cleanText(ch) === t)) continue;
+        out.push(e);
+      }
+      if (out.length) break;
+    }
+    return out;
+  };
+
+  const esperaOpciones = async (veces, card) => {
     let opts = [];
-    for (let t = 0; t < veces; t++) { await W(200); opts = overlayOpts(); if (opts.length) break; }
+    for (let t = 0; t < veces; t++) { await W(200); opts = card ? opcionesAmplias(card) : overlayOpts(); if (opts.length) break; }
     return opts;
+  };
+
+  // Último recurso: si el valor exacto está escrito en algún sitio de la página, pulsarlo
+  const clicaValorEnPagina = (val) => {
+    const v = U(val);
+    if (v.length < 4) return null;
+    const cands = QA('[role="option"], mat-option, li, tr, td, button, a, span, div')
+      .filter(e => vis(e) && !inPanel(e) && !e.closest('h3') && U(cleanText(e)).includes(v) && cleanText(e).length <= 120);
+    const hoja = cands.find(e => !cands.some(o => o !== e && e.contains(o)));
+    if (!hoja) return null;
+    (hoja.closest('[role="option"], mat-option, li, tr, button, a') || hoja).click();
+    return hoja;
+  };
+
+  // Para saber dónde saca Solved la lista cuando no la encontramos
+  const radiografiaBuscador = (c) => {
+    const n = sel => QA(sel).filter(e => vis(e) && !inPanel(e)).length;
+    const dentro = QA('li, [role="option"], tr, .result, .item', c.card)
+      .filter(e => vis(e)).slice(0, 4).map(e => cleanText(e).slice(0, 28));
+    return `overlay=${Q('.cdk-overlay-container') ? 'sí' : 'no'} opciones=${n('[role="option"], mat-option, .mat-mdc-option')} ` +
+      `listbox=${n('[role="listbox"]')} ventana=${n('[role="dialog"], mat-dialog-container')} ` +
+      `enTarjeta=${QA('li, tr', c.card).filter(vis).length}[${dentro.join(' | ')}]`;
   };
 
   const selectAutocomplete = async (c, val) => {
@@ -1025,11 +1065,11 @@
       for (const modo of ['rapido', 'lento']) {
         input.click();
         if (modo === 'rapido') setVal(input, q, true); else await tecleaLento(input, q);
-        let opts = await esperaOpciones(modo === 'rapido' ? 4 : 6);
+        let opts = await esperaOpciones(modo === 'rapido' ? 4 : 6, c.card);
         if (!opts.length) {
           // no ha buscado solo: se le da a Intro, que es como se hace a mano
           pulsaEnter(input);
-          opts = await esperaOpciones(18);
+          opts = await esperaOpciones(18, c.card);
         }
         if (!opts.length) continue;
         salioAlgo = true;
@@ -1045,9 +1085,17 @@
       }
       if (!salioAlgo) break;
     }
+    // último recurso: puede que el resultado esté escrito en la pantalla aunque no lo veamos como lista
+    const suelto = clicaValorEnPagina(val);
+    if (suelto) {
+      await W(400);
+      addLog('ok', `🔎 ${c.cLbl}: "${val}" no salía como lista, lo encontré escrito en la pantalla y lo pulsé`);
+      await cierraBuscador(input);
+      return true;
+    }
     addLog('warn', salioAlgo
       ? `🔎 ${c.cLbl}: busqué "${val}" y salieron opciones que no encajan → ${vistas.join(' | ')}`
-      : `🔎 ${c.cLbl}: busqué "${val}" y el buscador no devolvió ninguna opción`);
+      : `🔎 ${c.cLbl}: busqué "${val}" y no salió ninguna lista · ${radiografiaBuscador(c)}`);
     setVal(input, '', true);
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     input.blur();
