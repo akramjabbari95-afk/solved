@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.0)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.1)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.0';
+  const VERSION = '7.1';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -958,6 +958,21 @@
     return opts.find(o => txt(o) === v) || opts.find(o => txt(o).startsWith(v)) || opts.find(o => txt(o).includes(v)) ||
       (strict ? null : opts.find(o => txt(o).length >= 3 && v.includes(txt(o))) || (opts.length === 1 ? opts[0] : null));
   };
+  // Algunos buscadores de Solved solo arrancan si las letras entran una a una
+  const tecleaLento = async (input, txt) => {
+    setVal(input, '', true);
+    let acc = '';
+    for (const ch of String(txt)) {
+      acc += ch;
+      setVal(input, acc, true);
+      try {
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: ch, bubbles: true }));
+        input.dispatchEvent(new KeyboardEvent('keyup', { key: ch, bubbles: true }));
+      } catch (e) {}
+      await W(70);
+    }
+  };
+
   const selectAutocomplete = async (c, val) => {
     const input = c.autoInput;
     if (!input || !val) return true;
@@ -966,14 +981,27 @@
     const first = String(val).split(/\s+-\s+|\s+/)[0];
     const tries = [String(val)];
     if (first && first !== val && first.length >= 2) tries.push(first);
+    let vistas = [];
+    let salioAlgo = false;
     for (const q of tries) {
-      input.click();
-      setVal(input, q, true);
-      let opts = [];
-      for (let t = 0; t < 15; t++) { await W(200); opts = overlayOpts(); if (opts.length) break; }
-      const m = pickOption(opts, val);
-      if (m) { m.click(); await W(350); return true; }
+      for (const modo of ['rapido', 'lento']) {
+        input.click();
+        if (modo === 'rapido') setVal(input, q, true); else await tecleaLento(input, q);
+        let opts = [];
+        const topes = modo === 'rapido' ? 12 : 20;
+        for (let t = 0; t < topes; t++) { await W(200); opts = overlayOpts(); if (opts.length) break; }
+        if (!opts.length) continue;
+        salioAlgo = true;
+        vistas = opts.slice(0, 5).map(o => cleanText(o).replace(/\s+/g, ' ').slice(0, 40));
+        const m = pickOption(opts, val);
+        if (m) { m.click(); await W(350); return true; }
+        break;
+      }
+      if (!salioAlgo) break;
     }
+    addLog('warn', salioAlgo
+      ? `🔎 ${c.cLbl}: busqué "${val}" y salieron opciones que no encajan → ${vistas.join(' | ')}`
+      : `🔎 ${c.cLbl}: busqué "${val}" y el buscador no devolvió ninguna opción`);
     setVal(input, '', true);
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     input.blur();
@@ -1268,6 +1296,9 @@
     const plan = [];
     let envRecordedOnce = false;
     const seenClean = new Set();
+    // Los envasados aparecen como "12. CONTROL DE ENVASADO nº1" y luego como "12. Controles":
+    // comparten número, así que ese número marca toda la familia
+    const envNums = new Set(allItems.filter(x => ENV_SEC_RE.test(x.title)).map(x => String(x.num)));
 
     for (const it of allItems) {
       const isEnv = ENV_SEC_RE.test(it.title);
@@ -1290,7 +1321,7 @@
         seenClean.add(it.cleanSec);
         plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: 'gen' });
       } else {
-        if (isEnv) continue;
+        if (isEnv || envNums.has(String(it.num))) continue;
         if (isCierre && !cfg.includeCierreInBatch) continue;
         if (presetHasSectionData(pData, it.cleanSec) || AUTO_INICIO_RE.test(it.title) || Object.keys(pData).length === 0) {
           plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: isCierre ? 'cierre' : 'gen' });
