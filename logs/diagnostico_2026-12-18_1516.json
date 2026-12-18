@@ -1,0 +1,1001 @@
+{
+  "generatedAt": "2026-12-18T14:16:06.918Z",
+  "version": "6.9",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/4",
+  "title": "Solved",
+  "viewport": {
+    "w": 600,
+    "h": 786
+  },
+  "activePreset": "PET aloe vera 0,5 l",
+  "sectionHeader": "ENVASE PRIMARIO (BOTELLA PET)",
+  "onIndexPage": false,
+  "hasSaveBtn": true,
+  "hasBackBtn": true,
+  "sectionsIndex": [],
+  "cardsCount": 5,
+  "cards": [
+    {
+      "idx": 0,
+      "tag": "solved-control-card-collapsed",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "label": "ARTÍCULO ENVASE PRIMARIO (botella PET) *",
+      "cLbl": "ARTICULO ENVASE PRIMARIO (BOTELLA PET)",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: ARTICULO ENVASE PRIMARIO (BOTELLA PET)",
+      "kind": "done",
+      "currentValue": "Env0047",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 1,
+      "tag": "solved-control-card-collapsed",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "label": "LOTE RVB *",
+      "cLbl": "LOTE RVB",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: LOTE RVB",
+      "kind": "done",
+      "currentValue": "26052502",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 2,
+      "tag": "solved-control-card-expanded",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "label": "LOTE PROV. (adjuntar imagen) *",
+      "cLbl": "LOTE PROV. (ADJUNTAR IMAGEN)",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: LOTE PROV. (ADJUNTAR IMAGEN)",
+      "kind": "file",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": true,
+      "photoSlotGuess": "primario",
+      "imgs": [
+        {
+          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2Fz2NyxmRHR5PYAUo02EXy%2F1797570862819_a8d7a119-4fb9-42f4-9091-35dcf1e49ed8.photo-1797570857617.jpg?alt=media&token=eb2acbf5-42ab-49c7-8f51-3fb8aa61a213",
+          "w": 1209,
+          "h": 1600,
+          "alt": ""
+        }
+      ],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 3,
+      "tag": "solved-control-card-collapsed",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "label": "¿PALET COMPLETO? *",
+      "cLbl": "¿PALET COMPLETO?",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: ¿PALET COMPLETO?",
+      "kind": "done",
+      "currentValue": "SI",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 4,
+      "tag": "solved-control-card-expanded",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "label": "CANTIDAD BOTELLAS CONSUMIDAS",
+      "cLbl": "CANTIDAD BOTELLAS CONSUMIDAS",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: CANTIDAD BOTELLAS CONSUMIDAS",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    }
+  ],
+  "presets": {
+    "active": "PET aloe vera 0,5 l",
+    "counts": {
+      "Cajas BIB": 0,
+      "bicabezal aseptico mosto blanco": 0,
+      "mosto blanco": 0,
+      "bicabezal mosto 280kg": 42,
+      "ASEPT BAGUSAT. 220KG": 42,
+      "PET aloe vera 0,5 l": 102
+    },
+    "activeKeys": 102,
+    "activeSample": {
+      "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOTELLAS,...)": "OK",
+      "CONTROL DE INICIO :: CONTROL DE CODIFICACION INICIAL": "OK",
+      "CONTROL DE INICIO :: CONTROL DE ETIQUETADO INICIAL": "OK",
+      "CONTROL DE INICIO :: CONTROL DE MATERIAL DE ENVASADO": "OK",
+      "CONTROL DE INICIO :: CONTROL DE PRESION AGUA DE LAVADO DE BOTELLAS (PCC9)": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO METALICO LLENADORA (PCC)": "OK",
+      "CONTROL DE INICIO :: LIMPIEZA DE EQUIPOS/UTENSILIOS": "OK",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO MALLA PRE-PASTER (MICRAS)": "200",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO METALICO LLENADORA (MM)": "0,5",
+      "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION PASTER PET": "85",
+      "CONTROL DE INICIO :: TEST DE RECIRCULACION DEL PASTER PET": "OK",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION AGUA CALIENTE (214702)": "3",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION AGUA DE ENFRIAMIENTO (214704)": "1",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION ENTRADA PRODUCTO (214701 PT-0102)": "0,8",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION SALIDA PRODUCTO PASTEURIZADO (214703 PT-0103)": "1,6",
+      "CONTROL FINAL :: CANTIDAD ENVASADA CODIFICADOR (UDS)": "7008",
+      "CONTROL FINAL :: CANTIDAD ENVASADA ETIQUETADORA (UDS)": "4694",
+      "CONTROL FINAL :: CANTIDAD ENVASADA LLENADORA (UDS)": "4536",
+      "CONTROL FINAL :: CONTROL DE CODIFICADO FINAL": "OK",
+      "CONTROL FINAL :: CONTROL DE ETIQUETADO FINAL": "OK",
+      "CONTROL FINAL :: ESTADO FINAL DEL FILTRO MALLA PRE-PASTER": "OK",
+      "CONTROL FINAL :: ESTADO FINAL DEL FILTRO METALICO LLENADORA (PCC)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: CAUDALIMETRO PASTER PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: MANOMETRO Y VALVULA AIRE PASTER PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: MANOMETROS Y TERMOMETROS PASTER PET (15)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: MIRILLAS PASTER PET (4)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANELES PROTECTORES LLENADORA PET (10)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANTALLA LLENADORA PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANTALLA PASTER PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: SENAL LUMINOSA LLENADORA PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: VENTANAS ELEVADOR TAPONES (2)": "OK",
+      "CONTROLES :: ALERGENO": "No",
+      "CONTROLES :: ARTICULO DADOS ALOE VERA": "Cte00010",
+      "CONTROLES :: ARTICULO ENVASE SECUNDARIO (CAJA)": "Emb0042",
+      "CONTROLES :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOTELLAS,...)": "OK",
+      "CONTROLES :: CANTIDAD (CAJAS)": "SI",
+      "CONTROLES :: CAUDAL PASTER PET (L/H) (FT-0101)": "3000",
+      "CONTROLES :: CAUDALIMETRO PASTER PET (1)": "OK",
+      "CONTROLES :: CONDUCTIVIDAD SOSA (MS)": "121"
+    }
+  },
+  "envSession": null,
+  "envLast": null,
+  "envConfig": {
+    "base": "bidones",
+    "t1": "08:00",
+    "t2": "09:30",
+    "e1": "1",
+    "e2": "98",
+    "m": "bi",
+    "peso": "",
+    "p": {
+      "pesoVer": "OK",
+      "caudal": "3000",
+      "tt02": "94.6",
+      "tt06": "",
+      "tcab": "",
+      "pt0101": "",
+      "pulsos": "",
+      "cabezal": "ALT"
+    },
+    "f": {
+      "TEMPERATURA DEP. ORIGEN *": "6",
+      "TEMPERATURA SALIDA PASTER (ºC) TT-0109 *": "84",
+      "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC) *": "84.6",
+      "TEMPERATURA LLENADORA SÓLIDOS (ºC) *": "15.6",
+      "VELOCIDAD LLENADORA PET (B/h) *": "2500",
+      "REGULACIÓN LLENADO SÓLIDOS *": "400",
+      "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) *": "1.8",
+      "VELOCIDAD INVERSOR DE BOTELLAS (PCC) *": "4000",
+      "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC1) *": "83",
+      "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) (PCC9) *": "2.00",
+      "VELOCIDAD INVERSOR DE BOTELLAS (PCC1) *": "4000"
+    }
+  },
+  "envJumpMin": 15,
+  "envAutoNow": true,
+  "limpiezaKeys": 15,
+  "lastRun": {
+    "kind": "grabar-todo",
+    "at": "2026-12-18T14:10:10.655Z",
+    "failsCount": 0,
+    "fails": [],
+    "info": {
+      "secciones": 37,
+      "ops": 175,
+      "parado": false
+    }
+  },
+  "repo": {
+    "name": "akramjabbari95-afk/solved",
+    "branch": "main"
+  },
+  "recentLogs": [
+    {
+      "t": "15:09:28",
+      "level": "ok",
+      "msg": "✅ [17/37] 6. ENVASE PRIMARIO (tapón): 3 datos grabados"
+    },
+    {
+      "t": "15:09:29",
+      "level": "info",
+      "msg": "➡️ Entrando en [18/37] 7. ENVASE PRIMARIO (etiqueta)"
+    },
+    {
+      "t": "15:09:30",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE PRIMARIO (ETIQUETA)] ARTICULO ENVASE SECUNDARIO (done) = \"Emb0050\""
+    },
+    {
+      "t": "15:09:30",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE PRIMARIO (ETIQUETA)] LOTE RVB (done) = \"26070601\""
+    },
+    {
+      "t": "15:09:30",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE PRIMARIO (ETIQUETA)] ¿ROLLO COMPLETO? (done) = \"SI\""
+    },
+    {
+      "t": "15:09:30",
+      "level": "ok",
+      "msg": "✅ [18/37] 7. ENVASE PRIMARIO (etiqueta): 3 datos grabados"
+    },
+    {
+      "t": "15:09:31",
+      "level": "info",
+      "msg": "➡️ Entrando en [19/37] 8. Controles"
+    },
+    {
+      "t": "15:09:32",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRODUCTO (done) = \"71170701087060L-BEBIDAS ALOE VERA CONV. ELOA MAX 3% ORIGINAL BT rPET GREEN HF 0,5 LT 1512 UDS MRT 120X80X14 EUR\""
+    },
+    {
+      "t": "15:09:32",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LOTE (done) = \"26121801\""
+    },
+    {
+      "t": "15:09:32",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] Nº DEP. ORIGEN (done) = \"DEP 2 SM2\""
+    },
+    {
+      "t": "15:09:32",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTENIDO NETO (ML) (done) = \"500\""
+    },
+    {
+      "t": "15:09:32",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LIMITE DE PESO (G) (done) = \"510\""
+    },
+    {
+      "t": "15:09:32",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ALERGENO (done) = \"No\""
+    },
+    {
+      "t": "15:09:32",
+      "level": "ok",
+      "msg": "✅ [19/37] 8. Controles: 6 datos grabados"
+    },
+    {
+      "t": "15:09:33",
+      "level": "info",
+      "msg": "➡️ Entrando en [20/37] 8. ENVASE SECUNDARIO (caja)"
+    },
+    {
+      "t": "15:09:34",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE SECUNDARIO (CAJA)] ARTICULO ENVASE SECUNDARIO (CAJA) (done) = \"Emb0042\""
+    },
+    {
+      "t": "15:09:34",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE SECUNDARIO (CAJA)] LOTE RVB (done) = \"26060101\""
+    },
+    {
+      "t": "15:09:34",
+      "level": "ok",
+      "msg": "✅ [20/37] 8. ENVASE SECUNDARIO (caja): 2 datos grabados"
+    },
+    {
+      "t": "15:09:35",
+      "level": "info",
+      "msg": "➡️ Entrando en [21/37] 9. ETIQUETA DE CAJA"
+    },
+    {
+      "t": "15:09:36",
+      "level": "ok",
+      "msg": "✅ [21/37] 9. ETIQUETA DE CAJA: 0 datos grabados"
+    },
+    {
+      "t": "15:09:37",
+      "level": "info",
+      "msg": "➡️ Entrando en [22/37] 9. Controles"
+    },
+    {
+      "t": "15:09:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ZONAS (done) = \"DEP 2 SM2, LLENADORA PET, PASTER PET\""
+    },
+    {
+      "t": "15:09:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TIPO (done) = \"LIMPIEZA SOSA\""
+    },
+    {
+      "t": "15:09:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA SOSA (ºC) (done) = \"75\""
+    },
+    {
+      "t": "15:09:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONDUCTIVIDAD SOSA (MS) (done) = \"121\""
+    },
+    {
+      "t": "15:09:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PH AGUA ENJUAGUE (done) = \"OK\""
+    },
+    {
+      "t": "15:09:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] POST ALERGENO (done) = \"NO\""
+    },
+    {
+      "t": "15:09:39",
+      "level": "ok",
+      "msg": "✅ [22/37] 9. Controles: 6 datos grabados"
+    },
+    {
+      "t": "15:09:39",
+      "level": "info",
+      "msg": "➡️ Entrando en [23/37] 10. Controles"
+    },
+    {
+      "t": "15:09:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PANTALLA LLENADORA PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PANELES PROTECTORES LLENADORA PET (10) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] VENTANAS ELEVADOR TAPONES (2) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] SENAL LUMINOSA LLENADORA PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] MANOMETROS Y TERMOMETROS PASTER PET (15) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] MANOMETRO Y VALVULA AIRE PASTER PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDALIMETRO PASTER PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] MIRILLAS PASTER PET (4) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PANTALLA PASTER PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:41",
+      "level": "ok",
+      "msg": "✅ [23/37] 10. Controles: 9 datos grabados"
+    },
+    {
+      "t": "15:09:42",
+      "level": "info",
+      "msg": "➡️ Entrando en [24/37] 10. ETIQUETA DE PALET"
+    },
+    {
+      "t": "15:09:43",
+      "level": "ok",
+      "msg": "✅ [24/37] 10. ETIQUETA DE PALET: 0 datos grabados"
+    },
+    {
+      "t": "15:09:44",
+      "level": "info",
+      "msg": "➡️ Entrando en [25/37] 11. CONTROL DE INICIO"
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] TAMANO DEL FILTRO MALLA PRE-PASTER (MICRAS) (done) = \"200\""
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER (done) = \"OK\""
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] TAMANO DEL FILTRO METALICO LLENADORA (MM) (done) = \"0,5\""
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO METALICO LLENADORA (PCC) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] TEST DE RECIRCULACION DEL PASTER PET (done) = \"OK\""
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] TEMPERATURA DE RECIRCULACION PASTER PET (done) = \"85\""
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] LIMPIEZA DE EQUIPOS/UTENSILIOS (done) = \"OK\""
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] CONTROL DE MATERIAL DE ENVASADO (done) = \"OK\""
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] CONTROL DE ETIQUETADO INICIAL (done) = \"OK\""
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] CONTROL DE CODIFICACION INICIAL (done) = \"OK\""
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] CONTROL DE PRESION AGUA DE LAVADO DE BOTELLAS (PCC9) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOTELLAS,...) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:45",
+      "level": "ok",
+      "msg": "✅ [25/37] 11. CONTROL DE INICIO: 12 datos grabados"
+    },
+    {
+      "t": "15:09:46",
+      "level": "info",
+      "msg": "➡️ Entrando en [26/37] 12. CONTROL DE ENVASADO nº1"
+    },
+    {
+      "t": "15:09:47",
+      "level": "ok",
+      "msg": "✅ [26/37] 12. CONTROL DE ENVASADO nº1: 10 datos grabados"
+    },
+    {
+      "t": "15:09:48",
+      "level": "info",
+      "msg": "➡️ Entrando en [27/37] 12. Controles"
+    },
+    {
+      "t": "15:09:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER PET (L/H) (FT-0101) (done) = \"3000\""
+    },
+    {
+      "t": "15:09:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) TT-0104 (done) = \"94,6\""
+    },
+    {
+      "t": "15:09:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA SALIDA PASTER (ºC) TT-0109 (done) = \"84\""
+    },
+    {
+      "t": "15:09:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA LLENADORA LIQUIDOS (ºC) (PCC1) (done) = \"83\""
+    },
+    {
+      "t": "15:09:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA LLENADORA SOLIDOS (ºC) (done) = \"15,6\""
+    },
+    {
+      "t": "15:09:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] VELOCIDAD LLENADORA PET (B/H) (done) = \"2500\""
+    },
+    {
+      "t": "15:09:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] REGULACION LLENADO SOLIDOS (done) = \"400\""
+    },
+    {
+      "t": "15:09:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION DE AGUA LAVADORA BOTELLAS (BAR) (PCC9) (done) = \"2,00\""
+    },
+    {
+      "t": "15:09:49",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] VELOCIDAD INVERSOR DE BOTELLAS (PCC1) (done) = \"4000\""
+    },
+    {
+      "t": "15:09:49",
+      "level": "ok",
+      "msg": "✅ [27/37] 12. Controles: 9 datos grabados"
+    },
+    {
+      "t": "15:09:50",
+      "level": "info",
+      "msg": "➡️ Entrando en [28/37] 12. Controles"
+    },
+    {
+      "t": "15:09:51",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER PET (L/H) (FT-0101) (done) = \"3000\""
+    },
+    {
+      "t": "15:09:51",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) TT-0104 (done) = \"94,6\""
+    },
+    {
+      "t": "15:09:51",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA SALIDA PASTER (ºC) TT-0109 (done) = \"84\""
+    },
+    {
+      "t": "15:09:51",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA LLENADORA LIQUIDOS (ºC) (PCC1) (done) = \"83\""
+    },
+    {
+      "t": "15:09:51",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA LLENADORA SOLIDOS (ºC) (done) = \"15,6\""
+    },
+    {
+      "t": "15:09:51",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] VELOCIDAD LLENADORA PET (B/H) (done) = \"2500\""
+    },
+    {
+      "t": "15:09:51",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] REGULACION LLENADO SOLIDOS (done) = \"400\""
+    },
+    {
+      "t": "15:09:51",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION DE AGUA LAVADORA BOTELLAS (BAR) (PCC9) (done) = \"2,00\""
+    },
+    {
+      "t": "15:09:51",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] VELOCIDAD INVERSOR DE BOTELLAS (PCC1) (done) = \"4000\""
+    },
+    {
+      "t": "15:09:51",
+      "level": "ok",
+      "msg": "✅ [28/37] 12. Controles: 9 datos grabados"
+    },
+    {
+      "t": "15:09:52",
+      "level": "info",
+      "msg": "➡️ Entrando en [29/37] 12. Controles"
+    },
+    {
+      "t": "15:09:53",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER PET (L/H) (FT-0101) (done) = \"3000\""
+    },
+    {
+      "t": "15:09:53",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) TT-0104 (done) = \"94,6\""
+    },
+    {
+      "t": "15:09:53",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA SALIDA PASTER (ºC) TT-0109 (done) = \"84\""
+    },
+    {
+      "t": "15:09:53",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA LLENADORA LIQUIDOS (ºC) (PCC1) (done) = \"83\""
+    },
+    {
+      "t": "15:09:53",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA LLENADORA SOLIDOS (ºC) (done) = \"15,6\""
+    },
+    {
+      "t": "15:09:53",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] VELOCIDAD LLENADORA PET (B/H) (done) = \"2500\""
+    },
+    {
+      "t": "15:09:53",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] REGULACION LLENADO SOLIDOS (done) = \"400\""
+    },
+    {
+      "t": "15:09:53",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION DE AGUA LAVADORA BOTELLAS (BAR) (PCC9) (done) = \"2,00\""
+    },
+    {
+      "t": "15:09:53",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] VELOCIDAD INVERSOR DE BOTELLAS (PCC1) (done) = \"4000\""
+    },
+    {
+      "t": "15:09:53",
+      "level": "ok",
+      "msg": "✅ [29/37] 12. Controles: 9 datos grabados"
+    },
+    {
+      "t": "15:09:54",
+      "level": "info",
+      "msg": "➡️ Entrando en [30/37] 12. Controles"
+    },
+    {
+      "t": "15:09:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER PET (L/H) (FT-0101) (done) = \"3000\""
+    },
+    {
+      "t": "15:09:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) TT-0104 (done) = \"94,6\""
+    },
+    {
+      "t": "15:09:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA SALIDA PASTER (ºC) TT-0109 (done) = \"84\""
+    },
+    {
+      "t": "15:09:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA LLENADORA LIQUIDOS (ºC) (PCC1) (done) = \"83\""
+    },
+    {
+      "t": "15:09:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA LLENADORA SOLIDOS (ºC) (done) = \"15,6\""
+    },
+    {
+      "t": "15:09:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] VELOCIDAD LLENADORA PET (B/H) (done) = \"2500\""
+    },
+    {
+      "t": "15:09:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] REGULACION LLENADO SOLIDOS (done) = \"400\""
+    },
+    {
+      "t": "15:09:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION DE AGUA LAVADORA BOTELLAS (BAR) (PCC9) (done) = \"2,00\""
+    },
+    {
+      "t": "15:09:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] VELOCIDAD INVERSOR DE BOTELLAS (PCC1) (done) = \"4000\""
+    },
+    {
+      "t": "15:09:55",
+      "level": "ok",
+      "msg": "✅ [30/37] 12. Controles: 9 datos grabados"
+    },
+    {
+      "t": "15:09:56",
+      "level": "info",
+      "msg": "➡️ Entrando en [31/37] 12. Controles"
+    },
+    {
+      "t": "15:09:57",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDAL PASTER PET (L/H) (FT-0101) (done) = \"3000\""
+    },
+    {
+      "t": "15:09:57",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) TT-0104 (done) = \"94,6\""
+    },
+    {
+      "t": "15:09:57",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA SALIDA PASTER (ºC) TT-0109 (done) = \"84\""
+    },
+    {
+      "t": "15:09:57",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA LLENADORA LIQUIDOS (ºC) (PCC1) (done) = \"83\""
+    },
+    {
+      "t": "15:09:57",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA LLENADORA SOLIDOS (ºC) (done) = \"15,6\""
+    },
+    {
+      "t": "15:09:57",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] VELOCIDAD LLENADORA PET (B/H) (done) = \"2500\""
+    },
+    {
+      "t": "15:09:57",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] REGULACION LLENADO SOLIDOS (done) = \"400\""
+    },
+    {
+      "t": "15:09:57",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION DE AGUA LAVADORA BOTELLAS (BAR) (PCC9) (done) = \"2,00\""
+    },
+    {
+      "t": "15:09:57",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] VELOCIDAD INVERSOR DE BOTELLAS (PCC1) (done) = \"4000\""
+    },
+    {
+      "t": "15:09:57",
+      "level": "ok",
+      "msg": "✅ [31/37] 12. Controles: 9 datos grabados"
+    },
+    {
+      "t": "15:09:58",
+      "level": "info",
+      "msg": "➡️ Entrando en [32/37] 16. Controles"
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TAMANO DEL FILTRO MALLA PRE-PASTER (MICRAS) (done) = \"200\""
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER (done) = \"OK\""
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TAMANO DEL FILTRO METALICO LLENADORA (MM) (done) = \"0,5\""
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ESTADO INICIAL DEL FILTRO METALICO LLENADORA (PCC) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEST DE RECIRCULACION DEL PASTER PET (done) = \"OK\""
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA DE RECIRCULACION PASTER PET (done) = \"85\""
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LIMPIEZA DE EQUIPOS/UTENSILIOS (done) = \"OK\""
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTROL DE MATERIAL DE ENVASADO (done) = \"OK\""
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTROL DE ETIQUETADO INICIAL (done) = \"OK\""
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTROL DE CODIFICACION INICIAL (done) = \"OK\""
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTROL DE PRESION AGUA DE LAVADO DE BOTELLAS (PCC9) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOTELLAS,...) (done) = \"OK\""
+    },
+    {
+      "t": "15:09:59",
+      "level": "ok",
+      "msg": "✅ [32/37] 16. Controles: 12 datos grabados"
+    },
+    {
+      "t": "15:10:00",
+      "level": "info",
+      "msg": "➡️ Entrando en [33/37] 17. CONTROL FINAL"
+    },
+    {
+      "t": "15:10:01",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] CANTIDAD ENVASADA LLENADORA (UDS) (done) = \"4536\""
+    },
+    {
+      "t": "15:10:01",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] ESTADO FINAL DEL FILTRO MALLA PRE-PASTER (done) = \"OK\""
+    },
+    {
+      "t": "15:10:01",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] ESTADO FINAL DEL FILTRO METALICO LLENADORA (PCC) (done) = \"OK\""
+    },
+    {
+      "t": "15:10:01",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] CONTROL DE CODIFICADO FINAL (done) = \"OK\""
+    },
+    {
+      "t": "15:10:01",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] CANTIDAD ENVASADA CODIFICADOR (UDS) (done) = \"7008\""
+    },
+    {
+      "t": "15:10:01",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] CONTROL DE ETIQUETADO FINAL (done) = \"OK\""
+    },
+    {
+      "t": "15:10:01",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL FINAL] CANTIDAD ENVASADA ETIQUETADORA (UDS) (done) = \"4694\""
+    },
+    {
+      "t": "15:10:01",
+      "level": "ok",
+      "msg": "✅ [33/37] 17. CONTROL FINAL: 7 datos grabados"
+    },
+    {
+      "t": "15:10:02",
+      "level": "info",
+      "msg": "➡️ Entrando en [34/37] 18. INCIDENCIAS"
+    },
+    {
+      "t": "15:10:03",
+      "level": "ok",
+      "msg": "⏺️ [INCIDENCIAS] DESCRIPCION (done) = \"N/A\""
+    },
+    {
+      "t": "15:10:03",
+      "level": "ok",
+      "msg": "✅ [34/37] 18. INCIDENCIAS: 1 datos grabados"
+    },
+    {
+      "t": "15:10:04",
+      "level": "info",
+      "msg": "➡️ Entrando en [35/37] 19. LIMPIEZAS DE LINEA"
+    },
+    {
+      "t": "15:10:05",
+      "level": "ok",
+      "msg": "✅ [35/37] 19. LIMPIEZAS DE LINEA: 6 datos grabados"
+    },
+    {
+      "t": "15:10:06",
+      "level": "info",
+      "msg": "➡️ Entrando en [36/37] 20. LIMPIEZAS DE ÁREA"
+    },
+    {
+      "t": "15:10:07",
+      "level": "ok",
+      "msg": "✅ [36/37] 20. LIMPIEZAS DE ÁREA: 2 datos grabados"
+    },
+    {
+      "t": "15:10:08",
+      "level": "info",
+      "msg": "➡️ Entrando en [37/37] 21. NOMBRE RESPONSABLE DE TURNO"
+    },
+    {
+      "t": "15:10:09",
+      "level": "ok",
+      "msg": "✅ [37/37] 21. NOMBRE RESPONSABLE DE TURNO: 0 datos grabados"
+    },
+    {
+      "t": "15:10:10",
+      "level": "ok",
+      "msg": "=== FIN AUTO: 37/37 secciones, 175 ops, 0 avisos ==="
+    },
+    {
+      "t": "15:12:57",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 41 secciones en lista, 0 tarjetas visibles."
+    },
+    {
+      "t": "15:13:02",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1512.json"
+    },
+    {
+      "t": "15:15:54",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
+    },
+    {
+      "t": "15:15:58",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
+    },
+    {
+      "t": "15:16:00",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1515.json"
+    }
+  ]
+}
