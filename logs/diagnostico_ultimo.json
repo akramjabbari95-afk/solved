@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-18T13:15:12.235Z",
+  "generatedAt": "2026-12-18T13:17:20.954Z",
   "version": "6.6",
-  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/20",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/5",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "NOMBRE RESPONSABLE DE TURNO",
+  "sectionHeader": "ENVASE PRIMARIO (TAPON)",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
   "sectionsIndex": [],
-  "cardsCount": 3,
+  "cardsCount": 5,
   "cards": [
     {
       "idx": 0,
-      "tag": "solved-control-card-expanded",
-      "sec": "NOMBRE RESPONSABLE DE TURNO",
-      "label": "TURNO 1 *",
-      "cLbl": "TURNO 1",
-      "key": "NOMBRE RESPONSABLE DE TURNO :: TURNO 1",
-      "kind": "text",
-      "currentValue": "",
+      "tag": "solved-control-card-collapsed",
+      "sec": "ENVASE PRIMARIO (TAPON)",
+      "label": "ARTÍCULO ENVASE PRIMARIO (tapones PET) *",
+      "cLbl": "ARTICULO ENVASE PRIMARIO (TAPONES PET)",
+      "key": "ENVASE PRIMARIO (TAPON) :: ARTICULO ENVASE PRIMARIO (TAPONES PET)",
+      "kind": "done",
+      "currentValue": "Env0049",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -39,13 +39,13 @@
     },
     {
       "idx": 1,
-      "tag": "solved-control-card-expanded",
-      "sec": "NOMBRE RESPONSABLE DE TURNO",
-      "label": "TURNO 2 *",
-      "cLbl": "TURNO 2",
-      "key": "NOMBRE RESPONSABLE DE TURNO :: TURNO 2",
-      "kind": "text",
-      "currentValue": "",
+      "tag": "solved-control-card-collapsed",
+      "sec": "ENVASE PRIMARIO (TAPON)",
+      "label": "LOTE RVB *",
+      "cLbl": "LOTE RVB",
+      "key": "ENVASE PRIMARIO (TAPON) :: LOTE RVB",
+      "kind": "done",
+      "currentValue": "26052901",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -62,10 +62,61 @@
     {
       "idx": 2,
       "tag": "solved-control-card-expanded",
-      "sec": "NOMBRE RESPONSABLE DE TURNO",
-      "label": "TURNO 3 *",
-      "cLbl": "TURNO 3",
-      "key": "NOMBRE RESPONSABLE DE TURNO :: TURNO 3",
+      "sec": "ENVASE PRIMARIO (TAPON)",
+      "label": "LOTE PROV. (escanear código) *",
+      "cLbl": "LOTE PROV. (ESCANEAR CODIGO)",
+      "key": "ENVASE PRIMARIO (TAPON) :: LOTE PROV. (ESCANEAR CODIGO)",
+      "kind": "file",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": true,
+      "photoSlotGuess": "primario",
+      "imgs": [
+        {
+          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2Fz2NyxmRHR5PYAUo02EXy%2F1797571200154_89d050d1-ac47-4729-b02a-360eed295e16.photo-1797571199353.jpg?alt=media&token=ef6ba030-288e-4007-8663-0bdef49362d5",
+          "w": 1209,
+          "h": 1600,
+          "alt": ""
+        }
+      ],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 3,
+      "tag": "solved-control-card-collapsed",
+      "sec": "ENVASE PRIMARIO (TAPON)",
+      "label": "¿CAJA COMPLETA? *",
+      "cLbl": "¿CAJA COMPLETA?",
+      "key": "ENVASE PRIMARIO (TAPON) :: ¿CAJA COMPLETA?",
+      "kind": "done",
+      "currentValue": "SI",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 4,
+      "tag": "solved-control-card-expanded",
+      "sec": "ENVASE PRIMARIO (TAPON)",
+      "label": "PESO CAJA INCOMPLETA (g)",
+      "cLbl": "PESO CAJA INCOMPLETA (G)",
+      "key": "ENVASE PRIMARIO (TAPON) :: PESO CAJA INCOMPLETA (G)",
       "kind": "text",
       "currentValue": "",
       "chips": [],
@@ -76,7 +127,14 @@
       "imgs": [],
       "links": [],
       "bgImgs": [],
-      "textInputs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
       "hasAuto": false,
       "hasMatSel": false,
       "hasNativeSel": false
@@ -188,6 +246,16 @@
     },
     {
       "t": "14:15:04",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1415.json"
+    },
+    {
+      "t": "14:15:12",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 3 tarjetas visibles."
+    },
+    {
+      "t": "14:15:16",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1415.json"
     }
