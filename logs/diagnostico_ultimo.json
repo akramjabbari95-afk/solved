@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-18T14:41:37.533Z",
+  "generatedAt": "2026-12-18T14:41:49.287Z",
   "version": "7.0",
-  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/5",
+  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/7",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "ENVASE PRIMARIO (TAPON)",
+  "sectionHeader": "ENVASE SECUNDARIO (CAJA)",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
   "sectionsIndex": [],
-  "cardsCount": 4,
+  "cardsCount": 3,
   "cards": [
     {
       "idx": 0,
       "tag": "solved-control-card-expanded",
-      "sec": "ENVASE PRIMARIO (TAPON)",
-      "label": "ARTÍCULO ENVASE PRIMARIO (tapones PET) *",
-      "cLbl": "ARTICULO ENVASE PRIMARIO (TAPONES PET)",
-      "key": "ENVASE PRIMARIO (TAPON) :: ARTICULO ENVASE PRIMARIO (TAPONES PET)",
+      "sec": "ENVASE SECUNDARIO (CAJA)",
+      "label": "ARTÍCULO ENVASE SECUNDARIO (caja) *",
+      "cLbl": "ARTICULO ENVASE SECUNDARIO (CAJA)",
+      "key": "ENVASE SECUNDARIO (CAJA) :: ARTICULO ENVASE SECUNDARIO (CAJA)",
       "kind": "auto",
       "currentValue": "",
       "chips": [],
@@ -47,12 +47,12 @@
     {
       "idx": 1,
       "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE PRIMARIO (TAPON)",
+      "sec": "ENVASE SECUNDARIO (CAJA)",
       "label": "LOTE RVB *",
       "cLbl": "LOTE RVB",
-      "key": "ENVASE PRIMARIO (TAPON) :: LOTE RVB",
+      "key": "ENVASE SECUNDARIO (CAJA) :: LOTE RVB",
       "kind": "done",
-      "currentValue": "26052901",
+      "currentValue": "26051801",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -68,35 +68,13 @@
     },
     {
       "idx": 2,
-      "tag": "solved-control-card-expanded",
-      "sec": "ENVASE PRIMARIO (TAPON)",
-      "label": "LOTE PROV. (escanear código) *",
-      "cLbl": "LOTE PROV. (ESCANEAR CODIGO)",
-      "key": "ENVASE PRIMARIO (TAPON) :: LOTE PROV. (ESCANEAR CODIGO)",
-      "kind": "file",
-      "currentValue": "",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": true,
-      "photoSlotGuess": "primario",
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 3,
       "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE PRIMARIO (TAPON)",
-      "label": "¿CAJA COMPLETA? *",
-      "cLbl": "¿CAJA COMPLETA?",
-      "key": "ENVASE PRIMARIO (TAPON) :: ¿CAJA COMPLETA?",
+      "sec": "ENVASE SECUNDARIO (CAJA)",
+      "label": "LOTE PROV (adjuntar imagen) *",
+      "cLbl": "LOTE PROV (ADJUNTAR IMAGEN)",
+      "key": "ENVASE SECUNDARIO (CAJA) :: LOTE PROV (ADJUNTAR IMAGEN)",
       "kind": "done",
-      "currentValue": "SI",
+      "currentValue": "1797604683251_0621d04a-f79b-4ad8-a040-856356fa4bc3.50e89155-da3b-48ca-8fec-a48538f3263b.photo-1797585189877.jpg",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -271,16 +249,6 @@
     "branch": "main"
   },
   "recentLogs": [
-    {
-      "t": "15:25:11",
-      "level": "ok",
-      "msg": "📸 Foto guardada en el preset: [CONTROLES] ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER (ADJUNTAR FOTO) (119 KB)"
-    },
-    {
-      "t": "15:25:11",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TAMANO DEL FILTRO METALICO LLENADORA (MM) (done) = \"0,5\""
-    },
     {
       "t": "15:25:11",
       "level": "ok",
@@ -1018,6 +986,16 @@
     },
     {
       "t": "15:41:30",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1541.json"
+    },
+    {
+      "t": "15:41:37",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 4 tarjetas visibles."
+    },
+    {
+      "t": "15:41:41",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1541.json"
     }
