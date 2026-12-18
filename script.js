@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.10)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.11)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.10';
+  const VERSION = '7.11';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1464,10 +1464,11 @@
     const e = getPresetEnv();
     const puestos = [];
     for (const [id, vals] of Object.entries(acum.p)) {
+      const pr = ENV_PARAMS.find(x => x.id === id);
+      if (pr && pr.chip) continue; // los de botón (OK / NO OK) se quedan como se grabaron
       const r = rangoDe(vals);
       if (!r) continue;
       e.p[id] = r;
-      const pr = ENV_PARAMS.find(x => x.id === id);
       if (r.includes('-')) puestos.push(`${pr ? pr.name : id}: ${r}`);
     }
     const rPeso = rangoDe(acum.peso);
@@ -1577,10 +1578,10 @@
           } else if (mode === 'record') {
             let n = 0;
             if (target.role === 'env' || target.role === 'env2') {
+              const suelto = { p: {}, peso: '', f: {} };
+              const leidos = await recordEnvSection(suelto); // esto despliega las tarjetas
               const num = leeNumEnvase();
               if (num) numsEnvase.push(num);
-              const suelto = { p: {}, peso: '', f: {} };
-              const leidos = await recordEnvSection(suelto);
               if (leidos) {
                 acumEnv.muestras++;
                 for (const [k, v] of Object.entries(suelto.p)) (acumEnv.p[k] = acumEnv.p[k] || []).push(v);
@@ -1631,8 +1632,13 @@
       }
     }
 
-    const secDet = mode === 'record' ? aplicaSecuenciaDetectada(numsEnvase) : null;
-    const envAcum = mode === 'record' ? aplicaEnvAcumulado(acumEnv) : null;
+    // si se ha parado a medias, no se toca el preset con datos incompletos
+    const puedeAprender = mode === 'record' && !stopFlag;
+    const secDet = puedeAprender ? aplicaSecuenciaDetectada(numsEnvase) : null;
+    const envAcum = puedeAprender ? aplicaEnvAcumulado(acumEnv) : null;
+    if (mode === 'record' && stopFlag && (numsEnvase.length || acumEnv.muestras)) {
+      addLog('warn', '⏹️ Grabación parada a medias: no se ha tocado la secuencia ni los parámetros del preset');
+    }
     addLog(failedAll.length ? 'warn' : 'ok', `=== FIN AUTO: ${sectionsDone}/${plan.length} secciones, ${totalCount} ops, ${failedAll.length} avisos ===`);
     return { n: totalCount, sections: sectionsDone, failedAll, secDet, envAcum };
   };
@@ -1843,7 +1849,13 @@
         if (pr.id === 'cabezal') continue;
         env.p[pr.id] = pr.chip ? v : normNum(v); n++;
       } else if (isPesoLabel(u)) { env.peso = normNum(v); n++; }
-      else { env.f[c.label] = normNum(v); n++; }
+      else {
+        // se guarda con la etiqueta tal cual Y con la etiqueta limpia: en otro registro
+        // la numeración cambia ("5.3 X" pasa a ser "6.3 X") y si no, no se encuentra
+        env.f[c.label] = normNum(v);
+        if (c.cLbl && c.cLbl !== c.label) env.f[c.cLbl] = normNum(v);
+        n++;
+      }
     }
     saveCfg();
     return n;
