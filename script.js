@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.4)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.5)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '6.4';
+  const VERSION = '6.5';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1940,6 +1940,42 @@
     return await resp.json();
   };
 
+  // =========================================================================
+  // HISTORICO DE PARTES (alimenta la pagina de estadisticas)
+  // =========================================================================
+  const registrarParte = (extra = {}) => {
+    try {
+      const cData = cfg.cierre || {};
+      let env = {};
+      try { env = getPresetEnv(); } catch (e) { env = {}; }
+      const k = cfg.date + '|' + cfg.activePreset;
+      cfg.historico = Array.isArray(cfg.historico) ? cfg.historico : [];
+      const prev = cfg.historico.find(x => x && x.k === k) || null;
+      const ent = prev || { k };
+      ent.fecha = cfg.date;
+      ent.preset = cfg.activePreset;
+      try { ent.lote = getLote(); } catch (e) {}
+      ent.unidades = Number(calcTotalFabricado() || 0);
+      ent.turnos = { t1: Number(cData.t1 || 0), t2: Number(cData.t2 || 0), t3: Number(cData.t3 || 0) };
+      ent.nombreTurno = cData.nombreTurno || '';
+      ent.mermas = { p: Number(cData.merma1 || 0), s: Number(cData.merma2 || 0), t: Number(cData.merma3 || 0) };
+      ent.horaInicio = env.t1 || '';
+      ent.horaFin = cData.horaFin || env.t2 || '';
+      if (extra.envases != null) ent.envases = Number(extra.envases) || 0;
+      if (extra.incidencias != null) ent.incidencias = Number(extra.incidencias) || 0;
+      ent.ts = new Date().toISOString();
+      ent.v = VERSION;
+      if (!prev) cfg.historico.push(ent);
+      if (cfg.historico.length > 800) cfg.historico = cfg.historico.slice(-800);
+      saveCfg();
+      addLog('ok', `📊 Parte registrado en el histórico (${ent.fecha} · ${ent.preset})`);
+      return ent;
+    } catch (e) {
+      addLog('warn', '⚠️ No se pudo registrar el parte en el histórico: ' + e.message);
+      return null;
+    }
+  };
+
   const syncPushToGitHub = async (statusFn) => {
     await ghTest(true);
     if (statusFn) statusFn('Subiendo presets.json...');
@@ -1948,6 +1984,14 @@
     delete exportCfg.loteManualDate;
     delete exportCfg.envSession;
     await ghPutFile('presets.json', strToB64(J.stringify(exportCfg, null, 2)), 'Sync presets desde tablet');
+
+    if (statusFn) statusFn('Subiendo historico.json...');
+    const histOut = {
+      version: 1,
+      actualizado: new Date().toISOString(),
+      partes: (cfg.historico || []).map(x => { const y = Object.assign({}, x); delete y.k; return y; })
+    };
+    await ghPutFile('historico.json', strToB64(J.stringify(histOut, null, 2)), 'Actualizar histórico de partes');
 
     if (statusFn) statusFn('Comprobando índice de fotos en GitHub...');
     let remoteIndex = {};
@@ -2886,6 +2930,10 @@
           await render();
         }
 
+        registrarParte({
+          envases: cfg.envSession ? cfg.envSession.nextIdx : sq.length,
+          incidencias: [...new Set(failedEnv)].length
+        });
         setLastRun(semiTwo ? 'envasado-siguientes-dos' : 'envasado-todo', [...new Set(failedEnv)], { hechos: doneCount, ultimoEnvase: lastDoneEv, ultimaHora: fromSec(lastDoneSec), parado: !!stopFlag, completado: completedAll, motivoArranque: startReason, arrancoEnEnvase: sq[startIdx], secuencia: sq, huboSesion: hasValidSess, pantallaRellena: insp.isAlreadyFilled, envaseEnPantalla: insp.envNum, parametrosVacios: faltanUniq });
         if (failedEnv.length) alert('⚠️ Revisa:\n- ' + [...new Set(failedEnv)].join('\n- '));
         else if (doneCount > 0 && !stopFlag) {
@@ -3123,6 +3171,7 @@
         catch (e) { alert('ERR: ' + e.message); }
         finally { forcedSec = ''; tabsBar.style.display = 'flex'; await render(); }
         setLastRun('cierre-' + mode, res.failedAll, { secciones: res.n, parado: !!stopFlag });
+        if (mode === 'final' && !stopFlag) registrarParte({ incidencias: res.failedAll.length });
         const warn = res.failedAll.length ? `\n\n⚠️ Revisa:\n- ${res.failedAll.join('\n- ')}` : '';
         if (!stopFlag) alert(`✅ Completado (${res.n} sección/es).` + warn);
       };
