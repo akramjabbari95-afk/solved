@@ -1,6 +1,6 @@
 {
   "tab": "gh",
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "loteSeq": "01",
   "operario": "286",
   "activePreset": "PET aloe vera 0,5 l",
@@ -796,7 +796,7 @@
     "t1": "",
     "t2": "",
     "t3": "",
-    "horaFin": "16:10",
+    "horaFin": "18:16",
     "cantTotal": "",
     "merma1": "0",
     "merma2": "0",
@@ -848,14 +848,14 @@
     "PET aloe vera 0,5 l": {
       "base": "bidones",
       "t1": "08:00",
-      "t2": "09:30",
+      "t2": "18:16",
       "e1": "1",
       "e2": "98",
       "m": "bi",
       "peso": "",
       "p": {
         "pesoVer": "OK",
-        "caudal": "2500",
+        "caudal": "3000",
         "tt02": "94.6",
         "tt06": "",
         "tcab": "",
@@ -864,16 +864,57 @@
         "cabezal": "ALT"
       },
       "f": {
-        "TEMPERATURA DEP. ORIGEN *": "6",
-        "TEMPERATURA SALIDA PASTER (ºC) TT-0109 *": "84.7",
+        "TEMPERATURA DEP. ORIGEN *": "6.7",
+        "TEMPERATURA SALIDA PASTER (ºC) TT-0109 *": "84",
         "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC) *": "84.6",
-        "TEMPERATURA LLENADORA SÓLIDOS (ºC) *": "6.5",
+        "TEMPERATURA LLENADORA SÓLIDOS (ºC) *": "15.6",
         "VELOCIDAD LLENADORA PET (B/h) *": "2500",
         "REGULACIÓN LLENADO SÓLIDOS *": "400",
         "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) *": "1.8",
-        "VELOCIDAD INVERSOR DE BOTELLAS (PCC) *": "4000"
+        "VELOCIDAD INVERSOR DE BOTELLAS (PCC) *": "4000",
+        "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC1) *": "83",
+        "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) (PCC9) *": "2.00",
+        "VELOCIDAD INVERSOR DE BOTELLAS (PCC1) *": "4000"
       }
     }
   },
-  "envPause": 10
+  "envPause": 10,
+  "includeCierreInBatch": false,
+  "envJumpMin": 15,
+  "envAutoNow": true,
+  "abiertos": {
+    "pho_var": true,
+    "pho_secfotos": true,
+    "pho_banco": true
+  },
+  "fotosSeccion": {},
+  "historico": [
+    {
+      "k": "2026-12-18|PET aloe vera 0,5 l",
+      "fecha": "2026-12-18",
+      "preset": "PET aloe vera 0,5 l",
+      "lote": "26121801",
+      "unidades": 98,
+      "turnos": {
+        "t1": 0,
+        "t2": 0,
+        "t3": 0
+      },
+      "nombreTurno": "",
+      "mermas": {
+        "p": 0,
+        "s": 0,
+        "t": 0
+      },
+      "horaInicio": "08:00",
+      "horaFin": "18:16",
+      "incidencias": 0,
+      "ts": "2026-12-18T17:18:46.292Z",
+      "v": "7.3"
+    }
+  ],
+  "variantes": [
+    "botellas PET"
+  ],
+  "variante": "botellas PET"
 }
