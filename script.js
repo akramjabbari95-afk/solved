@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.3)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.4)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '6.3';
+  const VERSION = '6.4';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -678,6 +678,81 @@
     return null;
   };
 
+  // =========================================================================
+  // VARIANTES DE FOTO (solo para el filtro de malla del control final)
+  // =========================================================================
+  const VARIANT_SLOT = 'final_malla';
+  const slugV = x => U(x).replace(/[^A-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase();
+
+  const effSlotId = (baseId) => {
+    if (baseId !== VARIANT_SLOT) return baseId;
+    const v = String(cfg.variante || '').trim();
+    return v ? VARIANT_SLOT + '__' + slugV(v) : VARIANT_SLOT;
+  };
+
+  const allSlotIds = () => {
+    const ids = PHOTO_SLOTS.map(x => x.id);
+    for (const v of (cfg.variantes || [])) {
+      const id = VARIANT_SLOT + '__' + slugV(v);
+      if (!ids.includes(id)) ids.push(id);
+    }
+    return ids;
+  };
+
+  // Si la variante activa no tiene fotos propias, se usan las comunes
+  const resolveSlotForFill = async (baseId) => {
+    const eff = effSlotId(baseId);
+    if (eff === baseId) return baseId;
+    try { const p = await getPool(eff); return p.length ? eff : baseId; } catch (e) { return baseId; }
+  };
+
+  // =========================================================================
+  // LOTES DE ENVASE: la foto de la etiqueta debe ser del lote que se usa
+  // =========================================================================
+  const LOTE_SLOTS = ['primario', 'secundario', 'terciario'];
+
+  const envLoteKeys = (pData) => Object.keys(pData || {})
+    .filter(k => k.includes('::') && /LOTE/.test(U(k.split('::')[1] || '')) && /ENVASE/.test(U(k.split('::')[0] || '')))
+    .sort();
+
+  const loteSlotOf = (k) => {
+    const sU = U(k.split('::')[0] || '');
+    if (/PRIMARIO/.test(sU)) return 'primario';
+    if (/SECUNDARIO/.test(sU)) return 'secundario';
+    if (/TERCIARIO/.test(sU)) return 'terciario';
+    return null;
+  };
+
+  // Huella de los lotes que alimentan una ranura de foto
+  const loteFirma = (slotId, pData) => envLoteKeys(pData)
+    .filter(k => loteSlotOf(k) === slotId)
+    .map(k => k + '=' + String(pData[k] || '').trim())
+    .join('|');
+
+  // Solo avisa si alguna vez se subio una foto con un lote distinto al de ahora
+  const lotDesfasado = (slotId, pData) => {
+    const f = loteFirma(slotId, pData);
+    if (!f) return false;
+    const guard = (cfg.lotesFoto || {})[cfg.activePreset + '|' + slotId];
+    return !!guard && guard !== f;
+  };
+
+  const marcarFotoConLote = (slotId) => {
+    const base = String(slotId).split('__')[0];
+    if (!LOTE_SLOTS.includes(base)) return;
+    const pData = (cfg.presets || {})[cfg.activePreset] || {};
+    const f = loteFirma(base, pData);
+    if (!f) return;
+    cfg.lotesFoto = cfg.lotesFoto || {};
+    cfg.lotesFoto[cfg.activePreset + '|' + base] = f;
+    saveCfg();
+  };
+
+  const lotesDesfasados = () => {
+    const pData = (cfg.presets || {})[cfg.activePreset] || {};
+    return LOTE_SLOTS.filter(sl => lotDesfasado(sl, pData));
+  };
+
   const isPegatinaInicio = c => /INICIO/.test(U(c.sec)) && /ETIQUET|PEGATINA|BIDON/.test(U(c.label)) && !/MALLA|METAL/.test(U(c.label));
   const isLoteDG = c => (/DATOS GENERALES/.test(c.sec) || /^1\./.test(U(c.label))) && /^LOTE\b/.test(c.cLbl);
   const isTempOrigen = c => /^T\W{0,2}\s*(DE\s+)?DEP|^T\W{0,2}\s*ORIGEN|TEMP\w*\s+.*(DEP|ORIGEN)/.test(c.cLbl);
@@ -1016,11 +1091,12 @@
         const slotId = matchPhotoSlot(c);
         if (slotId) {
           const b0 = snapCard(c.card);
-          const res = await attachRandomPhotoToInput(c.fileInput, slotId);
+          const useSlot = await resolveSlotForFill(slotId);
+          const res = await attachRandomPhotoToInput(c.fileInput, useSlot);
           if (res) {
             if (statusFn) statusFn(`📷 ${c.label} → subiendo foto #${res.index}/${res.total}...`);
             if (!(await waitUpload(c.card, b0))) failed.push(c.label + ' (no pude confirmar que la foto se subiera: revísala)');
-            else addLog('ok', `📷 Foto (${slotId}) subida en [${c.sec}] ${c.cLbl}`);
+            else addLog('ok', `📷 Foto (${useSlot}) subida en [${c.sec}] ${c.cLbl}`);
           } else failed.push(c.label + ' (NO HAY FOTOS en la pestaña 3 para ' + (PHOTO_SLOTS.find(x => x.id === slotId) || {}).label + ')');
         } else {
           addLog('warn', `⚠️ Foto sin categoría asignada: [${c.sec}] ${c.label}`);
@@ -1324,6 +1400,15 @@
   // Devuelve true si se puede continuar; false si hay que parar (preset cambiado o duda).
   const confirmPresetFit = async () => {
     try {
+      // Primero: la foto de la etiqueta debe corresponder al lote que esta puesto
+      const malos = lotesDesfasados();
+      if (malos.length) {
+        if (!confirm(`La foto de la etiqueta guardada no es del lote que tienes puesto en: ${malos.join(', ')}.\n\nAceptar = rellenar igualmente\nCancelar = ir a la pestaña 3 y subir la foto nueva`)) {
+          addLog('warn', `⚠️ Parado: la foto de la etiqueta es de otro lote en ${malos.join(', ')}`);
+          return false;
+        }
+        addLog('warn', `⚠️ Se rellena con foto de etiqueta de otro lote en ${malos.join(', ')}`);
+      }
       const names = Object.keys(cfg.presets || {});
       if (names.length < 2) return true;
       const act = presetFitScore(cfg.activePreset);
@@ -1514,12 +1599,13 @@
         const slotId = matchPhotoSlot(c);
         if (slotId) {
           const b0 = snapCard(c.card);
-          const res = await attachRandomPhotoToInput(c.fileInput, slotId);
+          const useSlot = await resolveSlotForFill(slotId);
+          const res = await attachRandomPhotoToInput(c.fileInput, useSlot);
           if (res) {
             if (statusFn) statusFn(`📷 ${c.label} → foto #${res.index}/${res.total}...`);
             if (!(await waitUpload(c.card, b0))) failed.push(c.label + ' (revisar subida de foto)');
           } else {
-            failed.push(c.label + ' (sin fotos en banco para ' + slotId + ')');
+            failed.push(c.label + ' (sin fotos en banco para ' + useSlot + ')');
           }
         }
         continue;
@@ -1874,19 +1960,19 @@
 
     const newIndex = {};
     let uploadedPhotos = 0;
-    for (const slot of PHOTO_SLOTS) {
-      const localPool = await getPool(slot.id);
-      const remoteUids = new Set((remoteIndex[slot.id] || []).map(x => x.uid));
-      newIndex[slot.id] = [];
+    for (const sid of allSlotIds()) {
+      const localPool = await getPool(sid);
+      const remoteUids = new Set((remoteIndex[sid] || []).map(x => x.uid));
+      newIndex[sid] = [];
 
       for (let i = 0; i < localPool.length; i++) {
         const item = localPool[i];
-        const path = `fotos/${slot.id}/${item.uid}.jpg`;
-        newIndex[slot.id].push({ uid: item.uid, name: item.name, type: item.type || 'image/jpeg', path });
+        const path = `fotos/${sid}/${item.uid}.jpg`;
+        newIndex[sid].push({ uid: item.uid, name: item.name, type: item.type || 'image/jpeg', path });
         if (!remoteUids.has(item.uid)) {
-          if (statusFn) statusFn(`Subiendo foto nueva (${slot.id} ${i + 1}/${localPool.length})...`);
+          if (statusFn) statusFn(`Subiendo foto nueva (${sid} ${i + 1}/${localPool.length})...`);
           const bytes = new Uint8Array(item.buf);
-          await ghPutFile(path, bytesToB64(bytes), `Foto ${slot.id} ${item.uid}`);
+          await ghPutFile(path, bytesToB64(bytes), `Foto ${sid} ${item.uid}`);
           uploadedPhotos++;
         }
       }
@@ -1961,9 +2047,10 @@
     const idxFile = await ghGetFile('fotos/index.json');
     if (idxFile) {
       const remoteIndex = J.parse(idxFile.text()) || {};
-      for (const slot of PHOTO_SLOTS) {
-        const remoteList = remoteIndex[slot.id] || [];
-        const localPool = await getPool(slot.id);
+      const pullIds = [...new Set([...allSlotIds(), ...Object.keys(remoteIndex)])];
+      for (const sid of pullIds) {
+        const remoteList = remoteIndex[sid] || [];
+        const localPool = await getPool(sid);
         const localMap = new Map(localPool.map(x => [x.uid, x]));
         const nextPool = [];
 
@@ -2827,11 +2914,76 @@
       body.append(E('div', 'Sube 10 o más fotos en cada grupo. Se comprimen solas para que no pesen y suban al instante.',
         'font-size:11.5px;color:#334155;background:#f1f5f9;padding:6px;border-radius:6px;margin-bottom:6px'));
 
+      // --- Variante: solo cambia las fotos del filtro de malla del control final ---
+      const varBox = E('div', '', 'border:1px solid #bfdbfe;border-radius:7px;padding:7px;margin-bottom:7px;background:#eff6ff');
+      varBox.append(E('div', '🍋 Variante para "Control Final — Filtro de malla"', 'font-weight:800;font-size:12px;color:#1d4ed8;margin-bottom:4px'));
+      const vSel = E('select', '', 'flex:1;padding:5px;border:1px solid #93c5fd;border-radius:5px;font-size:12px;background:#fff');
+      const optBase = E('option', 'Común (sin variante)');
+      optBase.value = '';
+      if (!cfg.variante) optBase.selected = true;
+      vSel.append(optBase);
+      for (const vv of (cfg.variantes || [])) {
+        const o = E('option', vv);
+        o.value = vv;
+        if (vv === cfg.variante) o.selected = true;
+        vSel.append(o);
+      }
+      vSel.onchange = () => { cfg.variante = vSel.value; saveCfg(); render(); };
+      const vNewBtn = BTN('+ Nueva', '#1d4ed8', () => {
+        const n = (prompt('Nombre de la variante (ej: naranja):') || '').trim();
+        if (!n) return;
+        cfg.variantes = cfg.variantes || [];
+        if (!cfg.variantes.includes(n)) cfg.variantes.push(n);
+        cfg.variante = n;
+        saveCfg();
+        render();
+      }, 'padding:5px 8px;font-size:11.5px');
+      const vDelBtn = BTN('🗑️', '#dc2626', () => {
+        if (!cfg.variante) { alert('No hay ninguna variante seleccionada.'); return; }
+        if (!confirm(`¿Quitar la variante "${cfg.variante}" de la lista?\n\nLas fotos que subiste en ella se quedan guardadas.`)) return;
+        cfg.variantes = (cfg.variantes || []).filter(x => x !== cfg.variante);
+        cfg.variante = '';
+        saveCfg();
+        render();
+      }, 'padding:5px 7px;font-size:11.5px');
+      varBox.append(ROW(vSel, vNewBtn, vDelBtn));
+      varBox.append(E('div', 'Solo decide de dónde salen las fotos del filtro de malla final. Si la variante no tiene fotos propias, se usan las comunes. El resto de ranuras no cambia.',
+        'font-size:10.5px;color:#1e3a8a;margin-top:3px'));
+      body.append(varBox);
+
+      // --- Lotes de envase del preset activo ---
+      const pLot = (cfg.presets || {})[cfg.activePreset] || null;
+      const lotKeys = pLot ? envLoteKeys(pLot) : [];
+      if (lotKeys.length) {
+        const lotBox = E('div', '', 'border:1px solid #fcd34d;border-radius:7px;padding:7px;margin-bottom:7px;background:#fffbeb');
+        lotBox.append(E('div', `📦 Lotes de envase — ${cfg.activePreset}`, 'font-weight:800;font-size:12px;color:#92400e;margin-bottom:4px'));
+        for (const lk of lotKeys) {
+          const secName = lk.split('::')[0].trim();
+          const lotSlot = loteSlotOf(lk);
+          const row = E('div', '', 'display:flex;align-items:center;gap:5px;margin-bottom:3px');
+          const lbl = E('div', secName, 'flex:1;min-width:0;font-size:11px;font-weight:700;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap');
+          const lInp = INP('text', pLot[lk] || '', 'Lote');
+          lInp.style.cssText += ';flex:0 0 128px;text-transform:uppercase;font-weight:bold';
+          lInp.oninput = () => { pLot[lk] = lInp.value.trim().toUpperCase(); saveCfg(); };
+          lInp.onchange = () => { pLot[lk] = lInp.value.trim().toUpperCase(); saveCfg(); render(); };
+          row.append(lbl, lInp);
+          lotBox.append(row);
+          if (lotSlot && lotDesfasado(lotSlot, pLot)) {
+            lotBox.append(E('div', `⚠️ Lote nuevo: sube abajo la foto de la etiqueta del ${lotSlot}.`,
+              'font-size:10.5px;color:#b91c1c;font-weight:800;margin:0 0 5px 2px'));
+          }
+        }
+        lotBox.append(E('div', 'Cambia aquí el lote cuando entre uno nuevo. El aviso se apaga solo al subir la foto de la etiqueta nueva.',
+          'font-size:10.5px;color:#78350f;margin-top:3px'));
+        body.append(lotBox);
+      }
+
       const list = E('div', '', 'display:flex;flex-direction:column;gap:7px;max-height:54vh;overflow:auto');
 
       for (const slot of PHOTO_SLOTS) {
+        const sid = effSlotId(slot.id);
         let pool = [];
-        try { pool = await getPool(slot.id); } catch (e) {}
+        try { pool = await getPool(sid); } catch (e) {}
         const count = pool.length;
         const ok10 = count >= 10;
 
@@ -2839,7 +2991,7 @@
         const topRow = E('div', '', 'display:flex;align-items:center;gap:6px');
         const info = E('div', '', 'flex:1;min-width:0');
         info.append(
-          E('div', slot.label, 'font-weight:700;font-size:12px;color:#0f172a'),
+          E('div', sid !== slot.id ? `${slot.label} — ${cfg.variante}` : slot.label, 'font-weight:700;font-size:12px;color:#0f172a'),
           E('div',
             count === 0 ? '⚪ 0 fotos — Pulsa "+ Subir"'
               : ok10 ? `🎲 ${count} fotos guardadas`
@@ -2851,16 +3003,19 @@
         fInp.type = 'file'; fInp.accept = 'image/*'; fInp.multiple = true;
         fInp.onchange = async () => {
           if (fInp.files && fInp.files.length) {
-            try { await addPhotosToPool(slot.id, fInp.files); }
+            try {
+              await addPhotosToPool(sid, fInp.files);
+              marcarFotoConLote(sid);
+            }
             catch (e) { alert('No se pudieron guardar las fotos: ' + e.message); }
-            expandedPhotoSlot = slot.id;
+            expandedPhotoSlot = sid;
             render();
           }
         };
 
         const addBtn = BTN('+ Subir', '#0284c7', () => fInp.click(), 'padding:5px 8px;font-size:11.5px');
-        const viewBtn = BTN(expandedPhotoSlot === slot.id ? 'Ocultar' : `Ver (${count})`, '#475569', () => {
-          expandedPhotoSlot = expandedPhotoSlot === slot.id ? null : slot.id;
+        const viewBtn = BTN(expandedPhotoSlot === sid ? 'Ocultar' : `Ver (${count})`, '#475569', () => {
+          expandedPhotoSlot = expandedPhotoSlot === sid ? null : sid;
           render();
         }, 'padding:5px 7px;font-size:11.5px');
 
@@ -2868,7 +3023,7 @@
         if (count > 0) topRow.append(viewBtn);
         card.append(topRow);
 
-        if (expandedPhotoSlot === slot.id && count > 0) {
+        if (expandedPhotoSlot === sid && count > 0) {
           const grid = E('div', '', 'display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;padding-top:6px;border-top:1px dashed #cbd5e1');
           pool.forEach((item, idx) => {
             const cell = E('div', '', 'position:relative;width:54px;height:54px;border:1px solid #94a3b8;border-radius:5px;overflow:hidden;background:#e2e8f0');
@@ -2880,7 +3035,7 @@
               cell.append(E('div', '#' + (idx + 1), 'font-size:10px;text-align:center;line-height:54px'));
             }
             const delOne = E('button', '×', 'position:absolute;top:1px;right:1px;background:rgba(220,38,38,.9);color:#fff;border:0;border-radius:3px;width:16px;height:16px;font-size:11px;line-height:14px;padding:0;cursor:pointer');
-            delOne.onclick = async () => { await removePhotoFromPool(slot.id, item.uid); render(); };
+            delOne.onclick = async () => { await removePhotoFromPool(sid, item.uid); render(); };
             cell.append(delOne);
             grid.append(cell);
           });
