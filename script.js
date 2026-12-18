@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.7)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.8)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.7';
+  const VERSION = '7.8';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1411,8 +1411,8 @@
       if (mode === 'record') {
         if (isEnv || envNums.has(String(it.num))) {
           if (envRecordedOnce) {
-            // las demás no se graban: solo se entra a leer el número de envase
-            plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: 'envleer' });
+            // las demás también se graban, para sacar el recorrido de cada parámetro
+            plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: 'env2' });
             continue;
           }
           envRecordedOnce = true;
@@ -1438,6 +1438,42 @@
       }
     }
     return plan;
+  };
+
+  // De varios valores del mismo parámetro saca el recorrido real: "92.0-92.6"
+  const rangoDe = (vals) => {
+    const limpios = (vals || []).map(v => String(v == null ? '' : v).trim()).filter(Boolean);
+    if (!limpios.length) return null;
+    const ns = limpios.map(v => parseFloat(v.replace(',', '.'))).filter(n => Number.isFinite(n));
+    if (ns.length !== limpios.length) return limpios[limpios.length - 1];
+    const mn = M.min(...ns), mx = M.max(...ns);
+    const dec = M.max(...limpios.map(v => (v.split(/[.,]/)[1] || '').length));
+    if (mn === mx) return mn.toFixed(dec);
+    return mn.toFixed(dec) + '-' + mx.toFixed(dec);
+  };
+
+  // Guarda en el preset lo leído en TODOS los controles de envasado del parte
+  const aplicaEnvAcumulado = (acum) => {
+    if (!acum || acum.muestras < 2) return null;
+    const e = getPresetEnv();
+    const puestos = [];
+    for (const [id, vals] of Object.entries(acum.p)) {
+      const r = rangoDe(vals);
+      if (!r) continue;
+      e.p[id] = r;
+      const pr = ENV_PARAMS.find(x => x.id === id);
+      if (r.includes('-')) puestos.push(`${pr ? pr.name : id}: ${r}`);
+    }
+    const rPeso = rangoDe(acum.peso);
+    if (rPeso) { e.peso = rPeso; if (rPeso.includes('-')) puestos.push(`Peso: ${rPeso}`); }
+    for (const [lbl, vals] of Object.entries(acum.f)) {
+      const r = rangoDe(vals);
+      if (r) e.f[lbl] = r;
+    }
+    saveCfg();
+    addLog('ok', `🧪 Parámetros de envasado grabados de ${acum.muestras} envasados del parte` +
+      (puestos.length ? `: ${puestos.join(' · ')}` : ''));
+    return { muestras: acum.muestras, puestos };
   };
 
   // Deja en el preset cómo va la tirada, a partir de los envases leídos
@@ -1480,6 +1516,7 @@
     let totalCount = 0;
     let sectionsDone = 0;
     const numsEnvase = [];
+    const acumEnv = { p: {}, peso: [], f: {}, muestras: 0 };
 
     for (let idx = 0; idx < plan.length; idx++) {
       if (stopFlag) break;
@@ -1533,16 +1570,19 @@
             addLog('warn', `⚠️ Sin controles visibles en ${tag}`);
           } else if (mode === 'record') {
             let n = 0;
-            if (target.role === 'envleer') {
-              const num = leeNumEnvase();
-              if (num) {
-                numsEnvase.push(num);
-                addLog('info', `🔢 Envase nº ${num} en ${tag}`);
-              }
-            } else if (target.role === 'env') {
-              n = await recordEnvSection(getPresetEnv());
+            if (target.role === 'env' || target.role === 'env2') {
               const num = leeNumEnvase();
               if (num) numsEnvase.push(num);
+              const suelto = { p: {}, peso: '', f: {} };
+              const leidos = await recordEnvSection(suelto);
+              if (leidos) {
+                acumEnv.muestras++;
+                for (const [k, v] of Object.entries(suelto.p)) (acumEnv.p[k] = acumEnv.p[k] || []).push(v);
+                if (suelto.peso) acumEnv.peso.push(suelto.peso);
+                for (const [k, v] of Object.entries(suelto.f)) (acumEnv.f[k] = acumEnv.f[k] || []).push(v);
+              }
+              if (target.role === 'env') n = await recordEnvSection(getPresetEnv());
+              addLog('info', `🧪 ${tag}: envase nº ${num || '?'}, ${leidos} datos de envasado leídos`);
             } else if (target.role === 'limp') n = await recordLimpiezaSection();
             else n = await recordCurrentSection();
             totalCount += n;
@@ -1586,8 +1626,9 @@
     }
 
     const secDet = mode === 'record' ? aplicaSecuenciaDetectada(numsEnvase) : null;
+    const envAcum = mode === 'record' ? aplicaEnvAcumulado(acumEnv) : null;
     addLog(failedAll.length ? 'warn' : 'ok', `=== FIN AUTO: ${sectionsDone}/${plan.length} secciones, ${totalCount} ops, ${failedAll.length} avisos ===`);
-    return { n: totalCount, sections: sectionsDone, failedAll, secDet };
+    return { n: totalCount, sections: sectionsDone, failedAll, secDet, envAcum };
   };
 
   // =========================================================================
@@ -2853,8 +2894,16 @@
           const fotosTxt = (mode === 'record' ? resumenFotosGrabadas() : '')
             + (res.secDet ? `
 
-🔢 Secuencia de envases aprendida de este parte: ${res.secDet.texto}.
-Queda guardada en el preset "${cfg.activePreset}".` : '');
+🔢 Secuencia de envases aprendida de este parte: ${res.secDet.texto}.` : '')
+            + (res.envAcum ? `
+
+🧪 Parámetros de envasado grabados de ${res.envAcum.muestras} envasados.` + (res.envAcum.puestos.length ? `
+Recorrido que han tenido:
+- ${res.envAcum.puestos.join('\n- ')}
+Revísalos y ajusta los márgenes a tu gusto en la pestaña 2.` : '') : '')
+            + (res.secDet || res.envAcum ? `
+
+Todo queda guardado en el preset "${cfg.activePreset}".` : '');
           const warn = (res.failedAll.length ? `\n\n⚠️ Revisa a mano (detalle en 🔍Log):\n- ${res.failedAll.slice(0, 15).join('\n- ')}` : '') + fotosTxt;
           if (stopFlag) alert((mode === 'record' ? 'Grabación' : 'Rellenado') + ' detenido.' + warn);
           else if (mode === 'record') alert(`✅ Grabación automática terminada: ${res.sections} secciones, ${res.n} datos en "${cfg.activePreset}".` + warn);
