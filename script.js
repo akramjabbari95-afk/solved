@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.5)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.6)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.5';
+  const VERSION = '7.6';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -369,6 +369,7 @@
     env: (OLD_CFG && OLD_CFG.env) || DEFAULT_ENV,
     customEnvPresets: (OLD_CFG && OLD_CFG.customEnvPresets) || {},
     includeCierreInBatch: false,
+    includeInicioInBatch: true,
     cierre: {
       t1: '', t2: '', t3: '',
       horaFin: '',
@@ -393,6 +394,7 @@
     if (!c.cierre) c.cierre = J.parse(J.stringify(DEFAULT_CFG.cierre));
     if (!c.cierre.limpiezaMem) c.cierre.limpiezaMem = {};
     if (typeof c.includeCierreInBatch !== 'boolean') c.includeCierreInBatch = false;
+    if (typeof c.includeInicioInBatch !== 'boolean') c.includeInicioInBatch = true;
     c.envJumpMin = M.max(1, Number(c.envJumpMin) || 15);
     if (typeof c.envAutoNow !== 'boolean') c.envAutoNow = true;
     if (resetSession || !c.envSession || typeof c.envSession !== 'object') c.envSession = null;
@@ -1309,6 +1311,9 @@
         if (!m && U(inp.value) !== U(out) && !clickByText(c.card, out)) failed.push(c.label + ' (no se quedó "' + val + '")');
       } else {
         setVal(inp, out);
+        // Intro para que Solved dé la casilla por puesta (es lo que se hace a mano)
+        pulsaEnter(inp);
+        await W(120);
       }
     } else if (!clickByText(c.card, val)) {
       failed.push(c.label + ' (no encontré dónde poner "' + val + '")');
@@ -1422,6 +1427,7 @@
       } else {
         if (isEnv || envNums.has(String(it.num))) continue;
         if (isCierre && !cfg.includeCierreInBatch) continue;
+        if (!isCierre && !cfg.includeInicioInBatch) continue;
         if (presetHasSectionData(pData, it.cleanSec) || AUTO_INICIO_RE.test(it.title) || Object.keys(pData).length === 0) {
           plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: isCierre ? 'cierre' : 'gen' });
         }
@@ -2732,13 +2738,27 @@
         const recCount = buildAutoPlan('record').length;
         const fillCount = buildAutoPlan('fill').length;
 
-        const chkLbl = E('label', '', 'display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#334155;margin:4px 0;cursor:pointer');
-        const chkCierre = E('input');
-        chkCierre.type = 'checkbox';
-        chkCierre.checked = !!cfg.includeCierreInBatch;
-        chkCierre.onchange = () => { cfg.includeCierreInBatch = chkCierre.checked; saveCfg(); render(); };
-        chkLbl.append(chkCierre, E('span', 'Incluir también Cierre (Final / Incidencias / Limpiezas)'));
-        body.append(chkLbl);
+        const queBox = E('div', '', 'border:1px solid #93c5fd;border-radius:7px;padding:7px 8px;margin:5px 0;background:#eff6ff');
+        queBox.append(E('div', '¿Qué quieres que rellene?', 'font-weight:800;font-size:12px;color:#1e3a8a;margin-bottom:4px'));
+        const casilla = (texto, valor, onch) => {
+          const l = E('label', '', 'display:flex;align-items:flex-start;gap:7px;font-size:11.5px;font-weight:600;color:#1e293b;margin:3px 0;cursor:pointer');
+          const i = E('input');
+          i.type = 'checkbox';
+          i.checked = !!valor;
+          i.style.cssText = 'width:17px;height:17px;flex:0 0 auto;margin-top:1px';
+          i.onchange = () => { onch(i.checked); saveCfg(); render(); };
+          l.append(i, E('span', texto));
+          return l;
+        };
+        queBox.append(
+          casilla('Parte de inicio (datos, presiones, paneles, envases, control de inicio)',
+            cfg.includeInicioInBatch, v => { cfg.includeInicioInBatch = v; }),
+          casilla('Cierre (control final, incidencias, limpiezas, responsable)',
+            cfg.includeCierreInBatch, v => { cfg.includeCierreInBatch = v; }),
+          E('div', 'Los controles de envasado nunca se rellenan aquí: esos los haces tú desde la pestaña 2.',
+            'font-size:10.5px;color:#1e40af;margin-top:4px')
+        );
+        body.append(queBox);
 
         body.append(E('div',
           savedCount
