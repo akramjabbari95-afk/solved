@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-18T14:16:50.405Z",
+  "generatedAt": "2026-12-18T14:17:03.271Z",
   "version": "6.9",
-  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/8",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/9",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "ETIQUETA DE CAJA",
+  "sectionHeader": "ETIQUETA DE PALET",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
@@ -18,10 +18,10 @@
     {
       "idx": 0,
       "tag": "solved-control-card-expanded",
-      "sec": "ETIQUETA DE CAJA",
-      "label": "ETIQUETA RIVERBEND CAJA TERMINADA (adjuntar imagen) *",
-      "cLbl": "ETIQUETA RIVERBEND CAJA TERMINADA (ADJUNTAR IMAGEN)",
-      "key": "ETIQUETA DE CAJA :: ETIQUETA RIVERBEND CAJA TERMINADA (ADJUNTAR IMAGEN)",
+      "sec": "ETIQUETA DE PALET",
+      "label": "ETIQUETA RIVERBEND PALET TERMINADO (adjuntar imagen) *",
+      "cLbl": "ETIQUETA RIVERBEND PALET TERMINADO (ADJUNTAR IMAGEN)",
+      "key": "ETIQUETA DE PALET :: ETIQUETA RIVERBEND PALET TERMINADO (ADJUNTAR IMAGEN)",
       "kind": "file",
       "currentValue": "",
       "chips": [],
@@ -31,7 +31,7 @@
       "photoSlotGuess": null,
       "imgs": [
         {
-          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2Fz2NyxmRHR5PYAUo02EXy%2F1797585141988_6d795d34-9318-4738-946a-8012ef3971f4.photo-1797585138564.jpg?alt=media&token=8c4e7681-cd44-43d8-8d76-2eb38dd5da36",
+          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2Fz2NyxmRHR5PYAUo02EXy%2F1797585126677_8331ca63-1780-4bbe-ba20-c74539d622b7.photo-1797585120518.jpg?alt=media&token=c5574475-79b7-4be7-b464-3ff3b2925532",
           "w": 1209,
           "h": 1600,
           "alt": ""
@@ -152,16 +152,6 @@
     "branch": "main"
   },
   "recentLogs": [
-    {
-      "t": "15:09:32",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] LOTE (done) = \"26121801\""
-    },
-    {
-      "t": "15:09:32",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] Nº DEP. ORIGEN (done) = \"DEP 2 SM2\""
-    },
     {
       "t": "15:09:32",
       "level": "ok",
@@ -899,6 +889,16 @@
     },
     {
       "t": "15:16:42",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1516.json"
+    },
+    {
+      "t": "15:16:50",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 1 tarjetas visibles."
+    },
+    {
+      "t": "15:16:54",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1516.json"
     }
