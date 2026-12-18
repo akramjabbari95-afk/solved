@@ -1,37 +1,34 @@
 {
-  "generatedAt": "2026-12-18T17:23:32.591Z",
-  "version": "7.3",
-  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/17",
+  "generatedAt": "2026-12-18T18:19:22.877Z",
+  "version": "6.3",
+  "url": "https://app.trysolved.com/checklist/preview/7hrGKHIdNvcouGHltchD/section/1",
   "title": "Solved",
   "viewport": {
     "w": 600,
-    "h": 786
+    "h": 792
   },
-  "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "LIMPIEZAS DE AREA",
+  "activePreset": "ABIERTO centrado limón convencional 250",
+  "sectionHeader": "CONTROL DE PRESIONES PASTER 2 (TUBULAR)",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
   "sectionsIndex": [],
-  "cardsCount": 5,
+  "cardsCount": 6,
   "cards": [
     {
       "idx": 0,
       "tag": "solved-control-card-collapsed",
-      "sec": "LIMPIEZAS DE AREA",
-      "label": "Hora de inicio *",
-      "cLbl": "HORA DE INICIO",
-      "key": "LIMPIEZAS DE AREA :: HORA DE INICIO",
+      "sec": "CONTROL DE PRESIONES PASTER 2 (TUBULAR)",
+      "label": "Presión entrada producto (212904-PT-01)",
+      "cLbl": "PRESION ENTRADA PRODUCTO (212904-PT-01)",
+      "key": "CONTROL DE PRESIONES PASTER 2 (TUBULAR) :: PRESION ENTRADA PRODUCTO (212904-PT-01)",
       "kind": "done",
-      "currentValue": "18/12/2026",
+      "currentValue": ".",
       "chips": [],
       "toggles": [],
       "radios": [],
       "hasFileInput": false,
       "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
       "textInputs": [],
       "hasAuto": false,
       "hasMatSel": false,
@@ -40,70 +37,77 @@
     {
       "idx": 1,
       "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE AREA",
-      "label": "Zona *",
-      "cLbl": "ZONA",
-      "key": "LIMPIEZAS DE AREA :: ZONA",
-      "kind": "chip",
-      "currentValue": "Suelos",
-      "chips": [
-        "Exterior de maquinaria",
-        "Puertas",
-        "Suelos",
-        "Paredes"
-      ],
+      "sec": "CONTROL DE PRESIONES PASTER 2 (TUBULAR)",
+      "label": "Presión agua caliente (212905)",
+      "cLbl": "PRESION AGUA CALIENTE (212905)",
+      "key": "CONTROL DE PRESIONES PASTER 2 (TUBULAR) :: PRESION AGUA CALIENTE (212905)",
+      "kind": "text",
+      "currentValue": ".",
+      "chips": [],
       "toggles": [],
       "radios": [],
       "hasFileInput": false,
       "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": "."
+        }
+      ],
       "hasAuto": false,
       "hasMatSel": false,
       "hasNativeSel": false
     },
     {
       "idx": 2,
-      "tag": "solved-control-card-collapsed",
-      "sec": "LIMPIEZAS DE AREA",
-      "label": "Tipo *",
-      "cLbl": "TIPO",
-      "key": "LIMPIEZAS DE AREA :: TIPO",
-      "kind": "done",
-      "currentValue": "Enjuague",
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE PRESIONES PASTER 2 (TUBULAR)",
+      "label": "Presión salida producto pasteurizado (212902)",
+      "cLbl": "PRESION SALIDA PRODUCTO PASTEURIZADO (212902)",
+      "key": "CONTROL DE PRESIONES PASTER 2 (TUBULAR) :: PRESION SALIDA PRODUCTO PASTEURIZADO (212902)",
+      "kind": "text",
+      "currentValue": "",
       "chips": [],
       "toggles": [],
       "radios": [],
       "hasFileInput": false,
       "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
       "hasAuto": false,
       "hasMatSel": false,
       "hasNativeSel": false
     },
     {
       "idx": 3,
-      "tag": "solved-control-card-collapsed",
-      "sec": "LIMPIEZAS DE AREA",
-      "label": "Hora fin *",
-      "cLbl": "HORA FIN",
-      "key": "LIMPIEZAS DE AREA :: HORA FIN",
-      "kind": "done",
-      "currentValue": "18/12/2026",
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE PRESIONES PASTER 2 (TUBULAR)",
+      "label": "Presión agua de enfriamiento (212908)",
+      "cLbl": "PRESION AGUA DE ENFRIAMIENTO (212908)",
+      "key": "CONTROL DE PRESIONES PASTER 2 (TUBULAR) :: PRESION AGUA DE ENFRIAMIENTO (212908)",
+      "kind": "text",
+      "currentValue": "",
       "chips": [],
       "toggles": [],
       "radios": [],
       "hasFileInput": false,
       "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
       "hasAuto": false,
       "hasMatSel": false,
       "hasNativeSel": false
@@ -111,357 +115,926 @@
     {
       "idx": 4,
       "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE AREA",
-      "label": "Operario *",
-      "cLbl": "OPERARIO",
-      "key": "LIMPIEZAS DE AREA :: OPERARIO",
-      "kind": "chip",
-      "currentValue": "286 JABBARI EL AZMI AKRAM",
-      "chips": [
-        "286 JABBARI EL AZMI AKRAM"
-      ],
+      "sec": "CONTROL DE PRESIONES PASTER 2 (TUBULAR)",
+      "label": "Presión agua glicolada (212903)",
+      "cLbl": "PRESION AGUA GLICOLADA (212903)",
+      "key": "CONTROL DE PRESIONES PASTER 2 (TUBULAR) :: PRESION AGUA GLICOLADA (212903)",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
       "toggles": [],
       "radios": [],
       "hasFileInput": false,
       "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
       "textInputs": [
         {
           "tag": "input",
           "type": "text",
-          "placeholder": "286 JABBARI EL AZMI AKRAM",
-          "value": "286"
+          "placeholder": "Introducir número",
+          "value": ""
         }
       ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 5,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL DE PRESIONES PASTER 2 (TUBULAR)",
+      "label": "Operario",
+      "cLbl": "OPERARIO",
+      "key": "CONTROL DE PRESIONES PASTER 2 (TUBULAR) :: OPERARIO",
+      "kind": "done",
+      "currentValue": "286 JABBARI EL AZMI AKRAM",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "textInputs": [],
       "hasAuto": false,
       "hasMatSel": false,
       "hasNativeSel": false
     }
   ],
   "presets": {
-    "active": "PET aloe vera 0,5 l",
+    "active": "ABIERTO centrado limón convencional 250",
     "counts": {
       "Cajas BIB": 0,
       "bicabezal aseptico mosto blanco": 0,
       "mosto blanco": 0,
       "bicabezal mosto 280kg": 42,
       "ASEPT BAGUSAT. 220KG": 42,
-      "PET aloe vera 0,5 l": 40
+      "PET aloe vera 0,5 l": 40,
+      "ABIERTO centrado limón convencional 250": 90
     },
-    "activeKeys": 40,
+    "activeKeys": 90,
     "activeSample": {
-      "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOTELLAS,...)": "OK",
-      "CONTROL DE INICIO :: CONTROL DE CODIFICACION INICIAL": "OK",
+      "ACCESORIOS :: ARO": "SI",
+      "ACCESORIOS :: PRECINTO": "NUMERADO",
+      "ACCESORIOS :: TAPA": "METÁLICA",
+      "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...)": "OK",
       "CONTROL DE INICIO :: CONTROL DE ETIQUETADO INICIAL": "OK",
       "CONTROL DE INICIO :: CONTROL DE MATERIAL DE ENVASADO": "OK",
-      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER": "OK",
-      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO METALICO LLENADORA (PCC)": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO": "OK",
       "CONTROL DE INICIO :: LIMPIEZA DE EQUIPOS/UTENSILIOS": "OK",
-      "CONTROL DE INICIO :: TAMANO DEL FILTRO MALLA PRE-PASTER (MICRAS)": "200",
-      "CONTROL DE INICIO :: TAMANO DEL FILTRO METALICO LLENADORA (MM)": "0,5",
-      "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION PASTER PET": "85",
-      "CONTROL DE INICIO :: TEST DE RECIRCULACION DEL PASTER PET": "OK",
-      "CONTROL DE PRESIONES PASTER PET :: PRESION AGUA CALIENTE (214702)": "1,1",
-      "CONTROL DE PRESIONES PASTER PET :: PRESION AGUA DE ENFRIAMIENTO (214704)": "1,2",
-      "CONTROL DE PRESIONES PASTER PET :: PRESION ENTRADA PRODUCTO (214701 PT-0102)": "1,6",
-      "CONTROL DE PRESIONES PASTER PET :: PRESION SALIDA PRODUCTO PASTEURIZADO (214703 PT-0103)": "1",
-      "CONTROL INTEGRIDAD PANELES LINEA PET :: CAUDALIMETRO PASTER PET (1)": "OK",
-      "CONTROL INTEGRIDAD PANELES LINEA PET :: MANOMETRO Y VALVULA AIRE PASTER PET (1)": "OK",
-      "CONTROL INTEGRIDAD PANELES LINEA PET :: MANOMETROS Y TERMOMETROS PASTER PET (15)": "OK",
-      "CONTROL INTEGRIDAD PANELES LINEA PET :: MIRILLAS PASTER PET (4)": "OK",
-      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANELES PROTECTORES LLENADORA PET (10)": "OK",
-      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANTALLA LLENADORA PET (1)": "OK",
-      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANTALLA PASTER PET (1)": "OK",
-      "CONTROL INTEGRIDAD PANELES LINEA PET :: SENAL LUMINOSA LLENADORA PET (1)": "OK",
-      "CONTROL INTEGRIDAD PANELES LINEA PET :: VENTANAS ELEVADOR TAPONES (2)": "OK",
-      "DATOS GENERALES :: ALERGENO": "No",
-      "DATOS GENERALES :: CONTENIDO NETO (ML)": "500",
-      "DATOS GENERALES :: LIMITE DE PESO (G)": "510",
-      "DATOS GENERALES :: Nº DEP. ORIGEN": "DEP 2 SM2",
-      "DATOS GENERALES :: PRODUCTO": "71170701087060L-BEBIDAS ALOE VERA CONV. ELOA MAX 3% ORIGINAL BT rPET GREEN HF 0,5 LT 1512 UDS MRT 120X80X14 EUR",
-      "ENVASE PRIMARIO (BOTELLA PET) :: ARTICULO ENVASE PRIMARIO (BOTELLA PET)": "ENV0047",
-      "ENVASE PRIMARIO (BOTELLA PET) :: LOTE RVB": "26052501",
-      "ENVASE PRIMARIO (BOTELLA PET) :: ¿PALET COMPLETO?": "SI",
-      "ENVASE PRIMARIO (ETIQUETA) :: ARTICULO ENVASE SECUNDARIO": "EMB0047",
-      "ENVASE PRIMARIO (ETIQUETA) :: LOTE RVB": "26070201",
-      "ENVASE PRIMARIO (ETIQUETA) :: ¿ROLLO COMPLETO?": "SI",
-      "ENVASE PRIMARIO (TAPON) :: ARTICULO ENVASE PRIMARIO (TAPONES PET)": "ENV0049",
-      "ENVASE PRIMARIO (TAPON) :: LOTE RVB": "26052901",
-      "ENVASE PRIMARIO (TAPON) :: ¿CAJA COMPLETA?": "SI",
-      "ENVASE SECUNDARIO (CAJA) :: ARTICULO ENVASE SECUNDARIO (CAJA)": "EMB0042",
-      "ENVASE SECUNDARIO (CAJA) :: LOTE RVB": "26060101"
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO (MICRAS)": "800",
+      "CONTROL DE PRESIONES PASTER 2 (TUBULAR) :: PRESION AGUA CALIENTE (212905)": "N/A",
+      "CONTROL DE PRESIONES PASTER 2 (TUBULAR) :: PRESION AGUA DE ENFRIAMIENTO (212908)": "N/A",
+      "CONTROL DE PRESIONES PASTER 2 (TUBULAR) :: PRESION AGUA GLICOLADA (212903)": "N/A",
+      "CONTROL DE PRESIONES PASTER 2 (TUBULAR) :: PRESION ENTRADA PRODUCTO (212904-PT-01)": "N/A",
+      "CONTROL DE PRESIONES PASTER 2 (TUBULAR) :: PRESION SALIDA PRODUCTO PASTEURIZADO (212902)": "N/A",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA CALIENTE (212905)": "2,5",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA DE ENFRIAMIENTO (212908)": "3,8",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA GLICOLADA (212903)": "2,8",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION ENTRADA PRODUCTO (212904-PT-01)": "1,6",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION SALIDA PRODUCTO PASTEURIZADO (212902)": "1,7",
+      "CONTROL DE PRESIONES PASTER 5 (PULPA) :: PRESION AGUA CALIENTE (BAR) (213605)": "N/A",
+      "CONTROL DE PRESIONES PASTER 5 (PULPA) :: PRESION AGUA GLICOLADA BAR (PT0103) (213603)": "N/A",
+      "CONTROL DE PRESIONES PASTER 5 (PULPA) :: PRESION AGUA TORRES ENFRIAMIENTO (BAR) (213601)": "N/A",
+      "CONTROL DE PRESIONES PASTER 5 (PULPA) :: PRESION ENTRADA PRODUCTO (BAR) (PT0101) (213604)": "N/A",
+      "CONTROL DE PRESIONES PASTER 5 (PULPA) :: PRESION SALIDA PRODUCTO ENFRIAMIENTO (BAR) (PT0102) (213602)": "N/A",
+      "CONTROL FINAL :: CANTIDAD PRODUCTO ENVASADO (UNIDADES) POR TURNO": "85",
+      "CONTROL FINAL :: CONTROL DE ETIQUETADO FINAL": "OK",
+      "CONTROL FINAL :: ESTADO FINAL DEL FILTRO": "OK",
+      "CONTROL FINAL :: MERMAS MATERIAL AUXILIAR - ENVASE PRIMARIO (UNIDADES)": "85",
+      "CONTROL FINAL :: MERMAS MATERIAL AUXILIAR - ENVASE SECUNDARIO (UNIDADES)": "85",
+      "CONTROL FINAL :: MERMAS MATERIAL AUXILIAR - ENVASE TERCIARIO (UNIDADES)": "85",
+      "CONTROL INTEGRIDAD PANELES :: CONTROL DE INTEGRIDAD DE PANELES LLENADORA ABIERTO": "OK",
+      "CONTROL INTEGRIDAD PANELES :: CONTROL DE INTEGRIDAD DE PANELES LLENADORA BICABEZAL": "N/A",
+      "CONTROL INTEGRIDAD PANELES :: CONTROL DE INTEGRIDAD DE PANELES LLENADORA CUBOS/JERR.": "N/A",
+      "CONTROL INTEGRIDAD PANELES :: CONTROL DE INTEGRIDAD DE PANELES LLENADORA MULTIFORMATO (PULPA)": "N/A",
+      "CONTROL INTEGRIDAD PANELES :: CONTROL DE INTEGRIDAD DE PANELES PASTER 2": "N/A",
+      "CONTROL INTEGRIDAD PANELES :: TABLET": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: CAUDALIMETRO (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: MANOMETRO HOMOGENEIZADOR (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: MANOMETROS PASTEURIZADOR (9)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: MIRILLAS (5)": "OK"
     }
   },
   "envSession": null,
-  "envLast": null,
+  "envLast": {
+    "date": "2026-12-17",
+    "preset": "ASEPT BAGUSAT. 220KG",
+    "ev": 102,
+    "sec": 78514,
+    "hhmm": "21:48"
+  },
   "envConfig": {
     "base": "bidones",
     "t1": "08:00",
-    "t2": "18:16",
+    "t2": "09:30",
     "e1": "1",
     "e2": "98",
     "m": "bi",
-    "peso": "",
+    "peso": "250.1",
     "p": {
       "pesoVer": "OK",
-      "caudal": "3000",
-      "tt02": "94.6",
-      "tt06": "",
+      "caudal": "0",
+      "tt02": "0",
+      "tt06": "0",
       "tcab": "",
       "pt0101": "",
       "pulsos": "",
       "cabezal": "ALT"
     },
-    "f": {
-      "TEMPERATURA DEP. ORIGEN *": "6.7",
-      "TEMPERATURA SALIDA PASTER (ºC) TT-0109 *": "84",
-      "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC) *": "84.6",
-      "TEMPERATURA LLENADORA SÓLIDOS (ºC) *": "15.6",
-      "VELOCIDAD LLENADORA PET (B/h) *": "2500",
-      "REGULACIÓN LLENADO SÓLIDOS *": "400",
-      "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) *": "1.8",
-      "VELOCIDAD INVERSOR DE BOTELLAS (PCC) *": "4000",
-      "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC1) *": "83",
-      "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) (PCC9) *": "2.00",
-      "VELOCIDAD INVERSOR DE BOTELLAS (PCC1) *": "4000"
-    }
+    "f": {}
   },
   "envJumpMin": 15,
   "envAutoNow": true,
-  "limpiezaKeys": 0,
+  "limpiezaKeys": 19,
   "lastRun": {
-    "kind": "cierre-final",
-    "at": "2026-12-18T17:20:56.071Z",
-    "failsCount": 0,
-    "fails": [],
+    "kind": "rellenar-todo",
+    "at": "2026-12-18T18:18:13.717Z",
+    "failsCount": 25,
+    "fails": [
+      "2. Presión entrada producto (212904-PT-01) (no se quedó \"N/A\")",
+      "2. Presión agua caliente (212905) (no se quedó \"N/A\")",
+      "2. Presión salida producto pasteurizado (212902) (no se quedó \"N/A\")",
+      "2. Presión agua de enfriamiento (212908) (no se quedó \"N/A\")",
+      "2. Presión agua glicolada (212903) (no se quedó \"N/A\")",
+      "3. Presión entrada producto (bar) (PT0101) (213604) (no se quedó \"N/A\")",
+      "3. Presión agua caliente (bar) (213605) (no se quedó \"N/A\")",
+      "3. Presión agua torres enfriamiento (bar) (213601) (no se quedó \"N/A\")",
+      "3. Presión salida producto enfriamiento (bar) (PT0102) (213602) (no se quedó \"N/A\")",
+      "3. Presión agua glicolada bar (PT0103) (213603) (no se quedó \"N/A\")",
+      "5. LOTE PROV. (adjuntar imagen) * (NO HAY FOTOS en la pestaña 3 para Envase Primario (Etiqueta proveedor))",
+      "5. Zona",
+      "6. Presión entrada producto (212904-PT-01) (no se quedó \"N/A\")",
+      "6. Presión agua caliente (212905) (no se quedó \"N/A\")",
+      "6. Presión salida producto pasteurizado (212902) (no se quedó \"N/A\")",
+      "6. Presión agua de enfriamiento (212908) (no se quedó \"N/A\")",
+      "6. Presión agua glicolada (212903) (no se quedó \"N/A\")",
+      "6. Presión entrada producto (212904-PT-01) (no se quedó \"N/A\")",
+      "6. Presión agua caliente (212905) (no se quedó \"N/A\")",
+      "6. Presión salida producto pasteurizado (212902) (no se quedó \"N/A\")",
+      "6. Presión agua de enfriamiento (212908) (no se quedó \"N/A\")",
+      "6. Presión agua glicolada (212903) (no se quedó \"N/A\")",
+      "6. LOTE PROV (adjuntar imagen) * (NO HAY FOTOS en la pestaña 3 para Envase Secundario (Etiqueta proveedor))",
+      "7. LOTE PROVEEDOR (adjuntar imagen) * (NO HAY FOTOS en la pestaña 3 para Envase Terciario (Etiqueta proveedor))",
+      "11. Zonas"
+    ],
     "info": {
-      "secciones": 1,
+      "secciones": 26,
+      "ops": 26,
       "parado": false
     }
   },
-  "capturaUlt": null,
-  "fotosSeccionKeys": [],
   "repo": {
     "name": "akramjabbari95-afk/solved",
     "branch": "main"
   },
   "recentLogs": [
     {
-      "t": "18:08:34",
+      "t": "19:14:12",
       "level": "ok",
-      "msg": "Auto Solved Genérico v7.3 cargado en /checklist/preview/tgDX45ODnpRXQH0oKO8a"
+      "msg": "✅ [34/38] 20. CONTROL FINAL: 6 datos grabados"
     },
     {
-      "t": "18:08:37",
+      "t": "19:14:13",
       "level": "info",
-      "msg": "=== INICIO RELLENADO AUTO 100% (8 secciones) ==="
+      "msg": "➡️ Entrando en [35/38] 21. INCIDENCIAS"
     },
     {
-      "t": "18:08:37",
-      "level": "info",
-      "msg": "➡️ Entrando en [1/8] 1. DATOS GENERALES"
-    },
-    {
-      "t": "18:08:40",
+      "t": "19:14:14",
       "level": "ok",
-      "msg": "💾 Guardada [1/8] 1. DATOS GENERALES"
+      "msg": "⏺️ [INCIDENCIAS] DESCRIPCION (done) = \"Bidon N° 86 T1 81 gk\""
     },
     {
-      "t": "18:08:41",
-      "level": "info",
-      "msg": "➡️ Entrando en [2/8] 2. CONTROL DE PRESIONES PASTER PET"
-    },
-    {
-      "t": "18:08:44",
+      "t": "19:14:14",
       "level": "ok",
-      "msg": "💾 Guardada [2/8] 2. CONTROL DE PRESIONES PASTER PET"
+      "msg": "✅ [35/38] 21. INCIDENCIAS: 1 datos grabados"
     },
     {
-      "t": "18:08:45",
+      "t": "19:14:15",
       "level": "info",
-      "msg": "➡️ Entrando en [3/8] 3. CONTROL INTEGRIDAD PANELES LÍNEA PET"
+      "msg": "➡️ Entrando en [36/38] 22. LIMPIEZAS DE LINEA"
     },
     {
-      "t": "18:08:48",
+      "t": "19:14:16",
       "level": "ok",
-      "msg": "💾 Guardada [3/8] 3. CONTROL INTEGRIDAD PANELES LÍNEA PET"
+      "msg": "✅ [36/38] 22. LIMPIEZAS DE LINEA: 8 datos grabados"
     },
     {
-      "t": "18:08:49",
+      "t": "19:14:17",
       "level": "info",
-      "msg": "➡️ Entrando en [4/8] 5. ENVASE PRIMARIO (botella PET)"
+      "msg": "➡️ Entrando en [37/38] 23. LIMPIEZAS DE ÁREA"
     },
     {
-      "t": "18:09:04",
-      "level": "warn",
-      "msg": "🔎 ARTICULO ENVASE PRIMARIO (BOTELLA PET): busqué \"ENV0047\" y el buscador no devolvió ninguna opción"
+      "t": "19:14:18",
+      "level": "ok",
+      "msg": "✅ [37/38] 23. LIMPIEZAS DE ÁREA: 2 datos grabados"
     },
     {
-      "t": "18:09:04",
+      "t": "19:14:19",
+      "level": "info",
+      "msg": "➡️ Entrando en [38/38] 24. NOMBRE RESPONSABLE DE TURNO"
+    },
+    {
+      "t": "19:14:20",
+      "level": "ok",
+      "msg": "✅ [38/38] 24. NOMBRE RESPONSABLE DE TURNO: 0 datos grabados"
+    },
+    {
+      "t": "19:14:21",
+      "level": "ok",
+      "msg": "=== FIN AUTO: 38/38 secciones, 171 ops, 0 avisos ==="
+    },
+    {
+      "t": "19:15:52",
+      "level": "info",
+      "msg": "=== INICIO RELLENADO AUTO 100% (26 secciones) ==="
+    },
+    {
+      "t": "19:15:52",
+      "level": "info",
+      "msg": "➡️ Entrando en [1/26] 1. DATOS GENERALES"
+    },
+    {
+      "t": "19:15:54",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] PRODUCTO = \"01105199135404B\""
+    },
+    {
+      "t": "19:15:54",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] LOTE = \"26121801\""
+    },
+    {
+      "t": "19:15:54",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] LLENADORA = \"LLENADORA ABIERTO\""
+    },
+    {
+      "t": "19:15:54",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] Nº DEP. ORIGEN = \"OTROS\""
+    },
+    {
+      "t": "19:15:54",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] TEMPERATURA DEP. ORIGEN (ºC) = \"6.1-7.9\""
+    },
+    {
+      "t": "19:15:54",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] PESO NETO = \"263\""
+    },
+    {
+      "t": "19:15:54",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] PESO BRUTO (INCLUYE TARA DE ENVASE) = \"250\""
+    },
+    {
+      "t": "19:15:54",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] ALERGENO = \"No\""
+    },
+    {
+      "t": "19:15:55",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] OPERARIO = \"286\""
+    },
+    {
+      "t": "19:15:58",
+      "level": "ok",
+      "msg": "💾 Guardada [1/26] 1. DATOS GENERALES"
+    },
+    {
+      "t": "19:15:58",
+      "level": "info",
+      "msg": "➡️ Entrando en [2/26] 2. CONTROL DE PRESIONES Paster 2 (tubular)"
+    },
+    {
+      "t": "19:16:00",
       "level": "err",
-      "msg": "❌ Fallo en [ENVASE PRIMARIO (BOTELLA PET)] ARTICULO ENVASE PRIMARIO (BOTELLA PET): ARTÍCULO ENVASE PRIMARIO (botella PET) *"
+      "msg": "❌ Fallo en [CONTROL DE PRESIONES PASTER 2 (TUBULAR)] PRESION ENTRADA PRODUCTO (212904-PT-01): Presión entrada producto (212904-PT-01) (no se quedó \"N/A\")"
     },
     {
-      "t": "18:09:06",
-      "level": "ok",
-      "msg": "💾 Guardada [4/8] 5. ENVASE PRIMARIO (botella PET)"
-    },
-    {
-      "t": "18:09:07",
-      "level": "info",
-      "msg": "➡️ Entrando en [5/8] 6. ENVASE PRIMARIO (tapón)"
-    },
-    {
-      "t": "18:09:22",
-      "level": "warn",
-      "msg": "🔎 ARTICULO ENVASE PRIMARIO (TAPONES PET): busqué \"ENV0049\" y el buscador no devolvió ninguna opción"
-    },
-    {
-      "t": "18:09:22",
+      "t": "19:16:01",
       "level": "err",
-      "msg": "❌ Fallo en [ENVASE PRIMARIO (TAPON)] ARTICULO ENVASE PRIMARIO (TAPONES PET): ARTÍCULO ENVASE PRIMARIO (tapones PET) *"
+      "msg": "❌ Fallo en [CONTROL DE PRESIONES PASTER 2 (TUBULAR)] PRESION AGUA CALIENTE (212905): Presión agua caliente (212905) (no se quedó \"N/A\")"
     },
     {
-      "t": "18:09:24",
-      "level": "ok",
-      "msg": "💾 Guardada [5/8] 6. ENVASE PRIMARIO (tapón)"
-    },
-    {
-      "t": "18:09:25",
-      "level": "info",
-      "msg": "➡️ Entrando en [6/8] 7. ENVASE PRIMARIO (etiqueta)"
-    },
-    {
-      "t": "18:09:40",
-      "level": "warn",
-      "msg": "🔎 ARTICULO ENVASE SECUNDARIO: busqué \"EMB0047\" y el buscador no devolvió ninguna opción"
-    },
-    {
-      "t": "18:09:40",
+      "t": "19:16:02",
       "level": "err",
-      "msg": "❌ Fallo en [ENVASE PRIMARIO (ETIQUETA)] ARTICULO ENVASE SECUNDARIO: ARTÍCULO ENVASE SECUNDARIO *"
+      "msg": "❌ Fallo en [CONTROL DE PRESIONES PASTER 2 (TUBULAR)] PRESION SALIDA PRODUCTO PASTEURIZADO (212902): Presión salida producto pasteurizado (212902) (no se quedó \"N/A\")"
     },
     {
-      "t": "18:09:43",
-      "level": "ok",
-      "msg": "💾 Guardada [6/8] 7. ENVASE PRIMARIO (etiqueta)"
-    },
-    {
-      "t": "18:09:43",
-      "level": "info",
-      "msg": "➡️ Entrando en [7/8] 8. ENVASE SECUNDARIO (caja)"
-    },
-    {
-      "t": "18:09:58",
-      "level": "warn",
-      "msg": "🔎 ARTICULO ENVASE SECUNDARIO (CAJA): busqué \"EMB0042\" y el buscador no devolvió ninguna opción"
-    },
-    {
-      "t": "18:09:58",
+      "t": "19:16:03",
       "level": "err",
-      "msg": "❌ Fallo en [ENVASE SECUNDARIO (CAJA)] ARTICULO ENVASE SECUNDARIO (CAJA): ARTÍCULO ENVASE SECUNDARIO (caja) *"
+      "msg": "❌ Fallo en [CONTROL DE PRESIONES PASTER 2 (TUBULAR)] PRESION AGUA DE ENFRIAMIENTO (212908): Presión agua de enfriamiento (212908) (no se quedó \"N/A\")"
     },
     {
-      "t": "18:10:01",
+      "t": "19:16:04",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROL DE PRESIONES PASTER 2 (TUBULAR)] PRESION AGUA GLICOLADA (212903): Presión agua glicolada (212903) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:16:05",
       "level": "ok",
-      "msg": "💾 Guardada [7/8] 8. ENVASE SECUNDARIO (caja)"
+      "msg": "✅ [CONTROL DE PRESIONES PASTER 2 (TUBULAR)] OPERARIO = \"286\""
     },
     {
-      "t": "18:10:01",
+      "t": "19:16:07",
+      "level": "ok",
+      "msg": "💾 Guardada [2/26] 2. CONTROL DE PRESIONES Paster 2 (tubular)"
+    },
+    {
+      "t": "19:16:08",
       "level": "info",
-      "msg": "➡️ Entrando en [8/8] 11. CONTROL DE INICIO"
+      "msg": "➡️ Entrando en [3/26] 3. CONTROL DE PRESIONES Paster 5 (pulpa)"
     },
     {
-      "t": "18:10:05",
+      "t": "19:16:10",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROL DE PRESIONES PASTER 5 (PULPA)] PRESION ENTRADA PRODUCTO (BAR) (PT0101) (213604): Presión entrada producto (bar) (PT0101) (213604) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:16:10",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROL DE PRESIONES PASTER 5 (PULPA)] PRESION AGUA CALIENTE (BAR) (213605): Presión agua caliente (bar) (213605) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:16:11",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROL DE PRESIONES PASTER 5 (PULPA)] PRESION AGUA TORRES ENFRIAMIENTO (BAR) (213601): Presión agua torres enfriamiento (bar) (213601) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:16:12",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROL DE PRESIONES PASTER 5 (PULPA)] PRESION SALIDA PRODUCTO ENFRIAMIENTO (BAR) (PT0102) (213602): Presión salida producto enfriamiento (bar) (PT0102) (213602) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:16:13",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROL DE PRESIONES PASTER 5 (PULPA)] PRESION AGUA GLICOLADA BAR (PT0103) (213603): Presión agua glicolada bar (PT0103) (213603) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:16:14",
       "level": "ok",
-      "msg": "💾 Guardada [8/8] 11. CONTROL DE INICIO"
+      "msg": "✅ [CONTROL DE PRESIONES PASTER 5 (PULPA)] OPERARIO = \"286\""
     },
     {
-      "t": "18:10:05",
+      "t": "19:16:17",
+      "level": "ok",
+      "msg": "💾 Guardada [3/26] 3. CONTROL DE PRESIONES Paster 5 (pulpa)"
+    },
+    {
+      "t": "19:16:17",
+      "level": "info",
+      "msg": "➡️ Entrando en [4/26] 3. Controles"
+    },
+    {
+      "t": "19:16:19",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] ARTICULO ENVASE PRIMARIO = \"BOL0001 BOLSA AZUL 300 Gg 97x175\""
+    },
+    {
+      "t": "19:16:19",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] LOTE RVB = \"26051101\""
+    },
+    {
+      "t": "19:16:19",
       "level": "warn",
-      "msg": "=== FIN AUTO: 8/8 secciones, 8 ops, 5 avisos ==="
+      "msg": "⚠️ Foto sin categoría asignada: [CONTROLES] LOTE PROV. (adjuntar imagen) *"
     },
     {
-      "t": "18:10:29",
+      "t": "19:16:21",
       "level": "ok",
-      "msg": "Auto Solved Genérico v7.3 cargado en /checklist/preview/tgDX45ODnpRXQH0oKO8a/section/3"
+      "msg": "💾 Guardada [4/26] 3. Controles"
     },
     {
-      "t": "18:10:33",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 4 tarjetas visibles."
+      "t": "19:16:22",
+      "level": "info",
+      "msg": "➡️ Entrando en [5/26] 3. Controles"
     },
     {
-      "t": "18:10:40",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1810.json"
-    },
-    {
-      "t": "18:13:12",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 3 tarjetas visibles."
-    },
-    {
-      "t": "18:13:17",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1813.json"
-    },
-    {
-      "t": "18:16:18",
+      "t": "19:16:23",
       "level": "warn",
-      "msg": "⚠️ Envasado cancelado: no se pudo determinar por dónde iba la tirada"
+      "msg": "⚠️ Foto sin categoría asignada: [CONTROLES] LOTE PROV. (adjuntar imagen) *"
     },
     {
-      "t": "18:18:46",
+      "t": "19:16:25",
       "level": "ok",
-      "msg": "📊 Parte registrado en el histórico (2026-12-18 · PET aloe vera 0,5 l)"
+      "msg": "💾 Guardada [5/26] 3. Controles"
     },
     {
-      "t": "18:20:56",
-      "level": "ok",
-      "msg": "📊 Parte registrado en el histórico (2026-12-18 · PET aloe vera 0,5 l)"
+      "t": "19:16:26",
+      "level": "info",
+      "msg": "➡️ Entrando en [6/26] 3. Controles"
     },
     {
-      "t": "18:21:18",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 4 tarjetas visibles."
+      "t": "19:16:27",
+      "level": "warn",
+      "msg": "⚠️ Foto sin categoría asignada: [CONTROLES] LOTE PROV. (adjuntar imagen) *"
     },
     {
-      "t": "18:21:22",
+      "t": "19:16:29",
       "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1821.json"
+      "msg": "💾 Guardada [6/26] 3. Controles"
     },
     {
-      "t": "18:21:33",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 6 tarjetas visibles."
+      "t": "19:16:30",
+      "level": "info",
+      "msg": "➡️ Entrando en [7/26] 3. Controles"
     },
     {
-      "t": "18:21:37",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1821.json"
+      "t": "19:16:31",
+      "level": "warn",
+      "msg": "⚠️ Foto sin categoría asignada: [CONTROLES] LOTE PROV. (adjuntar imagen) *"
     },
     {
-      "t": "18:22:58",
+      "t": "19:16:33",
       "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 4 tarjetas visibles."
+      "msg": "💾 Guardada [7/26] 3. Controles"
     },
     {
-      "t": "18:23:02",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1822.json"
+      "t": "19:16:34",
+      "level": "info",
+      "msg": "➡️ Entrando en [8/26] 3. Controles"
     },
     {
-      "t": "18:23:11",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 6 tarjetas visibles."
+      "t": "19:16:35",
+      "level": "warn",
+      "msg": "⚠️ Foto sin categoría asignada: [CONTROLES] LOTE PROV. (adjuntar imagen) *"
     },
     {
-      "t": "18:23:16",
+      "t": "19:16:37",
       "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1823.json"
+      "msg": "💾 Guardada [8/26] 3. Controles"
+    },
+    {
+      "t": "19:16:38",
+      "level": "info",
+      "msg": "➡️ Entrando en [9/26] 4. CONTROL INTEGRIDAD PANELES"
+    },
+    {
+      "t": "19:16:39",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES] CONTROL DE INTEGRIDAD DE PANELES PASTER 2 = \"N/A\""
+    },
+    {
+      "t": "19:16:39",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES] CONTROL DE INTEGRIDAD DE PANELES LLENADORA MULTIFORMATO (PULPA) = \"N/A\""
+    },
+    {
+      "t": "19:16:39",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES] CONTROL DE INTEGRIDAD DE PANELES LLENADORA ABIERTO = \"OK\""
+    },
+    {
+      "t": "19:16:39",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES] CONTROL DE INTEGRIDAD DE PANELES LLENADORA CUBOS/JERR. = \"N/A\""
+    },
+    {
+      "t": "19:16:39",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES] CONTROL DE INTEGRIDAD DE PANELES LLENADORA BICABEZAL = \"N/A\""
+    },
+    {
+      "t": "19:16:39",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES] TABLET = \"OK\""
+    },
+    {
+      "t": "19:16:40",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES] OPERARIO = \"286\""
+    },
+    {
+      "t": "19:16:43",
+      "level": "ok",
+      "msg": "💾 Guardada [9/26] 4. CONTROL INTEGRIDAD PANELES"
+    },
+    {
+      "t": "19:16:43",
+      "level": "info",
+      "msg": "➡️ Entrando en [10/26] 4. Controles"
+    },
+    {
+      "t": "19:16:45",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] DESCRIPCION = \"Bidon N° 86 T1 81 gk\""
+    },
+    {
+      "t": "19:16:46",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] OPERARIO = \"286\""
+    },
+    {
+      "t": "19:16:48",
+      "level": "ok",
+      "msg": "💾 Guardada [10/26] 4. Controles"
+    },
+    {
+      "t": "19:16:49",
+      "level": "info",
+      "msg": "➡️ Entrando en [11/26] 5. ENVASE PRIMARIO"
+    },
+    {
+      "t": "19:16:52",
+      "level": "ok",
+      "msg": "💾 Guardada [11/26] 5. ENVASE PRIMARIO"
+    },
+    {
+      "t": "19:16:53",
+      "level": "info",
+      "msg": "➡️ Entrando en [12/26] 5. Controles"
+    },
+    {
+      "t": "19:16:54",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] ZONA: Zona"
+    },
+    {
+      "t": "19:16:54",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] TIPO = \"ENJUAGUE\""
+    },
+    {
+      "t": "19:16:55",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] OPERARIO = \"286\""
+    },
+    {
+      "t": "19:16:57",
+      "level": "ok",
+      "msg": "💾 Guardada [12/26] 5. Controles"
+    },
+    {
+      "t": "19:16:58",
+      "level": "info",
+      "msg": "➡️ Entrando en [13/26] 6. Controles"
+    },
+    {
+      "t": "19:16:59",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] PRESION ENTRADA PRODUCTO (212904-PT-01): Presión entrada producto (212904-PT-01) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:17:00",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] PRESION AGUA CALIENTE (212905): Presión agua caliente (212905) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:17:01",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] PRESION SALIDA PRODUCTO PASTEURIZADO (212902): Presión salida producto pasteurizado (212902) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:17:02",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] PRESION AGUA DE ENFRIAMIENTO (212908): Presión agua de enfriamiento (212908) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:17:03",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] PRESION AGUA GLICOLADA (212903): Presión agua glicolada (212903) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:17:06",
+      "level": "ok",
+      "msg": "💾 Guardada [13/26] 6. Controles"
+    },
+    {
+      "t": "19:17:06",
+      "level": "info",
+      "msg": "➡️ Entrando en [14/26] 6. Controles"
+    },
+    {
+      "t": "19:17:08",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] PRESION ENTRADA PRODUCTO (212904-PT-01): Presión entrada producto (212904-PT-01) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:17:09",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] PRESION AGUA CALIENTE (212905): Presión agua caliente (212905) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:17:10",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] PRESION SALIDA PRODUCTO PASTEURIZADO (212902): Presión salida producto pasteurizado (212902) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:17:11",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] PRESION AGUA DE ENFRIAMIENTO (212908): Presión agua de enfriamiento (212908) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:17:12",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] PRESION AGUA GLICOLADA (212903): Presión agua glicolada (212903) (no se quedó \"N/A\")"
+    },
+    {
+      "t": "19:17:14",
+      "level": "ok",
+      "msg": "💾 Guardada [14/26] 6. Controles"
+    },
+    {
+      "t": "19:17:15",
+      "level": "info",
+      "msg": "➡️ Entrando en [15/26] 6. ENVASE SECUNDARIO"
+    },
+    {
+      "t": "19:17:17",
+      "level": "ok",
+      "msg": "✅ [ENVASE SECUNDARIO] ARTICULO ENVASE SECUNDARIO = \"BOL0001 BOLSA AZUL 300 Gg 97x175\""
+    },
+    {
+      "t": "19:17:17",
+      "level": "ok",
+      "msg": "✅ [ENVASE SECUNDARIO] LOTE RVB = \"26051101\""
+    },
+    {
+      "t": "19:17:19",
+      "level": "ok",
+      "msg": "💾 Guardada [15/26] 6. ENVASE SECUNDARIO"
+    },
+    {
+      "t": "19:17:20",
+      "level": "info",
+      "msg": "➡️ Entrando en [16/26] 7. Controles"
+    },
+    {
+      "t": "19:17:23",
+      "level": "ok",
+      "msg": "💾 Guardada [16/26] 7. Controles"
+    },
+    {
+      "t": "19:17:24",
+      "level": "info",
+      "msg": "➡️ Entrando en [17/26] 7. ENVASE TERCIARIO"
+    },
+    {
+      "t": "19:17:25",
+      "level": "ok",
+      "msg": "✅ [ENVASE TERCIARIO] ARTICULO ENVASE TERCIARIO = \"ENV0004 BIDON TRONCOCONICO CONGELADO VERDE 220 LT SIN PERFORAR\""
+    },
+    {
+      "t": "19:17:26",
+      "level": "ok",
+      "msg": "✅ [ENVASE TERCIARIO] LOTE RVB = \"26110301\""
+    },
+    {
+      "t": "19:17:28",
+      "level": "ok",
+      "msg": "💾 Guardada [17/26] 7. ENVASE TERCIARIO"
+    },
+    {
+      "t": "19:17:29",
+      "level": "info",
+      "msg": "➡️ Entrando en [18/26] 8. ACCESORIOS"
+    },
+    {
+      "t": "19:17:30",
+      "level": "ok",
+      "msg": "✅ [ACCESORIOS] TAPA = \"METÁLICA\""
+    },
+    {
+      "t": "19:17:30",
+      "level": "ok",
+      "msg": "✅ [ACCESORIOS] ARO = \"SI\""
+    },
+    {
+      "t": "19:17:30",
+      "level": "ok",
+      "msg": "✅ [ACCESORIOS] PRECINTO = \"NUMERADO\""
+    },
+    {
+      "t": "19:17:33",
+      "level": "ok",
+      "msg": "💾 Guardada [18/26] 8. ACCESORIOS"
+    },
+    {
+      "t": "19:17:34",
+      "level": "info",
+      "msg": "➡️ Entrando en [19/26] 8. Controles"
+    },
+    {
+      "t": "19:17:35",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] NUMERO DE ENVASE = \"1\""
+    },
+    {
+      "t": "19:17:35",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] CAUDAL (L/H) (FT-01) = \"0\""
+    },
+    {
+      "t": "19:17:35",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] TEMPERATURA PASTEURIZACION (ºC) = \"0\""
+    },
+    {
+      "t": "19:17:35",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] TEMPERATURA ENFRIAMIENTO (ºC) = \"0\""
+    },
+    {
+      "t": "19:17:35",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] COMPROBACION DE PESO (KG) = \"250.1\""
+    },
+    {
+      "t": "19:17:35",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] PESO VERIFICADO = \"OK\""
+    },
+    {
+      "t": "19:17:36",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] OPERARIO = \"286\""
+    },
+    {
+      "t": "19:17:39",
+      "level": "ok",
+      "msg": "💾 Guardada [19/26] 8. Controles"
+    },
+    {
+      "t": "19:17:39",
+      "level": "info",
+      "msg": "➡️ Entrando en [20/26] 9. CONTROL DE INICIO"
+    },
+    {
+      "t": "19:17:40",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] TAMANO DEL FILTRO (MICRAS) = \"800\""
+    },
+    {
+      "t": "19:17:40",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO = \"OK\""
+    },
+    {
+      "t": "19:17:40",
+      "level": "warn",
+      "msg": "⚠️ Foto sin categoría asignada: [CONTROL DE INICIO] Estado inicial del filtro (adjuntar foto) *"
+    },
+    {
+      "t": "19:17:40",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] CONTROL DE MATERIAL DE ENVASADO = \"OK\""
+    },
+    {
+      "t": "19:17:40",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] LIMPIEZA DE EQUIPOS/UTENSILIOS = \"OK\""
+    },
+    {
+      "t": "19:17:40",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] CONTROL DE ETIQUETADO INICIAL = \"OK\""
+    },
+    {
+      "t": "19:17:41",
+      "level": "ok",
+      "msg": "📷 Pegatina subida en [CONTROL DE INICIO] CONTROL DE ETIQUETADO (ADJUNTAR IMAGEN)"
+    },
+    {
+      "t": "19:17:41",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...) = \"OK\""
+    },
+    {
+      "t": "19:17:42",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] OPERARIO = \"286\""
+    },
+    {
+      "t": "19:17:45",
+      "level": "ok",
+      "msg": "💾 Guardada [20/26] 9. CONTROL DE INICIO"
+    },
+    {
+      "t": "19:17:45",
+      "level": "info",
+      "msg": "➡️ Entrando en [21/26] 10. Controles"
+    },
+    {
+      "t": "19:17:46",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] Nº DEP. ORIGEN = \"OTROS\""
+    },
+    {
+      "t": "19:17:49",
+      "level": "ok",
+      "msg": "💾 Guardada [21/26] 10. Controles"
+    },
+    {
+      "t": "19:17:49",
+      "level": "info",
+      "msg": "➡️ Entrando en [22/26] 10. Controles"
+    },
+    {
+      "t": "19:17:50",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] Nº DEP. ORIGEN = \"OTROS\""
+    },
+    {
+      "t": "19:17:53",
+      "level": "ok",
+      "msg": "💾 Guardada [22/26] 10. Controles"
+    },
+    {
+      "t": "19:17:54",
+      "level": "info",
+      "msg": "➡️ Entrando en [23/26] 10. Controles"
+    },
+    {
+      "t": "19:17:55",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] Nº DEP. ORIGEN = \"OTROS\""
+    },
+    {
+      "t": "19:17:57",
+      "level": "ok",
+      "msg": "💾 Guardada [23/26] 10. Controles"
+    },
+    {
+      "t": "19:17:58",
+      "level": "info",
+      "msg": "➡️ Entrando en [24/26] 11. CONTROL FINAL"
+    },
+    {
+      "t": "19:18:03",
+      "level": "ok",
+      "msg": "💾 Guardada [24/26] 11. CONTROL FINAL"
+    },
+    {
+      "t": "19:18:03",
+      "level": "info",
+      "msg": "➡️ Entrando en [25/26] 11. Controles"
+    },
+    {
+      "t": "19:18:05",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] OPERARIO = \"286\""
+    },
+    {
+      "t": "19:18:05",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] ZONAS: Zonas"
+    },
+    {
+      "t": "19:18:05",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] TIPO = \"ENJUAGUE\""
+    },
+    {
+      "t": "19:18:05",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] CONDUCTIVIDAD SOSA (MS) (SOLO PARA LIMPIEZA SOSA) = \"0\""
+    },
+    {
+      "t": "19:18:05",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] TEMPERATURA SOSA (ºC) (SOLO PARA LIMPIEZA SOSA) = \"0\""
+    },
+    {
+      "t": "19:18:06",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] POST ALERGENO = \"NO\""
+    },
+    {
+      "t": "19:18:06",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] PH AGUA DE ENJUAGUE (SOLO PARA LIMPIEZA SOSA) = \"N/A\""
+    },
+    {
+      "t": "19:18:06",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] ANALISIS DE SO2 EN AGUA DE ENJUAGUE (PPM) (LABORATORIO) (SOLO PARA LIMPIEZAS POST ALERGENO) = \"N/A\""
+    },
+    {
+      "t": "19:18:06",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] ANALISTA LABORATORIO = \"Reme\""
+    },
+    {
+      "t": "19:18:08",
+      "level": "ok",
+      "msg": "💾 Guardada [25/26] 11. Controles"
+    },
+    {
+      "t": "19:18:09",
+      "level": "info",
+      "msg": "➡️ Entrando en [26/26] 12. INCIDENCIAS"
+    },
+    {
+      "t": "19:18:13",
+      "level": "ok",
+      "msg": "💾 Guardada [26/26] 12. INCIDENCIAS"
+    },
+    {
+      "t": "19:18:13",
+      "level": "warn",
+      "msg": "=== FIN AUTO: 26/26 secciones, 26 ops, 25 avisos ==="
     }
   ]
 }
