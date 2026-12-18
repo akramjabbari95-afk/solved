@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.8)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.9)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.8';
+  const VERSION = '7.9';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1394,11 +1394,15 @@
   // =========================================================================
   // MOTOR DE RECORRIDO 100% AUTOMÁTICO (ENTRA, GRABA/RELLENA, GUARDA, SALE)
   // =========================================================================
+  // Cuántos controles de envasado se abren al grabar: con 4 ya sale el patrón y el recorrido
+  const ENV_MUESTRAS = 4;
+
   const buildAutoPlan = (mode) => {
     const allItems = findSectionListItems(null, true);
     const pData = getActivePresetData();
     const plan = [];
     let envRecordedOnce = false;
+    const envGrupos = new Set();
     const seenClean = new Set();
     // Los envasados aparecen como "12. CONTROL DE ENVASADO nº1" y luego como "12. Controles":
     // comparten número, así que ese número marca toda la familia
@@ -1410,13 +1414,15 @@
 
       if (mode === 'record') {
         if (isEnv || envNums.has(String(it.num))) {
-          if (envRecordedOnce) {
-            // las demás también se graban, para sacar el recorrido de cada parámetro
-            plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: 'env2' });
-            continue;
-          }
+          // Cada envasado ocupa varias secciones con el mismo número: basta con una de cada,
+          // y con unos pocos envasados distintos ya sale el patrón y el recorrido
+          const grupo = String(it.num);
+          if (envGrupos.has(grupo) || envGrupos.size >= ENV_MUESTRAS) continue;
+          if (!isEnv && allItems.some(x => String(x.num) === grupo && ENV_SEC_RE.test(x.title))) continue;
+          envGrupos.add(grupo);
+          const papel = envRecordedOnce ? 'env2' : 'env';
           envRecordedOnce = true;
-          plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: 'env' });
+          plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: papel });
           continue;
         }
         if (/LIMPIEZA/i.test(it.title)) {
