@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-18T13:12:34.396Z",
+  "generatedAt": "2026-12-18T13:12:43.148Z",
   "version": "6.6",
-  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/3",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/4",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "DADOS ALOE VERA",
+  "sectionHeader": "ENVASE PRIMARIO (BOTELLA PET)",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
@@ -18,12 +18,12 @@
     {
       "idx": 0,
       "tag": "solved-control-card-collapsed",
-      "sec": "DADOS ALOE VERA",
-      "label": "ARTÍCULO DADOS ALOE VERA *",
-      "cLbl": "ARTICULO DADOS ALOE VERA",
-      "key": "DADOS ALOE VERA :: ARTICULO DADOS ALOE VERA",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "label": "ARTÍCULO ENVASE PRIMARIO (botella PET) *",
+      "cLbl": "ARTICULO ENVASE PRIMARIO (BOTELLA PET)",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: ARTICULO ENVASE PRIMARIO (BOTELLA PET)",
       "kind": "done",
-      "currentValue": "Cte00010",
+      "currentValue": "Env0047",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -40,12 +40,12 @@
     {
       "idx": 1,
       "tag": "solved-control-card-collapsed",
-      "sec": "DADOS ALOE VERA",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
       "label": "LOTE RVB *",
       "cLbl": "LOTE RVB",
-      "key": "DADOS ALOE VERA :: LOTE RVB",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: LOTE RVB",
       "kind": "done",
-      "currentValue": "26051801",
+      "currentValue": "26052502",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -62,12 +62,12 @@
     {
       "idx": 2,
       "tag": "solved-control-card-collapsed",
-      "sec": "DADOS ALOE VERA",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
       "label": "LOTE PROV. (adjuntar imagen) *",
       "cLbl": "LOTE PROV. (ADJUNTAR IMAGEN)",
-      "key": "DADOS ALOE VERA :: LOTE PROV. (ADJUNTAR IMAGEN)",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: LOTE PROV. (ADJUNTAR IMAGEN)",
       "kind": "done",
-      "currentValue": "1797585191159_50e89155-da3b-48ca-8fec-a48538f3263b.photo-1797585189877.jpg",
+      "currentValue": "1797570862819_a8d7a119-4fb9-42f4-9091-35dcf1e49ed8.photo-1797570857617.jpg",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -84,10 +84,10 @@
     {
       "idx": 3,
       "tag": "solved-control-card-collapsed",
-      "sec": "DADOS ALOE VERA",
-      "label": "CANTIDAD (CAJAS) *",
-      "cLbl": "CANTIDAD (CAJAS)",
-      "key": "DADOS ALOE VERA :: CANTIDAD (CAJAS)",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "label": "¿PALET COMPLETO? *",
+      "cLbl": "¿PALET COMPLETO?",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: ¿PALET COMPLETO?",
       "kind": "done",
       "currentValue": "SI",
       "chips": [],
@@ -106,10 +106,10 @@
     {
       "idx": 4,
       "tag": "solved-control-card-expanded",
-      "sec": "DADOS ALOE VERA",
+      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
       "label": "CANTIDAD BOTELLAS CONSUMIDAS",
       "cLbl": "CANTIDAD BOTELLAS CONSUMIDAS",
-      "key": "DADOS ALOE VERA :: CANTIDAD BOTELLAS CONSUMIDAS",
+      "key": "ENVASE PRIMARIO (BOTELLA PET) :: CANTIDAD BOTELLAS CONSUMIDAS",
       "kind": "text",
       "currentValue": "",
       "chips": [],
@@ -264,6 +264,16 @@
     },
     {
       "t": "14:12:29",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1412.json"
+    },
+    {
+      "t": "14:12:34",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
+    },
+    {
+      "t": "14:12:38",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1412.json"
     }
