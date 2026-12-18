@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-18T14:16:18.746Z",
+  "generatedAt": "2026-12-18T14:16:27.880Z",
   "version": "6.9",
-  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/5",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/6",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "ENVASE PRIMARIO (TAPON)",
+  "sectionHeader": "ENVASE PRIMARIO (ETIQUETA)",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
@@ -18,12 +18,12 @@
     {
       "idx": 0,
       "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE PRIMARIO (TAPON)",
-      "label": "ARTÍCULO ENVASE PRIMARIO (tapones PET) *",
-      "cLbl": "ARTICULO ENVASE PRIMARIO (TAPONES PET)",
-      "key": "ENVASE PRIMARIO (TAPON) :: ARTICULO ENVASE PRIMARIO (TAPONES PET)",
+      "sec": "ENVASE PRIMARIO (ETIQUETA)",
+      "label": "ARTÍCULO ENVASE SECUNDARIO *",
+      "cLbl": "ARTICULO ENVASE SECUNDARIO",
+      "key": "ENVASE PRIMARIO (ETIQUETA) :: ARTICULO ENVASE SECUNDARIO",
       "kind": "done",
-      "currentValue": "Env0049",
+      "currentValue": "Emb0050",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -40,12 +40,12 @@
     {
       "idx": 1,
       "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE PRIMARIO (TAPON)",
+      "sec": "ENVASE PRIMARIO (ETIQUETA)",
       "label": "LOTE RVB *",
       "cLbl": "LOTE RVB",
-      "key": "ENVASE PRIMARIO (TAPON) :: LOTE RVB",
+      "key": "ENVASE PRIMARIO (ETIQUETA) :: LOTE RVB",
       "kind": "done",
-      "currentValue": "26052901",
+      "currentValue": "26070601",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -62,10 +62,10 @@
     {
       "idx": 2,
       "tag": "solved-control-card-expanded",
-      "sec": "ENVASE PRIMARIO (TAPON)",
-      "label": "LOTE PROV. (escanear código) *",
-      "cLbl": "LOTE PROV. (ESCANEAR CODIGO)",
-      "key": "ENVASE PRIMARIO (TAPON) :: LOTE PROV. (ESCANEAR CODIGO)",
+      "sec": "ENVASE PRIMARIO (ETIQUETA)",
+      "label": "LOTE PROV (adjuntar imagen) *",
+      "cLbl": "LOTE PROV (ADJUNTAR IMAGEN)",
+      "key": "ENVASE PRIMARIO (ETIQUETA) :: LOTE PROV (ADJUNTAR IMAGEN)",
       "kind": "file",
       "currentValue": "",
       "chips": [],
@@ -75,7 +75,7 @@
       "photoSlotGuess": "primario",
       "imgs": [
         {
-          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2Fz2NyxmRHR5PYAUo02EXy%2F1797571200154_89d050d1-ac47-4729-b02a-360eed295e16.photo-1797571199353.jpg?alt=media&token=ef6ba030-288e-4007-8663-0bdef49362d5",
+          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2Fz2NyxmRHR5PYAUo02EXy%2F1797571156806_d3dfd945-7475-4814-a0d4-6a4f2a7e2f22.photo-1797571155989.jpg?alt=media&token=613b9687-98a1-44c4-b385-9cbd05edcb54",
           "w": 1209,
           "h": 1600,
           "alt": ""
@@ -91,10 +91,10 @@
     {
       "idx": 3,
       "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE PRIMARIO (TAPON)",
-      "label": "¿CAJA COMPLETA? *",
-      "cLbl": "¿CAJA COMPLETA?",
-      "key": "ENVASE PRIMARIO (TAPON) :: ¿CAJA COMPLETA?",
+      "sec": "ENVASE PRIMARIO (ETIQUETA)",
+      "label": "¿ROLLO COMPLETO? *",
+      "cLbl": "¿ROLLO COMPLETO?",
+      "key": "ENVASE PRIMARIO (ETIQUETA) :: ¿ROLLO COMPLETO?",
       "kind": "done",
       "currentValue": "SI",
       "chips": [],
@@ -113,10 +113,10 @@
     {
       "idx": 4,
       "tag": "solved-control-card-expanded",
-      "sec": "ENVASE PRIMARIO (TAPON)",
-      "label": "PESO CAJA INCOMPLETA (g)",
-      "cLbl": "PESO CAJA INCOMPLETA (G)",
-      "key": "ENVASE PRIMARIO (TAPON) :: PESO CAJA INCOMPLETA (G)",
+      "sec": "ENVASE PRIMARIO (ETIQUETA)",
+      "label": "PESO ROLLO INCOMPLETO (g)",
+      "cLbl": "PESO ROLLO INCOMPLETO (G)",
+      "key": "ENVASE PRIMARIO (ETIQUETA) :: PESO ROLLO INCOMPLETO (G)",
       "kind": "text",
       "currentValue": "",
       "chips": [],
@@ -247,16 +247,6 @@
     "branch": "main"
   },
   "recentLogs": [
-    {
-      "t": "15:09:30",
-      "level": "ok",
-      "msg": "⏺️ [ENVASE PRIMARIO (ETIQUETA)] ARTICULO ENVASE SECUNDARIO (done) = \"Emb0050\""
-    },
-    {
-      "t": "15:09:30",
-      "level": "ok",
-      "msg": "⏺️ [ENVASE PRIMARIO (ETIQUETA)] LOTE RVB (done) = \"26070601\""
-    },
     {
       "t": "15:09:30",
       "level": "ok",
@@ -994,6 +984,16 @@
     },
     {
       "t": "15:16:10",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1516.json"
+    },
+    {
+      "t": "15:16:18",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
+    },
+    {
+      "t": "15:16:22",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1516.json"
     }
