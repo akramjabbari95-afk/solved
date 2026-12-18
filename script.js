@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.5)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.6)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '6.5';
+  const VERSION = '6.6';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1767,6 +1767,33 @@
       radios: (c.radios || []).map(r => cleanText(r)),
       hasFileInput: !!c.fileInput,
       photoSlotGuess: c.kind === 'file' ? matchPhotoSlot(c) : null,
+      imgs: (() => {
+        try {
+          return [...c.card.querySelectorAll('img')].slice(0, 4).map(im => ({
+            src: String(im.currentSrc || im.src || '').slice(0, 300),
+            w: im.naturalWidth || 0,
+            h: im.naturalHeight || 0,
+            alt: (im.getAttribute('alt') || '').slice(0, 60)
+          }));
+        } catch (e) { return []; }
+      })(),
+      links: (() => {
+        try {
+          return [...c.card.querySelectorAll('a[href]')].slice(0, 3)
+            .map(a => String(a.getAttribute('href') || '').slice(0, 300));
+        } catch (e) { return []; }
+      })(),
+      bgImgs: (() => {
+        try {
+          const out = [];
+          for (const el of [...c.card.querySelectorAll('*')].slice(0, 120)) {
+            const bg = getComputedStyle(el).backgroundImage || '';
+            if (bg && bg !== 'none' && /url\(/.test(bg)) out.push(bg.slice(0, 220));
+            if (out.length >= 3) break;
+          }
+          return out;
+        } catch (e) { return []; }
+      })(),
       textInputs: (c.textInputs || []).map(i => ({
         tag: i.tagName.toLowerCase(),
         type: i.type || '',
