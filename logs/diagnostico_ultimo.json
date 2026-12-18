@@ -1,308 +1,197 @@
 {
-  "generatedAt": "2026-12-18T13:11:10.623Z",
+  "generatedAt": "2026-12-18T13:12:06.331Z",
   "version": "6.6",
-  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/0",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "003-S CONTROL DE PROCESO DE PASTER LINEA PET. PARAMETROS TECNICOS REV 3",
-  "onIndexPage": true,
-  "hasSaveBtn": false,
+  "sectionHeader": "DATOS GENERALES",
+  "onIndexPage": false,
+  "hasSaveBtn": true,
   "hasBackBtn": true,
-  "sectionsIndex": [
+  "sectionsIndex": [],
+  "cardsCount": 8,
+  "cards": [
     {
-      "num": 1,
-      "title": "DATOS GENERALES",
-      "cleanSec": "DATOS GENERALES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 0,
+      "tag": "solved-control-card-collapsed",
+      "sec": "DATOS GENERALES",
+      "label": "FECHA *",
+      "cLbl": "FECHA",
+      "key": "DATOS GENERALES :: FECHA",
+      "kind": "done",
+      "currentValue": "18/12/2026",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 1,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 1,
+      "tag": "solved-control-card-collapsed",
+      "sec": "DATOS GENERALES",
+      "label": "PRODUCTO *",
+      "cLbl": "PRODUCTO",
+      "key": "DATOS GENERALES :: PRODUCTO",
+      "kind": "done",
+      "currentValue": "71170701087060L-BEBIDAS ALOE VERA CONV. ELOA MAX 3% ORIGINAL BT rPET GREEN HF 0,5 LT 1512 UDS MRT 120X80X14 EUR",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 1,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 2,
+      "tag": "solved-control-card-collapsed",
+      "sec": "DATOS GENERALES",
+      "label": "LOTE *",
+      "cLbl": "LOTE",
+      "key": "DATOS GENERALES :: LOTE",
+      "kind": "done",
+      "currentValue": "26121801",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 2,
-      "title": "CONTROL DE PRESIONES PASTER PET",
-      "cleanSec": "CONTROL DE PRESIONES PASTER PET",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 3,
+      "tag": "solved-control-card-collapsed",
+      "sec": "DATOS GENERALES",
+      "label": "Nº DEP. ORIGEN *",
+      "cLbl": "Nº DEP. ORIGEN",
+      "key": "DATOS GENERALES :: Nº DEP. ORIGEN",
+      "kind": "done",
+      "currentValue": "DEP 2 SM2",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 3,
-      "title": "CONTROL INTEGRIDAD PANELES LÍNEA PET",
-      "cleanSec": "CONTROL INTEGRIDAD PANELES LINEA PET",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 4,
+      "tag": "solved-control-card-collapsed",
+      "sec": "DATOS GENERALES",
+      "label": "CONTENIDO NETO (ml)",
+      "cLbl": "CONTENIDO NETO (ML)",
+      "key": "DATOS GENERALES :: CONTENIDO NETO (ML)",
+      "kind": "done",
+      "currentValue": "500",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 3,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 5,
+      "tag": "solved-control-card-collapsed",
+      "sec": "DATOS GENERALES",
+      "label": "LÍMITE DE PESO (g)",
+      "cLbl": "LIMITE DE PESO (G)",
+      "key": "DATOS GENERALES :: LIMITE DE PESO (G)",
+      "kind": "done",
+      "currentValue": "510",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 3,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 6,
+      "tag": "solved-control-card-collapsed",
+      "sec": "DATOS GENERALES",
+      "label": "ALÉRGENO *",
+      "cLbl": "ALERGENO",
+      "key": "DATOS GENERALES :: ALERGENO",
+      "kind": "done",
+      "currentValue": "No",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 4,
-      "title": "DADOS ALOE VERA",
-      "cleanSec": "DADOS ALOE VERA",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 5,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 5,
-      "title": "ENVASE PRIMARIO (botella PET)",
-      "cleanSec": "ENVASE PRIMARIO (BOTELLA PET)",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 5,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 6,
-      "title": "ENVASE PRIMARIO (tapón)",
-      "cleanSec": "ENVASE PRIMARIO (TAPON)",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 6,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 7,
-      "title": "ENVASE PRIMARIO (etiqueta)",
-      "cleanSec": "ENVASE PRIMARIO (ETIQUETA)",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 8,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 8,
-      "title": "ENVASE SECUNDARIO (caja)",
-      "cleanSec": "ENVASE SECUNDARIO (CAJA)",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 9,
-      "title": "ETIQUETA DE CAJA",
-      "cleanSec": "ETIQUETA DE CAJA",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "ETIQUETA DE PALET",
-      "cleanSec": "ETIQUETA DE PALET",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 11,
-      "title": "CONTROL DE INICIO",
-      "cleanSec": "CONTROL DE INICIO",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "CONTROL DE ENVASADO nº1",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 13,
-      "title": "CONTROL DE ENVASADO nº2",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 14,
-      "title": "CONTROL DE ENVASADO nº3",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 15,
-      "title": "CONTROL DE ENVASADO nº4",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 16,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 16,
-      "title": "CONTROL DE ENVASADO nº5",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 17,
-      "title": "CONTROL FINAL",
-      "cleanSec": "CONTROL FINAL",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 18,
-      "title": "INCIDENCIAS",
-      "cleanSec": "INCIDENCIAS",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 19,
-      "title": "LIMPIEZAS DE LINEA",
-      "cleanSec": "LIMPIEZAS DE LINEA",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 20,
-      "title": "LIMPIEZAS DE ÁREA",
-      "cleanSec": "LIMPIEZAS DE AREA",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 21,
-      "title": "NOMBRE RESPONSABLE DE TURNO",
-      "cleanSec": "NOMBRE RESPONSABLE DE TURNO",
-      "isEnv": false,
-      "isCierre": true
+      "idx": 7,
+      "tag": "solved-control-card-collapsed",
+      "sec": "DATOS GENERALES",
+      "label": "OPERARIO *",
+      "cLbl": "OPERARIO",
+      "key": "DATOS GENERALES :: OPERARIO",
+      "kind": "done",
+      "currentValue": "250 CASCALES DIEZ OSCAR",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     }
   ],
-  "cardsCount": 0,
-  "cards": [],
   "presets": {
     "active": "PET aloe vera 0,5 l",
     "counts": {
@@ -396,5 +285,16 @@
     "name": "akramjabbari95-afk/solved",
     "branch": "main"
   },
-  "recentLogs": []
+  "recentLogs": [
+    {
+      "t": "14:11:10",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 41 secciones en lista, 0 tarjetas visibles."
+    },
+    {
+      "t": "14:11:14",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1411.json"
+    }
+  ]
 }
