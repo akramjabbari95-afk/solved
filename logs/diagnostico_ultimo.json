@@ -1,259 +1,116 @@
 {
-  "generatedAt": "2026-12-18T17:04:25.282Z",
-  "version": "7.2",
-  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a",
+  "generatedAt": "2026-12-18T17:10:33.040Z",
+  "version": "7.3",
+  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/3",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "003-S CONTROL DE PROCESO DE PASTER LINEA PET. PARAMETROS TECNICOS REV 3",
-  "onIndexPage": true,
-  "hasSaveBtn": false,
+  "sectionHeader": "DADOS ALOE VERA",
+  "onIndexPage": false,
+  "hasSaveBtn": true,
   "hasBackBtn": true,
-  "sectionsIndex": [
+  "sectionsIndex": [],
+  "cardsCount": 4,
+  "cards": [
     {
-      "num": 1,
-      "title": "DATOS GENERALES",
-      "cleanSec": "DATOS GENERALES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 0,
+      "tag": "solved-control-card-expanded",
+      "sec": "DADOS ALOE VERA",
+      "label": "ARTÍCULO DADOS ALOE VERA *",
+      "cLbl": "ARTICULO DADOS ALOE VERA",
+      "key": "DADOS ALOE VERA :: ARTICULO DADOS ALOE VERA",
+      "kind": "auto",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Buscar...",
+          "value": ""
+        }
+      ],
+      "hasAuto": true,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 1,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 1,
+      "tag": "solved-control-card-collapsed",
+      "sec": "DADOS ALOE VERA",
+      "label": "LOTE RVB *",
+      "cLbl": "LOTE RVB",
+      "key": "DADOS ALOE VERA :: LOTE RVB",
+      "kind": "done",
+      "currentValue": "26051801",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 1,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
+      "idx": 2,
+      "tag": "solved-control-card-collapsed",
+      "sec": "DADOS ALOE VERA",
+      "label": "LOTE PROV. (adjuntar imagen) *",
+      "cLbl": "LOTE PROV. (ADJUNTAR IMAGEN)",
+      "key": "DADOS ALOE VERA :: LOTE PROV. (ADJUNTAR IMAGEN)",
+      "kind": "done",
+      "currentValue": "1797604698750_1354c02a-2ab2-43ad-acd5-336ea59b2a10.50e89155-da3b-48ca-8fec-a48538f3263b.photo-1797585189877.jpg",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     },
     {
-      "num": 2,
-      "title": "CONTROL DE PRESIONES PASTER PET",
-      "cleanSec": "CONTROL DE PRESIONES PASTER PET",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 3,
-      "title": "CONTROL INTEGRIDAD PANELES LÍNEA PET",
-      "cleanSec": "CONTROL INTEGRIDAD PANELES LINEA PET",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 3,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 3,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "DADOS ALOE VERA",
-      "cleanSec": "DADOS ALOE VERA",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 4,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 5,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 5,
-      "title": "ENVASE PRIMARIO (botella PET)",
-      "cleanSec": "ENVASE PRIMARIO (BOTELLA PET)",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 5,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 6,
-      "title": "ENVASE PRIMARIO (tapón)",
-      "cleanSec": "ENVASE PRIMARIO (TAPON)",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 6,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 7,
-      "title": "ENVASE PRIMARIO (etiqueta)",
-      "cleanSec": "ENVASE PRIMARIO (ETIQUETA)",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 8,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 8,
-      "title": "ENVASE SECUNDARIO (caja)",
-      "cleanSec": "ENVASE SECUNDARIO (CAJA)",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 9,
-      "title": "ETIQUETA DE CAJA",
-      "cleanSec": "ETIQUETA DE CAJA",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 10,
-      "title": "ETIQUETA DE PALET",
-      "cleanSec": "ETIQUETA DE PALET",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 11,
-      "title": "CONTROL DE INICIO",
-      "cleanSec": "CONTROL DE INICIO",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "CONTROL DE ENVASADO",
-      "cleanSec": "CONTROL DE ENVASADO",
-      "isEnv": true,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 12,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 13,
-      "title": "CONTROL FINAL",
-      "cleanSec": "CONTROL FINAL",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 14,
-      "title": "INCIDENCIAS",
-      "cleanSec": "INCIDENCIAS",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 15,
-      "title": "LIMPIEZAS DE LINEA",
-      "cleanSec": "LIMPIEZAS DE LINEA",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 16,
-      "title": "Controles",
-      "cleanSec": "CONTROLES",
-      "isEnv": false,
-      "isCierre": false
-    },
-    {
-      "num": 16,
-      "title": "LIMPIEZAS DE ÁREA",
-      "cleanSec": "LIMPIEZAS DE AREA",
-      "isEnv": false,
-      "isCierre": true
-    },
-    {
-      "num": 17,
-      "title": "NOMBRE RESPONSABLE DE TURNO",
-      "cleanSec": "NOMBRE RESPONSABLE DE TURNO",
-      "isEnv": false,
-      "isCierre": true
+      "idx": 3,
+      "tag": "solved-control-card-collapsed",
+      "sec": "DADOS ALOE VERA",
+      "label": "CANTIDAD (CAJAS) *",
+      "cLbl": "CANTIDAD (CAJAS)",
+      "key": "DADOS ALOE VERA :: CANTIDAD (CAJAS)",
+      "kind": "done",
+      "currentValue": "SI",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
     }
   ],
-  "cardsCount": 0,
-  "cards": [],
   "presets": {
     "active": "PET aloe vera 0,5 l",
     "counts": {
@@ -351,9 +208,144 @@
   },
   "recentLogs": [
     {
-      "t": "18:04:21",
+      "t": "18:08:34",
       "level": "ok",
-      "msg": "Auto Solved Genérico v7.2 cargado en /checklist/preview/tgDX45ODnpRXQH0oKO8a"
+      "msg": "Auto Solved Genérico v7.3 cargado en /checklist/preview/tgDX45ODnpRXQH0oKO8a"
+    },
+    {
+      "t": "18:08:37",
+      "level": "info",
+      "msg": "=== INICIO RELLENADO AUTO 100% (8 secciones) ==="
+    },
+    {
+      "t": "18:08:37",
+      "level": "info",
+      "msg": "➡️ Entrando en [1/8] 1. DATOS GENERALES"
+    },
+    {
+      "t": "18:08:40",
+      "level": "ok",
+      "msg": "💾 Guardada [1/8] 1. DATOS GENERALES"
+    },
+    {
+      "t": "18:08:41",
+      "level": "info",
+      "msg": "➡️ Entrando en [2/8] 2. CONTROL DE PRESIONES PASTER PET"
+    },
+    {
+      "t": "18:08:44",
+      "level": "ok",
+      "msg": "💾 Guardada [2/8] 2. CONTROL DE PRESIONES PASTER PET"
+    },
+    {
+      "t": "18:08:45",
+      "level": "info",
+      "msg": "➡️ Entrando en [3/8] 3. CONTROL INTEGRIDAD PANELES LÍNEA PET"
+    },
+    {
+      "t": "18:08:48",
+      "level": "ok",
+      "msg": "💾 Guardada [3/8] 3. CONTROL INTEGRIDAD PANELES LÍNEA PET"
+    },
+    {
+      "t": "18:08:49",
+      "level": "info",
+      "msg": "➡️ Entrando en [4/8] 5. ENVASE PRIMARIO (botella PET)"
+    },
+    {
+      "t": "18:09:04",
+      "level": "warn",
+      "msg": "🔎 ARTICULO ENVASE PRIMARIO (BOTELLA PET): busqué \"ENV0047\" y el buscador no devolvió ninguna opción"
+    },
+    {
+      "t": "18:09:04",
+      "level": "err",
+      "msg": "❌ Fallo en [ENVASE PRIMARIO (BOTELLA PET)] ARTICULO ENVASE PRIMARIO (BOTELLA PET): ARTÍCULO ENVASE PRIMARIO (botella PET) *"
+    },
+    {
+      "t": "18:09:06",
+      "level": "ok",
+      "msg": "💾 Guardada [4/8] 5. ENVASE PRIMARIO (botella PET)"
+    },
+    {
+      "t": "18:09:07",
+      "level": "info",
+      "msg": "➡️ Entrando en [5/8] 6. ENVASE PRIMARIO (tapón)"
+    },
+    {
+      "t": "18:09:22",
+      "level": "warn",
+      "msg": "🔎 ARTICULO ENVASE PRIMARIO (TAPONES PET): busqué \"ENV0049\" y el buscador no devolvió ninguna opción"
+    },
+    {
+      "t": "18:09:22",
+      "level": "err",
+      "msg": "❌ Fallo en [ENVASE PRIMARIO (TAPON)] ARTICULO ENVASE PRIMARIO (TAPONES PET): ARTÍCULO ENVASE PRIMARIO (tapones PET) *"
+    },
+    {
+      "t": "18:09:24",
+      "level": "ok",
+      "msg": "💾 Guardada [5/8] 6. ENVASE PRIMARIO (tapón)"
+    },
+    {
+      "t": "18:09:25",
+      "level": "info",
+      "msg": "➡️ Entrando en [6/8] 7. ENVASE PRIMARIO (etiqueta)"
+    },
+    {
+      "t": "18:09:40",
+      "level": "warn",
+      "msg": "🔎 ARTICULO ENVASE SECUNDARIO: busqué \"EMB0047\" y el buscador no devolvió ninguna opción"
+    },
+    {
+      "t": "18:09:40",
+      "level": "err",
+      "msg": "❌ Fallo en [ENVASE PRIMARIO (ETIQUETA)] ARTICULO ENVASE SECUNDARIO: ARTÍCULO ENVASE SECUNDARIO *"
+    },
+    {
+      "t": "18:09:43",
+      "level": "ok",
+      "msg": "💾 Guardada [6/8] 7. ENVASE PRIMARIO (etiqueta)"
+    },
+    {
+      "t": "18:09:43",
+      "level": "info",
+      "msg": "➡️ Entrando en [7/8] 8. ENVASE SECUNDARIO (caja)"
+    },
+    {
+      "t": "18:09:58",
+      "level": "warn",
+      "msg": "🔎 ARTICULO ENVASE SECUNDARIO (CAJA): busqué \"EMB0042\" y el buscador no devolvió ninguna opción"
+    },
+    {
+      "t": "18:09:58",
+      "level": "err",
+      "msg": "❌ Fallo en [ENVASE SECUNDARIO (CAJA)] ARTICULO ENVASE SECUNDARIO (CAJA): ARTÍCULO ENVASE SECUNDARIO (caja) *"
+    },
+    {
+      "t": "18:10:01",
+      "level": "ok",
+      "msg": "💾 Guardada [7/8] 8. ENVASE SECUNDARIO (caja)"
+    },
+    {
+      "t": "18:10:01",
+      "level": "info",
+      "msg": "➡️ Entrando en [8/8] 11. CONTROL DE INICIO"
+    },
+    {
+      "t": "18:10:05",
+      "level": "ok",
+      "msg": "💾 Guardada [8/8] 11. CONTROL DE INICIO"
+    },
+    {
+      "t": "18:10:05",
+      "level": "warn",
+      "msg": "=== FIN AUTO: 8/8 secciones, 8 ops, 5 avisos ==="
+    },
+    {
+      "t": "18:10:29",
+      "level": "ok",
+      "msg": "Auto Solved Genérico v7.3 cargado en /checklist/preview/tgDX45ODnpRXQH0oKO8a/section/3"
     }
   ]
 }
