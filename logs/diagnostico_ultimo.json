@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-18T13:13:23.122Z",
+  "generatedAt": "2026-12-18T13:13:31.164Z",
   "version": "6.6",
-  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/8",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/9",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "ETIQUETA DE CAJA",
+  "sectionHeader": "ETIQUETA DE PALET",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
@@ -18,12 +18,12 @@
     {
       "idx": 0,
       "tag": "solved-control-card-collapsed",
-      "sec": "ETIQUETA DE CAJA",
-      "label": "ETIQUETA RIVERBEND CAJA TERMINADA (adjuntar imagen) *",
-      "cLbl": "ETIQUETA RIVERBEND CAJA TERMINADA (ADJUNTAR IMAGEN)",
-      "key": "ETIQUETA DE CAJA :: ETIQUETA RIVERBEND CAJA TERMINADA (ADJUNTAR IMAGEN)",
+      "sec": "ETIQUETA DE PALET",
+      "label": "ETIQUETA RIVERBEND PALET TERMINADO (adjuntar imagen) *",
+      "cLbl": "ETIQUETA RIVERBEND PALET TERMINADO (ADJUNTAR IMAGEN)",
+      "key": "ETIQUETA DE PALET :: ETIQUETA RIVERBEND PALET TERMINADO (ADJUNTAR IMAGEN)",
       "kind": "done",
-      "currentValue": "1797585141988_6d795d34-9318-4738-946a-8012ef3971f4.photo-1797585138564.jpg",
+      "currentValue": "1797585126677_8331ca63-1780-4bbe-ba20-c74539d622b7.photo-1797585120518.jpg",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -219,6 +219,16 @@
     },
     {
       "t": "14:13:17",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1413.json"
+    },
+    {
+      "t": "14:13:23",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 1 tarjetas visibles."
+    },
+    {
+      "t": "14:13:27",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1413.json"
     }
