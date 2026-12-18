@@ -1,27 +1,123 @@
 {
-  "generatedAt": "2026-12-18T13:14:41.077Z",
+  "generatedAt": "2026-12-18T13:15:00.316Z",
   "version": "6.6",
-  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/18",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/19",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "LIMPIEZAS DE LINEA",
+  "sectionHeader": "LIMPIEZAS DE AREA",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
   "sectionsIndex": [],
-  "cardsCount": 11,
+  "cardsCount": 5,
   "cards": [
     {
       "idx": 0,
+      "tag": "solved-control-card-collapsed",
+      "sec": "LIMPIEZAS DE AREA",
+      "label": "Hora de inicio *",
+      "cLbl": "HORA DE INICIO",
+      "key": "LIMPIEZAS DE AREA :: HORA DE INICIO",
+      "kind": "done",
+      "currentValue": "18/12/2026",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 1,
       "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE LINEA",
+      "sec": "LIMPIEZAS DE AREA",
+      "label": "Zona *",
+      "cLbl": "ZONA",
+      "key": "LIMPIEZAS DE AREA :: ZONA",
+      "kind": "chip",
+      "currentValue": "",
+      "chips": [
+        "Exterior de maquinaria",
+        "Puertas",
+        "Suelos",
+        "Paredes"
+      ],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 2,
+      "tag": "solved-control-card-expanded",
+      "sec": "LIMPIEZAS DE AREA",
+      "label": "Tipo *",
+      "cLbl": "TIPO",
+      "key": "LIMPIEZAS DE AREA :: TIPO",
+      "kind": "chip",
+      "currentValue": "",
+      "chips": [
+        "Purexol STA (2-4%)",
+        "Enjuague"
+      ],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 3,
+      "tag": "solved-control-card-collapsed",
+      "sec": "LIMPIEZAS DE AREA",
+      "label": "Hora fin *",
+      "cLbl": "HORA FIN",
+      "key": "LIMPIEZAS DE AREA :: HORA FIN",
+      "kind": "done",
+      "currentValue": "18/12/2026",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 4,
+      "tag": "solved-control-card-expanded",
+      "sec": "LIMPIEZAS DE AREA",
       "label": "Operario *",
       "cLbl": "OPERARIO",
-      "key": "LIMPIEZAS DE LINEA :: OPERARIO",
+      "key": "LIMPIEZAS DE AREA :: OPERARIO",
       "kind": "auto",
       "currentValue": "",
       "chips": [],
@@ -41,272 +137,6 @@
         }
       ],
       "hasAuto": true,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 1,
-      "tag": "solved-control-card-collapsed",
-      "sec": "LIMPIEZAS DE LINEA",
-      "label": "Hora inicio *",
-      "cLbl": "HORA INICIO",
-      "key": "LIMPIEZAS DE LINEA :: HORA INICIO",
-      "kind": "done",
-      "currentValue": "18/12/2026",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 2,
-      "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE LINEA",
-      "label": "Zonas *",
-      "cLbl": "ZONAS",
-      "key": "LIMPIEZAS DE LINEA :: ZONAS",
-      "kind": "chip",
-      "currentValue": "",
-      "chips": [
-        "DEP 2 SM2",
-        "DEP 3 SM2",
-        "DISOLUTOR",
-        "FILTRO PRE-PASTER",
-        "LÍNEA A PET",
-        "LLENADORA PET",
-        "PASTER PET",
-        "TRITURADOR",
-        "DEP 1 SM2"
-      ],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 3,
-      "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE LINEA",
-      "label": "Tipo *",
-      "cLbl": "TIPO",
-      "key": "LIMPIEZAS DE LINEA :: TIPO",
-      "kind": "chip",
-      "currentValue": "",
-      "chips": [
-        "LIMPIEZA SOSA",
-        "ENJUAGUE"
-      ],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 4,
-      "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE LINEA",
-      "label": "TEMPERATURA SOSA (ºC)",
-      "cLbl": "TEMPERATURA SOSA (ºC)",
-      "key": "LIMPIEZAS DE LINEA :: TEMPERATURA SOSA (ºC)",
-      "kind": "text",
-      "currentValue": "",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [
-        {
-          "tag": "input",
-          "type": "text",
-          "placeholder": "Introducir número",
-          "value": ""
-        }
-      ],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 5,
-      "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE LINEA",
-      "label": "CONDUCTIVIDAD SOSA (mS)",
-      "cLbl": "CONDUCTIVIDAD SOSA (MS)",
-      "key": "LIMPIEZAS DE LINEA :: CONDUCTIVIDAD SOSA (MS)",
-      "kind": "text",
-      "currentValue": "",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [
-        {
-          "tag": "input",
-          "type": "text",
-          "placeholder": "Introducir número",
-          "value": ""
-        }
-      ],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 6,
-      "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE LINEA",
-      "label": "pH AGUA ENJUAGUE",
-      "cLbl": "PH AGUA ENJUAGUE",
-      "key": "LIMPIEZAS DE LINEA :: PH AGUA ENJUAGUE",
-      "kind": "chip",
-      "currentValue": "",
-      "chips": [
-        "NO OK",
-        "OK"
-      ],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 7,
-      "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE LINEA",
-      "label": "Post alérgeno *",
-      "cLbl": "POST ALERGENO",
-      "key": "LIMPIEZAS DE LINEA :: POST ALERGENO",
-      "kind": "chip",
-      "currentValue": "",
-      "chips": [
-        "NO",
-        "SI"
-      ],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 8,
-      "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE LINEA",
-      "label": "ANÁLISIS SO2 (agua enjuague)",
-      "cLbl": "ANALISIS SO2 (AGUA ENJUAGUE)",
-      "key": "LIMPIEZAS DE LINEA :: ANALISIS SO2 (AGUA ENJUAGUE)",
-      "kind": "text",
-      "currentValue": "",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [
-        {
-          "tag": "input",
-          "type": "text",
-          "placeholder": "Introducir número",
-          "value": ""
-        }
-      ],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 9,
-      "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE LINEA",
-      "label": "TÉCNICO ANALISTA",
-      "cLbl": "TECNICO ANALISTA",
-      "key": "LIMPIEZAS DE LINEA :: TECNICO ANALISTA",
-      "kind": "chip",
-      "currentValue": "",
-      "chips": [
-        "JUDITH",
-        "JULIETA",
-        "MARÍA",
-        "REME",
-        "SANTI"
-      ],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 10,
-      "tag": "solved-control-card-collapsed",
-      "sec": "LIMPIEZAS DE LINEA",
-      "label": "Hora fin *",
-      "cLbl": "HORA FIN",
-      "key": "LIMPIEZAS DE LINEA :: HORA FIN",
-      "kind": "done",
-      "currentValue": "18/12/2026",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
       "hasMatSel": false,
       "hasNativeSel": false
     }
@@ -406,164 +236,9 @@
   },
   "recentLogs": [
     {
-      "t": "14:11:10",
+      "t": "14:14:58",
       "level": "ok",
-      "msg": "📸 Diagnóstico generado: 41 secciones en lista, 0 tarjetas visibles."
-    },
-    {
-      "t": "14:11:14",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1411.json"
-    },
-    {
-      "t": "14:12:06",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 8 tarjetas visibles."
-    },
-    {
-      "t": "14:12:10",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1412.json"
-    },
-    {
-      "t": "14:12:16",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
-    },
-    {
-      "t": "14:12:19",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1412.json"
-    },
-    {
-      "t": "14:12:25",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 10 tarjetas visibles."
-    },
-    {
-      "t": "14:12:29",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1412.json"
-    },
-    {
-      "t": "14:12:34",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
-    },
-    {
-      "t": "14:12:38",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1412.json"
-    },
-    {
-      "t": "14:12:43",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
-    },
-    {
-      "t": "14:12:47",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1412.json"
-    },
-    {
-      "t": "14:12:55",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
-    },
-    {
-      "t": "14:12:59",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1412.json"
-    },
-    {
-      "t": "14:13:04",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
-    },
-    {
-      "t": "14:13:08",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1413.json"
-    },
-    {
-      "t": "14:13:13",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 3 tarjetas visibles."
-    },
-    {
-      "t": "14:13:17",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1413.json"
-    },
-    {
-      "t": "14:13:23",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 1 tarjetas visibles."
-    },
-    {
-      "t": "14:13:27",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1413.json"
-    },
-    {
-      "t": "14:13:31",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 1 tarjetas visibles."
-    },
-    {
-      "t": "14:13:35",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1413.json"
-    },
-    {
-      "t": "14:13:40",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 16 tarjetas visibles."
-    },
-    {
-      "t": "14:13:44",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1413.json"
-    },
-    {
-      "t": "14:13:53",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 12 tarjetas visibles."
-    },
-    {
-      "t": "14:13:56",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1413.json"
-    },
-    {
-      "t": "14:14:03",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 12 tarjetas visibles."
-    },
-    {
-      "t": "14:14:07",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1414.json"
-    },
-    {
-      "t": "14:14:15",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 12 tarjetas visibles."
-    },
-    {
-      "t": "14:14:19",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1414.json"
-    },
-    {
-      "t": "14:14:27",
-      "level": "ok",
-      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 4 tarjetas visibles."
-    },
-    {
-      "t": "14:14:31",
-      "level": "ok",
-      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1414.json"
+      "msg": "Auto Solved Genérico v6.6 cargado en /checklist/preview/z2NyxmRHR5PYAUo02EXy/section/19"
     }
   ]
 }
