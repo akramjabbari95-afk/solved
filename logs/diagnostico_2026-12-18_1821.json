@@ -1,0 +1,405 @@
+{
+  "generatedAt": "2026-12-18T17:21:18.004Z",
+  "version": "7.3",
+  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/15",
+  "title": "Solved",
+  "viewport": {
+    "w": 600,
+    "h": 786
+  },
+  "activePreset": "PET aloe vera 0,5 l",
+  "sectionHeader": "INCIDENCIAS",
+  "onIndexPage": false,
+  "hasSaveBtn": true,
+  "hasBackBtn": true,
+  "sectionsIndex": [],
+  "cardsCount": 4,
+  "cards": [
+    {
+      "idx": 0,
+      "tag": "solved-control-card-expanded",
+      "sec": "INCIDENCIAS",
+      "label": "OPERARIO",
+      "cLbl": "OPERARIO",
+      "key": "INCIDENCIAS :: OPERARIO",
+      "kind": "auto",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Buscar...",
+          "value": ""
+        }
+      ],
+      "hasAuto": true,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 1,
+      "tag": "solved-control-card-collapsed",
+      "sec": "INCIDENCIAS",
+      "label": "HORA INICIO",
+      "cLbl": "HORA INICIO",
+      "key": "INCIDENCIAS :: HORA INICIO",
+      "kind": "done",
+      "currentValue": "18/12/2026",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 2,
+      "tag": "solved-control-card-expanded",
+      "sec": "INCIDENCIAS",
+      "label": "DESCRIPCIÓN",
+      "cLbl": "DESCRIPCION",
+      "key": "INCIDENCIAS :: DESCRIPCION",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "placeholder": "Mensaje",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 3,
+      "tag": "solved-control-card-collapsed",
+      "sec": "INCIDENCIAS",
+      "label": "HORA FINAL",
+      "cLbl": "HORA FINAL",
+      "key": "INCIDENCIAS :: HORA FINAL",
+      "kind": "done",
+      "currentValue": "18/12/2026",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    }
+  ],
+  "presets": {
+    "active": "PET aloe vera 0,5 l",
+    "counts": {
+      "Cajas BIB": 0,
+      "bicabezal aseptico mosto blanco": 0,
+      "mosto blanco": 0,
+      "bicabezal mosto 280kg": 42,
+      "ASEPT BAGUSAT. 220KG": 42,
+      "PET aloe vera 0,5 l": 40
+    },
+    "activeKeys": 40,
+    "activeSample": {
+      "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOTELLAS,...)": "OK",
+      "CONTROL DE INICIO :: CONTROL DE CODIFICACION INICIAL": "OK",
+      "CONTROL DE INICIO :: CONTROL DE ETIQUETADO INICIAL": "OK",
+      "CONTROL DE INICIO :: CONTROL DE MATERIAL DE ENVASADO": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO METALICO LLENADORA (PCC)": "OK",
+      "CONTROL DE INICIO :: LIMPIEZA DE EQUIPOS/UTENSILIOS": "OK",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO MALLA PRE-PASTER (MICRAS)": "200",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO METALICO LLENADORA (MM)": "0,5",
+      "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION PASTER PET": "85",
+      "CONTROL DE INICIO :: TEST DE RECIRCULACION DEL PASTER PET": "OK",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION AGUA CALIENTE (214702)": "1,1",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION AGUA DE ENFRIAMIENTO (214704)": "1,2",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION ENTRADA PRODUCTO (214701 PT-0102)": "1,6",
+      "CONTROL DE PRESIONES PASTER PET :: PRESION SALIDA PRODUCTO PASTEURIZADO (214703 PT-0103)": "1",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: CAUDALIMETRO PASTER PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: MANOMETRO Y VALVULA AIRE PASTER PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: MANOMETROS Y TERMOMETROS PASTER PET (15)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: MIRILLAS PASTER PET (4)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANELES PROTECTORES LLENADORA PET (10)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANTALLA LLENADORA PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: PANTALLA PASTER PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: SENAL LUMINOSA LLENADORA PET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LINEA PET :: VENTANAS ELEVADOR TAPONES (2)": "OK",
+      "DATOS GENERALES :: ALERGENO": "No",
+      "DATOS GENERALES :: CONTENIDO NETO (ML)": "500",
+      "DATOS GENERALES :: LIMITE DE PESO (G)": "510",
+      "DATOS GENERALES :: Nº DEP. ORIGEN": "DEP 2 SM2",
+      "DATOS GENERALES :: PRODUCTO": "71170701087060L-BEBIDAS ALOE VERA CONV. ELOA MAX 3% ORIGINAL BT rPET GREEN HF 0,5 LT 1512 UDS MRT 120X80X14 EUR",
+      "ENVASE PRIMARIO (BOTELLA PET) :: ARTICULO ENVASE PRIMARIO (BOTELLA PET)": "ENV0047",
+      "ENVASE PRIMARIO (BOTELLA PET) :: LOTE RVB": "26052501",
+      "ENVASE PRIMARIO (BOTELLA PET) :: ¿PALET COMPLETO?": "SI",
+      "ENVASE PRIMARIO (ETIQUETA) :: ARTICULO ENVASE SECUNDARIO": "EMB0047",
+      "ENVASE PRIMARIO (ETIQUETA) :: LOTE RVB": "26070201",
+      "ENVASE PRIMARIO (ETIQUETA) :: ¿ROLLO COMPLETO?": "SI",
+      "ENVASE PRIMARIO (TAPON) :: ARTICULO ENVASE PRIMARIO (TAPONES PET)": "ENV0049",
+      "ENVASE PRIMARIO (TAPON) :: LOTE RVB": "26052901",
+      "ENVASE PRIMARIO (TAPON) :: ¿CAJA COMPLETA?": "SI",
+      "ENVASE SECUNDARIO (CAJA) :: ARTICULO ENVASE SECUNDARIO (CAJA)": "EMB0042",
+      "ENVASE SECUNDARIO (CAJA) :: LOTE RVB": "26060101"
+    }
+  },
+  "envSession": null,
+  "envLast": null,
+  "envConfig": {
+    "base": "bidones",
+    "t1": "08:00",
+    "t2": "18:16",
+    "e1": "1",
+    "e2": "98",
+    "m": "bi",
+    "peso": "",
+    "p": {
+      "pesoVer": "OK",
+      "caudal": "3000",
+      "tt02": "94.6",
+      "tt06": "",
+      "tcab": "",
+      "pt0101": "",
+      "pulsos": "",
+      "cabezal": "ALT"
+    },
+    "f": {
+      "TEMPERATURA DEP. ORIGEN *": "6.7",
+      "TEMPERATURA SALIDA PASTER (ºC) TT-0109 *": "84",
+      "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC) *": "84.6",
+      "TEMPERATURA LLENADORA SÓLIDOS (ºC) *": "15.6",
+      "VELOCIDAD LLENADORA PET (B/h) *": "2500",
+      "REGULACIÓN LLENADO SÓLIDOS *": "400",
+      "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) *": "1.8",
+      "VELOCIDAD INVERSOR DE BOTELLAS (PCC) *": "4000",
+      "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC1) *": "83",
+      "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) (PCC9) *": "2.00",
+      "VELOCIDAD INVERSOR DE BOTELLAS (PCC1) *": "4000"
+    }
+  },
+  "envJumpMin": 15,
+  "envAutoNow": true,
+  "limpiezaKeys": 0,
+  "lastRun": {
+    "kind": "cierre-final",
+    "at": "2026-12-18T17:20:56.071Z",
+    "failsCount": 0,
+    "fails": [],
+    "info": {
+      "secciones": 1,
+      "parado": false
+    }
+  },
+  "capturaUlt": null,
+  "fotosSeccionKeys": [],
+  "repo": {
+    "name": "akramjabbari95-afk/solved",
+    "branch": "main"
+  },
+  "recentLogs": [
+    {
+      "t": "18:08:34",
+      "level": "ok",
+      "msg": "Auto Solved Genérico v7.3 cargado en /checklist/preview/tgDX45ODnpRXQH0oKO8a"
+    },
+    {
+      "t": "18:08:37",
+      "level": "info",
+      "msg": "=== INICIO RELLENADO AUTO 100% (8 secciones) ==="
+    },
+    {
+      "t": "18:08:37",
+      "level": "info",
+      "msg": "➡️ Entrando en [1/8] 1. DATOS GENERALES"
+    },
+    {
+      "t": "18:08:40",
+      "level": "ok",
+      "msg": "💾 Guardada [1/8] 1. DATOS GENERALES"
+    },
+    {
+      "t": "18:08:41",
+      "level": "info",
+      "msg": "➡️ Entrando en [2/8] 2. CONTROL DE PRESIONES PASTER PET"
+    },
+    {
+      "t": "18:08:44",
+      "level": "ok",
+      "msg": "💾 Guardada [2/8] 2. CONTROL DE PRESIONES PASTER PET"
+    },
+    {
+      "t": "18:08:45",
+      "level": "info",
+      "msg": "➡️ Entrando en [3/8] 3. CONTROL INTEGRIDAD PANELES LÍNEA PET"
+    },
+    {
+      "t": "18:08:48",
+      "level": "ok",
+      "msg": "💾 Guardada [3/8] 3. CONTROL INTEGRIDAD PANELES LÍNEA PET"
+    },
+    {
+      "t": "18:08:49",
+      "level": "info",
+      "msg": "➡️ Entrando en [4/8] 5. ENVASE PRIMARIO (botella PET)"
+    },
+    {
+      "t": "18:09:04",
+      "level": "warn",
+      "msg": "🔎 ARTICULO ENVASE PRIMARIO (BOTELLA PET): busqué \"ENV0047\" y el buscador no devolvió ninguna opción"
+    },
+    {
+      "t": "18:09:04",
+      "level": "err",
+      "msg": "❌ Fallo en [ENVASE PRIMARIO (BOTELLA PET)] ARTICULO ENVASE PRIMARIO (BOTELLA PET): ARTÍCULO ENVASE PRIMARIO (botella PET) *"
+    },
+    {
+      "t": "18:09:06",
+      "level": "ok",
+      "msg": "💾 Guardada [4/8] 5. ENVASE PRIMARIO (botella PET)"
+    },
+    {
+      "t": "18:09:07",
+      "level": "info",
+      "msg": "➡️ Entrando en [5/8] 6. ENVASE PRIMARIO (tapón)"
+    },
+    {
+      "t": "18:09:22",
+      "level": "warn",
+      "msg": "🔎 ARTICULO ENVASE PRIMARIO (TAPONES PET): busqué \"ENV0049\" y el buscador no devolvió ninguna opción"
+    },
+    {
+      "t": "18:09:22",
+      "level": "err",
+      "msg": "❌ Fallo en [ENVASE PRIMARIO (TAPON)] ARTICULO ENVASE PRIMARIO (TAPONES PET): ARTÍCULO ENVASE PRIMARIO (tapones PET) *"
+    },
+    {
+      "t": "18:09:24",
+      "level": "ok",
+      "msg": "💾 Guardada [5/8] 6. ENVASE PRIMARIO (tapón)"
+    },
+    {
+      "t": "18:09:25",
+      "level": "info",
+      "msg": "➡️ Entrando en [6/8] 7. ENVASE PRIMARIO (etiqueta)"
+    },
+    {
+      "t": "18:09:40",
+      "level": "warn",
+      "msg": "🔎 ARTICULO ENVASE SECUNDARIO: busqué \"EMB0047\" y el buscador no devolvió ninguna opción"
+    },
+    {
+      "t": "18:09:40",
+      "level": "err",
+      "msg": "❌ Fallo en [ENVASE PRIMARIO (ETIQUETA)] ARTICULO ENVASE SECUNDARIO: ARTÍCULO ENVASE SECUNDARIO *"
+    },
+    {
+      "t": "18:09:43",
+      "level": "ok",
+      "msg": "💾 Guardada [6/8] 7. ENVASE PRIMARIO (etiqueta)"
+    },
+    {
+      "t": "18:09:43",
+      "level": "info",
+      "msg": "➡️ Entrando en [7/8] 8. ENVASE SECUNDARIO (caja)"
+    },
+    {
+      "t": "18:09:58",
+      "level": "warn",
+      "msg": "🔎 ARTICULO ENVASE SECUNDARIO (CAJA): busqué \"EMB0042\" y el buscador no devolvió ninguna opción"
+    },
+    {
+      "t": "18:09:58",
+      "level": "err",
+      "msg": "❌ Fallo en [ENVASE SECUNDARIO (CAJA)] ARTICULO ENVASE SECUNDARIO (CAJA): ARTÍCULO ENVASE SECUNDARIO (caja) *"
+    },
+    {
+      "t": "18:10:01",
+      "level": "ok",
+      "msg": "💾 Guardada [7/8] 8. ENVASE SECUNDARIO (caja)"
+    },
+    {
+      "t": "18:10:01",
+      "level": "info",
+      "msg": "➡️ Entrando en [8/8] 11. CONTROL DE INICIO"
+    },
+    {
+      "t": "18:10:05",
+      "level": "ok",
+      "msg": "💾 Guardada [8/8] 11. CONTROL DE INICIO"
+    },
+    {
+      "t": "18:10:05",
+      "level": "warn",
+      "msg": "=== FIN AUTO: 8/8 secciones, 8 ops, 5 avisos ==="
+    },
+    {
+      "t": "18:10:29",
+      "level": "ok",
+      "msg": "Auto Solved Genérico v7.3 cargado en /checklist/preview/tgDX45ODnpRXQH0oKO8a/section/3"
+    },
+    {
+      "t": "18:10:33",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 4 tarjetas visibles."
+    },
+    {
+      "t": "18:10:40",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1810.json"
+    },
+    {
+      "t": "18:13:12",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 3 tarjetas visibles."
+    },
+    {
+      "t": "18:13:17",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1813.json"
+    },
+    {
+      "t": "18:16:18",
+      "level": "warn",
+      "msg": "⚠️ Envasado cancelado: no se pudo determinar por dónde iba la tirada"
+    },
+    {
+      "t": "18:18:46",
+      "level": "ok",
+      "msg": "📊 Parte registrado en el histórico (2026-12-18 · PET aloe vera 0,5 l)"
+    },
+    {
+      "t": "18:20:56",
+      "level": "ok",
+      "msg": "📊 Parte registrado en el histórico (2026-12-18 · PET aloe vera 0,5 l)"
+    }
+  ]
+}
