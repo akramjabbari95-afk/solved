@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T14:15:54.491Z",
+  "generatedAt": "2026-12-18T14:16:06.918Z",
   "version": "6.9",
   "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/4",
   "title": "Solved",
@@ -247,21 +247,6 @@
     "branch": "main"
   },
   "recentLogs": [
-    {
-      "t": "15:09:28",
-      "level": "ok",
-      "msg": "⏺️ [ENVASE PRIMARIO (TAPON)] ARTICULO ENVASE PRIMARIO (TAPONES PET) (done) = \"Env0049\""
-    },
-    {
-      "t": "15:09:28",
-      "level": "ok",
-      "msg": "⏺️ [ENVASE PRIMARIO (TAPON)] LOTE RVB (done) = \"26052901\""
-    },
-    {
-      "t": "15:09:28",
-      "level": "ok",
-      "msg": "⏺️ [ENVASE PRIMARIO (TAPON)] ¿CAJA COMPLETA? (done) = \"SI\""
-    },
     {
       "t": "15:09:28",
       "level": "ok",
@@ -996,6 +981,21 @@
       "t": "15:13:02",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1512.json"
+    },
+    {
+      "t": "15:15:54",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
+    },
+    {
+      "t": "15:15:58",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
+    },
+    {
+      "t": "15:16:00",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1515.json"
     }
   ]
 }
