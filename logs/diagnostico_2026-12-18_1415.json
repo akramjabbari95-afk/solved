@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-18T13:15:00.316Z",
+  "generatedAt": "2026-12-18T13:15:12.235Z",
   "version": "6.6",
-  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/19",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/20",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "LIMPIEZAS DE AREA",
+  "sectionHeader": "NOMBRE RESPONSABLE DE TURNO",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
   "sectionsIndex": [],
-  "cardsCount": 5,
+  "cardsCount": 3,
   "cards": [
     {
       "idx": 0,
-      "tag": "solved-control-card-collapsed",
-      "sec": "LIMPIEZAS DE AREA",
-      "label": "Hora de inicio *",
-      "cLbl": "HORA DE INICIO",
-      "key": "LIMPIEZAS DE AREA :: HORA DE INICIO",
-      "kind": "done",
-      "currentValue": "18/12/2026",
+      "tag": "solved-control-card-expanded",
+      "sec": "NOMBRE RESPONSABLE DE TURNO",
+      "label": "TURNO 1 *",
+      "cLbl": "TURNO 1",
+      "key": "NOMBRE RESPONSABLE DE TURNO :: TURNO 1",
+      "kind": "text",
+      "currentValue": "",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -40,18 +40,13 @@
     {
       "idx": 1,
       "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE AREA",
-      "label": "Zona *",
-      "cLbl": "ZONA",
-      "key": "LIMPIEZAS DE AREA :: ZONA",
-      "kind": "chip",
+      "sec": "NOMBRE RESPONSABLE DE TURNO",
+      "label": "TURNO 2 *",
+      "cLbl": "TURNO 2",
+      "key": "NOMBRE RESPONSABLE DE TURNO :: TURNO 2",
+      "kind": "text",
       "currentValue": "",
-      "chips": [
-        "Exterior de maquinaria",
-        "Puertas",
-        "Suelos",
-        "Paredes"
-      ],
+      "chips": [],
       "toggles": [],
       "radios": [],
       "hasFileInput": false,
@@ -67,37 +62,12 @@
     {
       "idx": 2,
       "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE AREA",
-      "label": "Tipo *",
-      "cLbl": "TIPO",
-      "key": "LIMPIEZAS DE AREA :: TIPO",
-      "kind": "chip",
+      "sec": "NOMBRE RESPONSABLE DE TURNO",
+      "label": "TURNO 3 *",
+      "cLbl": "TURNO 3",
+      "key": "NOMBRE RESPONSABLE DE TURNO :: TURNO 3",
+      "kind": "text",
       "currentValue": "",
-      "chips": [
-        "Purexol STA (2-4%)",
-        "Enjuague"
-      ],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 3,
-      "tag": "solved-control-card-collapsed",
-      "sec": "LIMPIEZAS DE AREA",
-      "label": "Hora fin *",
-      "cLbl": "HORA FIN",
-      "key": "LIMPIEZAS DE AREA :: HORA FIN",
-      "kind": "done",
-      "currentValue": "18/12/2026",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -108,35 +78,6 @@
       "bgImgs": [],
       "textInputs": [],
       "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 4,
-      "tag": "solved-control-card-expanded",
-      "sec": "LIMPIEZAS DE AREA",
-      "label": "Operario *",
-      "cLbl": "OPERARIO",
-      "key": "LIMPIEZAS DE AREA :: OPERARIO",
-      "kind": "auto",
-      "currentValue": "",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [
-        {
-          "tag": "input",
-          "type": "text",
-          "placeholder": "Buscar...",
-          "value": ""
-        }
-      ],
-      "hasAuto": true,
       "hasMatSel": false,
       "hasNativeSel": false
     }
@@ -239,6 +180,16 @@
       "t": "14:14:58",
       "level": "ok",
       "msg": "Auto Solved Genérico v6.6 cargado en /checklist/preview/z2NyxmRHR5PYAUo02EXy/section/19"
+    },
+    {
+      "t": "14:15:00",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 5 tarjetas visibles."
+    },
+    {
+      "t": "14:15:04",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1415.json"
     }
   ]
 }
