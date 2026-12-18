@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-18T17:13:12.498Z",
+  "generatedAt": "2026-12-18T17:21:18.004Z",
   "version": "7.3",
-  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/7",
+  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/15",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "ENVASE SECUNDARIO (CAJA)",
+  "sectionHeader": "INCIDENCIAS",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
   "sectionsIndex": [],
-  "cardsCount": 3,
+  "cardsCount": 4,
   "cards": [
     {
       "idx": 0,
-      "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE SECUNDARIO (CAJA)",
-      "label": "ARTÍCULO ENVASE SECUNDARIO (caja) *",
-      "cLbl": "ARTICULO ENVASE SECUNDARIO (CAJA)",
-      "key": "ENVASE SECUNDARIO (CAJA) :: ARTICULO ENVASE SECUNDARIO (CAJA)",
-      "kind": "done",
-      "currentValue": "EMB0042",
+      "tag": "solved-control-card-expanded",
+      "sec": "INCIDENCIAS",
+      "label": "OPERARIO",
+      "cLbl": "OPERARIO",
+      "key": "INCIDENCIAS :: OPERARIO",
+      "kind": "auto",
+      "currentValue": "",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -32,20 +32,27 @@
       "imgs": [],
       "links": [],
       "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Buscar...",
+          "value": ""
+        }
+      ],
+      "hasAuto": true,
       "hasMatSel": false,
       "hasNativeSel": false
     },
     {
       "idx": 1,
       "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE SECUNDARIO (CAJA)",
-      "label": "LOTE RVB *",
-      "cLbl": "LOTE RVB",
-      "key": "ENVASE SECUNDARIO (CAJA) :: LOTE RVB",
+      "sec": "INCIDENCIAS",
+      "label": "HORA INICIO",
+      "cLbl": "HORA INICIO",
+      "key": "INCIDENCIAS :: HORA INICIO",
       "kind": "done",
-      "currentValue": "26051801",
+      "currentValue": "18/12/2026",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -62,25 +69,47 @@
     {
       "idx": 2,
       "tag": "solved-control-card-expanded",
-      "sec": "ENVASE SECUNDARIO (CAJA)",
-      "label": "LOTE PROV (adjuntar imagen) *",
-      "cLbl": "LOTE PROV (ADJUNTAR IMAGEN)",
-      "key": "ENVASE SECUNDARIO (CAJA) :: LOTE PROV (ADJUNTAR IMAGEN)",
-      "kind": "file",
+      "sec": "INCIDENCIAS",
+      "label": "DESCRIPCIÓN",
+      "cLbl": "DESCRIPCION",
+      "key": "INCIDENCIAS :: DESCRIPCION",
+      "kind": "text",
       "currentValue": "",
       "chips": [],
       "toggles": [],
       "radios": [],
-      "hasFileInput": true,
-      "photoSlotGuess": "secundario",
-      "imgs": [
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
         {
-          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2FtgDX45ODnpRXQH0oKO8a%2F1797604683251_0621d04a-f79b-4ad8-a040-856356fa4bc3.50e89155-da3b-48ca-8fec-a48538f3263b.photo-1797585189877.jpg?alt=media&token=f3abea53-47a6-40f2-95c2-eb8c8b9d30bc",
-          "w": 967,
-          "h": 1280,
-          "alt": ""
+          "tag": "textarea",
+          "type": "textarea",
+          "placeholder": "Mensaje",
+          "value": ""
         }
       ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 3,
+      "tag": "solved-control-card-collapsed",
+      "sec": "INCIDENCIAS",
+      "label": "HORA FINAL",
+      "cLbl": "HORA FINAL",
+      "key": "INCIDENCIAS :: HORA FINAL",
+      "kind": "done",
+      "currentValue": "18/12/2026",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
       "links": [],
       "bgImgs": [],
       "textInputs": [],
@@ -148,14 +177,14 @@
   "envConfig": {
     "base": "bidones",
     "t1": "08:00",
-    "t2": "09:30",
+    "t2": "18:16",
     "e1": "1",
     "e2": "98",
     "m": "bi",
     "peso": "",
     "p": {
       "pesoVer": "OK",
-      "caudal": "2500",
+      "caudal": "3000",
       "tt02": "94.6",
       "tt06": "",
       "tcab": "",
@@ -164,20 +193,32 @@
       "cabezal": "ALT"
     },
     "f": {
-      "TEMPERATURA DEP. ORIGEN *": "6",
-      "TEMPERATURA SALIDA PASTER (ºC) TT-0109 *": "84.7",
+      "TEMPERATURA DEP. ORIGEN *": "6.7",
+      "TEMPERATURA SALIDA PASTER (ºC) TT-0109 *": "84",
       "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC) *": "84.6",
-      "TEMPERATURA LLENADORA SÓLIDOS (ºC) *": "6.5",
+      "TEMPERATURA LLENADORA SÓLIDOS (ºC) *": "15.6",
       "VELOCIDAD LLENADORA PET (B/h) *": "2500",
       "REGULACIÓN LLENADO SÓLIDOS *": "400",
       "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) *": "1.8",
-      "VELOCIDAD INVERSOR DE BOTELLAS (PCC) *": "4000"
+      "VELOCIDAD INVERSOR DE BOTELLAS (PCC) *": "4000",
+      "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC1) *": "83",
+      "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) (PCC9) *": "2.00",
+      "VELOCIDAD INVERSOR DE BOTELLAS (PCC1) *": "4000"
     }
   },
   "envJumpMin": 15,
   "envAutoNow": true,
   "limpiezaKeys": 0,
-  "lastRun": null,
+  "lastRun": {
+    "kind": "cierre-final",
+    "at": "2026-12-18T17:20:56.071Z",
+    "failsCount": 0,
+    "fails": [],
+    "info": {
+      "secciones": 1,
+      "parado": false
+    }
+  },
   "capturaUlt": null,
   "fotosSeccionKeys": [],
   "repo": {
@@ -334,6 +375,31 @@
       "t": "18:10:40",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1810.json"
+    },
+    {
+      "t": "18:13:12",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 3 tarjetas visibles."
+    },
+    {
+      "t": "18:13:17",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1813.json"
+    },
+    {
+      "t": "18:16:18",
+      "level": "warn",
+      "msg": "⚠️ Envasado cancelado: no se pudo determinar por dónde iba la tirada"
+    },
+    {
+      "t": "18:18:46",
+      "level": "ok",
+      "msg": "📊 Parte registrado en el histórico (2026-12-18 · PET aloe vera 0,5 l)"
+    },
+    {
+      "t": "18:20:56",
+      "level": "ok",
+      "msg": "📊 Parte registrado en el histórico (2026-12-18 · PET aloe vera 0,5 l)"
     }
   ]
 }
