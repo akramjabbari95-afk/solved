@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.8)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.9)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '6.8';
+  const VERSION = '6.9';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -2337,8 +2337,29 @@
   box.append(hdr);
 
   const tabsBar = E('div', '', 'display:flex;gap:3px;margin-bottom:8px');
-  const body = E('div');
+  const body = E('div', '', 'max-height:52vh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch');
   box.append(tabsBar, body);
+
+  // Bloque plegable que recuerda si lo dejaste abierto o cerrado
+  const FOLD = (titulo, id, ...hijos) => {
+    const d = D.createElement('details');
+    d.style.cssText = 'border:1px solid #cbd5e1;border-radius:7px;margin-bottom:6px;background:#fff;overflow:hidden';
+    cfg.abiertos = cfg.abiertos || {};
+    d.open = !!cfg.abiertos[id];
+    const sm = D.createElement('summary');
+    sm.style.cssText = 'cursor:pointer;padding:8px 9px;font-weight:800;font-size:12px;color:#0f172a;background:#f1f5f9;user-select:none';
+    sm.textContent = titulo;
+    d.append(sm);
+    const inner = E('div', '', 'padding:7px 8px 8px 8px');
+    for (const h of hijos) if (h) inner.append(h);
+    d.append(inner);
+    d.addEventListener('toggle', () => {
+      cfg.abiertos = cfg.abiertos || {};
+      cfg.abiertos[id] = d.open;
+      saveCfg();
+    });
+    return d;
+  };
 
   let showPresetEditor = false;
   let expandedPhotoSlot = null;
@@ -2671,8 +2692,7 @@
         pmRow('Peso hoy (kg):', () => env.peso, v => { env.peso = v; }, env.base === 'bidones' ? 'Ej: 280.6' : 'Vacío = ' + (env.base === 'bib20' ? '20.3±0.3' : '10.2±0.2'), LB + ';font-weight:700;color:#0369a1')
       );
 
-      const pBox = E('div', '', 'border:1px solid #94a3b8;border-radius:7px;padding:6px;margin:6px 0;background:#f8fafc');
-      pBox.append(E('div', 'Parámetros de envasado (valor ± margen):', 'font-weight:700;font-size:12px;margin-bottom:3px'));
+      const pBox = E('div', '', '');
       ENV_PARAMS.filter(pr => !(pr.bib && env.base === 'bidones') && !(pr.bidones && env.base !== 'bidones')).forEach(pr => {
         let el;
         if (pr.chip) {
@@ -2687,7 +2707,7 @@
         }
         pBox.append(ROW(E('span', pr.name + ':', 'font-size:12px;width:150px'), el));
       });
-      body.append(pBox);
+      body.append(FOLD('⚙️ Parámetros de envasado (valor ± margen)', 'env_params', pBox));
 
       const cards = getCards();
       if (cards.length) {
@@ -3138,7 +3158,7 @@
       varBox.append(ROW(vSel, vNewBtn, vDelBtn));
       varBox.append(E('div', 'Solo decide de dónde salen las fotos del filtro de malla final. Si la variante no tiene fotos propias, se usan las comunes. El resto de ranuras no cambia.',
         'font-size:10.5px;color:#1e3a8a;margin-top:3px'));
-      body.append(varBox);
+      body.append(FOLD('🍋 Variante de fruta (filtro malla final)', 'pho_var', varBox));
 
       // --- Lotes de envase del preset activo ---
       const pLot = (cfg.presets || {})[cfg.activePreset] || null;
@@ -3164,7 +3184,7 @@
         }
         lotBox.append(E('div', 'Cambia aquí el lote cuando entre uno nuevo. El aviso se apaga solo al subir la foto de la etiqueta nueva.',
           'font-size:10.5px;color:#78350f;margin-top:3px'));
-        body.append(lotBox);
+        body.append(FOLD(`📦 Lotes de envase — ${cfg.activePreset}`, 'pho_lotes', lotBox));
       }
 
       // --- Fotos propias de este preset, capturadas al grabar ---
@@ -3197,9 +3217,9 @@
         fotoBox.append(E('div', 'Cada grabación reemplaza la foto anterior de esa sección. Los filtros no entran aquí: siguen con su banco de abajo.',
           'font-size:10.5px;color:#166534;margin-top:3px'));
       }
-      body.append(fotoBox);
+      body.append(FOLD(`📸 Fotos de envase y etiquetas (${misFotos.length})`, 'pho_secfotos', fotoBox));
 
-      const list = E('div', '', 'display:flex;flex-direction:column;gap:7px;max-height:54vh;overflow:auto');
+      const list = E('div', '', 'display:flex;flex-direction:column;gap:7px');
 
       for (const slot of PHOTO_SLOTS) {
         const sid = effSlotId(slot.id);
@@ -3264,7 +3284,7 @@
         }
         list.append(card);
       }
-      body.append(list);
+      body.append(FOLD('🗂️ Banco de fotos de filtros (malla y metálico)', 'pho_banco', list));
 
       if (getCards().some(c => c.kind === 'file')) {
         body.append(ROW(BTN('🎲 Subir foto aleatoria en esta sección ahora', '#16a34a', async () => {
