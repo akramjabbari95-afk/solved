@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-18T17:10:33.040Z",
+  "generatedAt": "2026-12-18T17:13:12.498Z",
   "version": "7.3",
-  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/3",
+  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/7",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "DADOS ALOE VERA",
+  "sectionHeader": "ENVASE SECUNDARIO (CAJA)",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
   "sectionsIndex": [],
-  "cardsCount": 4,
+  "cardsCount": 3,
   "cards": [
     {
       "idx": 0,
-      "tag": "solved-control-card-expanded",
-      "sec": "DADOS ALOE VERA",
-      "label": "ARTÍCULO DADOS ALOE VERA *",
-      "cLbl": "ARTICULO DADOS ALOE VERA",
-      "key": "DADOS ALOE VERA :: ARTICULO DADOS ALOE VERA",
-      "kind": "auto",
-      "currentValue": "",
+      "tag": "solved-control-card-collapsed",
+      "sec": "ENVASE SECUNDARIO (CAJA)",
+      "label": "ARTÍCULO ENVASE SECUNDARIO (caja) *",
+      "cLbl": "ARTICULO ENVASE SECUNDARIO (CAJA)",
+      "key": "ENVASE SECUNDARIO (CAJA) :: ARTICULO ENVASE SECUNDARIO (CAJA)",
+      "kind": "done",
+      "currentValue": "EMB0042",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -32,25 +32,18 @@
       "imgs": [],
       "links": [],
       "bgImgs": [],
-      "textInputs": [
-        {
-          "tag": "input",
-          "type": "text",
-          "placeholder": "Buscar...",
-          "value": ""
-        }
-      ],
-      "hasAuto": true,
+      "textInputs": [],
+      "hasAuto": false,
       "hasMatSel": false,
       "hasNativeSel": false
     },
     {
       "idx": 1,
       "tag": "solved-control-card-collapsed",
-      "sec": "DADOS ALOE VERA",
+      "sec": "ENVASE SECUNDARIO (CAJA)",
       "label": "LOTE RVB *",
       "cLbl": "LOTE RVB",
-      "key": "DADOS ALOE VERA :: LOTE RVB",
+      "key": "ENVASE SECUNDARIO (CAJA) :: LOTE RVB",
       "kind": "done",
       "currentValue": "26051801",
       "chips": [],
@@ -68,41 +61,26 @@
     },
     {
       "idx": 2,
-      "tag": "solved-control-card-collapsed",
-      "sec": "DADOS ALOE VERA",
-      "label": "LOTE PROV. (adjuntar imagen) *",
-      "cLbl": "LOTE PROV. (ADJUNTAR IMAGEN)",
-      "key": "DADOS ALOE VERA :: LOTE PROV. (ADJUNTAR IMAGEN)",
-      "kind": "done",
-      "currentValue": "1797604698750_1354c02a-2ab2-43ad-acd5-336ea59b2a10.50e89155-da3b-48ca-8fec-a48538f3263b.photo-1797585189877.jpg",
+      "tag": "solved-control-card-expanded",
+      "sec": "ENVASE SECUNDARIO (CAJA)",
+      "label": "LOTE PROV (adjuntar imagen) *",
+      "cLbl": "LOTE PROV (ADJUNTAR IMAGEN)",
+      "key": "ENVASE SECUNDARIO (CAJA) :: LOTE PROV (ADJUNTAR IMAGEN)",
+      "kind": "file",
+      "currentValue": "",
       "chips": [],
       "toggles": [],
       "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
-      "links": [],
-      "bgImgs": [],
-      "textInputs": [],
-      "hasAuto": false,
-      "hasMatSel": false,
-      "hasNativeSel": false
-    },
-    {
-      "idx": 3,
-      "tag": "solved-control-card-collapsed",
-      "sec": "DADOS ALOE VERA",
-      "label": "CANTIDAD (CAJAS) *",
-      "cLbl": "CANTIDAD (CAJAS)",
-      "key": "DADOS ALOE VERA :: CANTIDAD (CAJAS)",
-      "kind": "done",
-      "currentValue": "SI",
-      "chips": [],
-      "toggles": [],
-      "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
-      "imgs": [],
+      "hasFileInput": true,
+      "photoSlotGuess": "secundario",
+      "imgs": [
+        {
+          "src": "https://firebasestorage.googleapis.com/v0/b/try-solved.appspot.com/o/medias%2Fh3pwmZdNbW5DcKU0Urn3%2Fchecklist%2FtgDX45ODnpRXQH0oKO8a%2F1797604683251_0621d04a-f79b-4ad8-a040-856356fa4bc3.50e89155-da3b-48ca-8fec-a48538f3263b.photo-1797585189877.jpg?alt=media&token=f3abea53-47a6-40f2-95c2-eb8c8b9d30bc",
+          "w": 967,
+          "h": 1280,
+          "alt": ""
+        }
+      ],
       "links": [],
       "bgImgs": [],
       "textInputs": [],
@@ -346,6 +324,16 @@
       "t": "18:10:29",
       "level": "ok",
       "msg": "Auto Solved Genérico v7.3 cargado en /checklist/preview/tgDX45ODnpRXQH0oKO8a/section/3"
+    },
+    {
+      "t": "18:10:33",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 4 tarjetas visibles."
+    },
+    {
+      "t": "18:10:40",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1810.json"
     }
   ]
 }
