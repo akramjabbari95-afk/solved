@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.9)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.10)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.9';
+  const VERSION = '7.10';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1493,7 +1493,7 @@
       return null;
     }
     e.m = det.m;
-    if (det.m !== 'bi' && e.base === 'bidones') e.base = 'bib10';
+    // el tipo de envase (bidones / BIB) NO se toca: un bidón también puede ir de uno en uno
     saveCfg();
     addLog('ok', `🔢 Secuencia de envases aprendida del parte: ${det.texto} (antes estaba "${antes}")`);
     return det;
