@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.6)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.7)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.6';
+  const VERSION = '7.7';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1409,8 +1409,12 @@
       const isCierre = CIERRE_SEC_RE.test(it.title);
 
       if (mode === 'record') {
-        if (isEnv) {
-          if (envRecordedOnce) continue;
+        if (isEnv || envNums.has(String(it.num))) {
+          if (envRecordedOnce) {
+            // las demás no se graban: solo se entra a leer el número de envase
+            plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: 'envleer' });
+            continue;
+          }
           envRecordedOnce = true;
           plan.push({ num: it.num, title: it.title, cleanSec: it.cleanSec, role: 'env' });
           continue;
@@ -1436,6 +1440,23 @@
     return plan;
   };
 
+  // Deja en el preset cómo va la tirada, a partir de los envases leídos
+  const aplicaSecuenciaDetectada = (nums) => {
+    const det = deduceSecuencia(nums);
+    if (!det) return null;
+    const e = getPresetEnv();
+    const antes = String(e.m || '');
+    if (antes.toLowerCase() === det.m.toLowerCase()) {
+      addLog('ok', `🔢 Secuencia de envases confirmada: ${det.texto}`);
+      return null;
+    }
+    e.m = det.m;
+    if (det.m !== 'bi' && e.base === 'bidones') e.base = 'bib10';
+    saveCfg();
+    addLog('ok', `🔢 Secuencia de envases aprendida del parte: ${det.texto} (antes estaba "${antes}")`);
+    return det;
+  };
+
   const runBatchSections = async (mode, statusFn) => {
     const failedAll = [];
     const plan = buildAutoPlan(mode);
@@ -1458,6 +1479,7 @@
 
     let totalCount = 0;
     let sectionsDone = 0;
+    const numsEnvase = [];
 
     for (let idx = 0; idx < plan.length; idx++) {
       if (stopFlag) break;
@@ -1511,8 +1533,17 @@
             addLog('warn', `⚠️ Sin controles visibles en ${tag}`);
           } else if (mode === 'record') {
             let n = 0;
-            if (target.role === 'env') n = await recordEnvSection(getPresetEnv());
-            else if (target.role === 'limp') n = await recordLimpiezaSection();
+            if (target.role === 'envleer') {
+              const num = leeNumEnvase();
+              if (num) {
+                numsEnvase.push(num);
+                addLog('info', `🔢 Envase nº ${num} en ${tag}`);
+              }
+            } else if (target.role === 'env') {
+              n = await recordEnvSection(getPresetEnv());
+              const num = leeNumEnvase();
+              if (num) numsEnvase.push(num);
+            } else if (target.role === 'limp') n = await recordLimpiezaSection();
             else n = await recordCurrentSection();
             totalCount += n;
             sectionsDone++;
@@ -1554,8 +1585,9 @@
       }
     }
 
+    const secDet = mode === 'record' ? aplicaSecuenciaDetectada(numsEnvase) : null;
     addLog(failedAll.length ? 'warn' : 'ok', `=== FIN AUTO: ${sectionsDone}/${plan.length} secciones, ${totalCount} ops, ${failedAll.length} avisos ===`);
-    return { n: totalCount, sections: sectionsDone, failedAll };
+    return { n: totalCount, sections: sectionsDone, failedAll, secDet };
   };
 
   // =========================================================================
@@ -1586,6 +1618,43 @@
     : { pesoVer: 'OK', caudal: '3500', tt02: '89.1-91.9', tt06: '15.1-17.7', tcab: '94.5-96.9', pt0101: '0.20-0.35', pulsos: base === 'bib20' ? '19600' : '9700', cabezal: '' };
 
   const isPesoLabel = u => /PESO/.test(u) && !/VERIFICAD/.test(u);
+
+  // Número de envase de la sección de envasado que esté abierta
+  const leeNumEnvase = () => {
+    for (const c of getCards()) {
+      if (c.kind === 'file') continue;
+      const u = c.cLbl;
+      if (!/ENVASE|BIDON|BIB\b/.test(u) || isPesoLabel(u) || /ARTICULO|LOTE|PROV|COMPLET/.test(u)) continue;
+      const v = String(readCardCurrentValue(c) || '').trim();
+      const m = v.match(/\d+/);
+      if (m) return +m[0];
+    }
+    return null;
+  };
+
+  // De los números vistos en el parte, saca cómo va la tirada
+  const deduceSecuencia = (nums) => {
+    const u = [...new Set((nums || []).filter(n => Number.isFinite(n) && n > 0))].sort((a, b) => a - b);
+    if (u.length < 3) return null;
+    const difs = [];
+    for (let i = 1; i < u.length; i++) difs.push(u[i] - u[i - 1]);
+    const unos = difs.filter(d => d === 1).length;
+    const saltos = difs.filter(d => d > 1).sort((a, b) => a - b);
+    if (unos && saltos.length) {
+      // dos envases por tanda y luego el salto: es el bicabezal
+      const salto = saltos[0] + 1;
+      return { m: 'bi', texto: `de 2 en 2, por tandas de ${salto} (${u.slice(0, 4).join(', ')}…)` };
+    }
+    if (!unos && saltos.length) {
+      const paso = saltos[(saltos.length / 2) | 0];
+      if (saltos.every(d => d === paso)) {
+        return { m: String(paso), texto: `de uno en uno, de ${paso} en ${paso} (${u.slice(0, 4).join(', ')}…)` };
+      }
+      return null;
+    }
+    if (unos === difs.length) return { m: '1', texto: `seguidos, de 1 en 1 (${u.slice(0, 4).join(', ')}…)` };
+    return null;
+  };
 
   const getPresetEnv = (name = cfg.activePreset) => {
     cfg.presetEnv = cfg.presetEnv || {};
@@ -2781,7 +2850,11 @@
           catch (e) { addLog('err', 'EXCEPCIÓN: ' + e.message); alert('ERR: ' + e.message); }
           finally { forcedSec = ''; tabsBar.style.display = 'flex'; await render(); }
           setLastRun(mode === 'record' ? 'grabar-todo' : 'rellenar-todo', res.failedAll, { secciones: res.sections, ops: res.n, parado: !!stopFlag });
-          const fotosTxt = mode === 'record' ? resumenFotosGrabadas() : '';
+          const fotosTxt = (mode === 'record' ? resumenFotosGrabadas() : '')
+            + (res.secDet ? `
+
+🔢 Secuencia de envases aprendida de este parte: ${res.secDet.texto}.
+Queda guardada en el preset "${cfg.activePreset}".` : '');
           const warn = (res.failedAll.length ? `\n\n⚠️ Revisa a mano (detalle en 🔍Log):\n- ${res.failedAll.slice(0, 15).join('\n- ')}` : '') + fotosTxt;
           if (stopFlag) alert((mode === 'record' ? 'Grabación' : 'Rellenado') + ' detenido.' + warn);
           else if (mode === 'record') alert(`✅ Grabación automática terminada: ${res.sections} secciones, ${res.n} datos en "${cfg.activePreset}".` + warn);
