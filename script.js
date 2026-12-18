@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.6)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.7)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '6.6';
+  const VERSION = '6.7';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -41,6 +41,8 @@
 
   // --- Sistema de Log y Diagnóstico en memoria ---
   const diagLogs = [];
+  let recordFotosOk = [];
+  let recordFotosKo = [];
   let lastDiagSnapshot = null;
   let lastRunInfo = null;
   let logBoxEl = null;
@@ -696,6 +698,9 @@
       const id = VARIANT_SLOT + '__' + slugV(v);
       if (!ids.includes(id)) ids.push(id);
     }
+    for (const r of Object.values(cfg.fotosSeccion || {})) {
+      if (r && r.slotId && !ids.includes(r.slotId)) ids.push(r.slotId);
+    }
     return ids;
   };
 
@@ -704,6 +709,77 @@
     const eff = effSlotId(baseId);
     if (eff === baseId) return baseId;
     try { const p = await getPool(eff); return p.length ? eff : baseId; } catch (e) { return baseId; }
+  };
+
+  // =========================================================================
+  // FOTOS POR SECCION Y PRESET (envases y etiquetas; los filtros no se tocan)
+  // =========================================================================
+  const FILTER_SLOTS = ['inicio_malla', 'final_malla', 'inicio_metal', 'final_metal'];
+
+  // Una tarjeta de foto es "de banco" solo si cae en una ranura de filtro
+  const esFotoDeFiltro = (c) => FILTER_SLOTS.includes(matchPhotoSlot(c) || '');
+
+  const slugCorto = (x, n) => U(x).replace(/[^A-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase().slice(0, n);
+
+  // Identificador de la ranura propia de esta seccion dentro de este preset
+  const secSlotId = (preset, key) => 'sec__' + slugCorto(preset, 26) + '__' + slugCorto(key, 46);
+
+  const fotoSecRegistro = () => (cfg.fotosSeccion = cfg.fotosSeccion || {});
+
+  const fotoSecDe = (c, preset) => {
+    const reg = fotoSecRegistro();
+    const k = (preset || cfg.activePreset) + '|' + c.key;
+    return reg[k] || null;
+  };
+
+  // Baja la imagen que ya esta subida en la tarjeta y la deja reducida
+  const comprimirBlob = async (blob, maxLado, calidad) => {
+    try {
+      const bmp = await createImageBitmap(blob);
+      const esc = Math.min(1, maxLado / Math.max(bmp.width, bmp.height));
+      const w = M.round(bmp.width * esc), h = M.round(bmp.height * esc);
+      const cv = D.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(bmp, 0, 0, w, h);
+      const out = await new Promise(res => cv.toBlob(res, 'image/jpeg', calidad));
+      try { bmp.close(); } catch (e) {}
+      return out || blob;
+    } catch (e) { return blob; }
+  };
+
+  const capturarFotoDeTarjeta = async (c) => {
+    const img = [...c.card.querySelectorAll('img')]
+      .find(im => /^https?:/.test(String(im.currentSrc || im.src || '')));
+    if (!img) return { ok: false, motivo: 'no se ve la imagen en la tarjeta' };
+    const url = String(img.currentSrc || img.src);
+    let blob;
+    try {
+      const r = await fetch(url, { mode: 'cors', credentials: 'omit' });
+      if (!r.ok) return { ok: false, motivo: 'el servidor respondió ' + r.status };
+      blob = await r.blob();
+    } catch (e) {
+      return { ok: false, motivo: 'el servidor de fotos no deja leerla desde aquí' };
+    }
+    if (!blob || !blob.size) return { ok: false, motivo: 'la descarga vino vacía' };
+    const small = await comprimirBlob(blob, 1280, 0.82);
+    const sid = secSlotId(cfg.activePreset, c.key);
+    const nombre = (url.split('/').pop() || 'foto.jpg').split('?')[0].slice(-60);
+    try {
+      await savePool(sid, [{
+        uid: 'sec-' + Date.now().toString(36) + '-' + M.random().toString(36).slice(2, 7),
+        name: nombre,
+        type: 'image/jpeg',
+        buf: await small.arrayBuffer()
+      }]);
+    } catch (e) {
+      return { ok: false, motivo: 'no se pudo guardar en la tablet: ' + e.message };
+    }
+    fotoSecRegistro()[cfg.activePreset + '|' + c.key] = {
+      slotId: sid, sec: c.sec, label: c.cLbl, nombre,
+      ts: new Date().toISOString(), kb: M.round(small.size / 1024)
+    };
+    saveCfg();
+    return { ok: true, sid, kb: M.round(small.size / 1024) };
   };
 
   // =========================================================================
@@ -976,7 +1052,22 @@
     const pData = getActivePresetData();
     let recorded = 0;
     const posArr = [];
+    recordFotosOk = [];
+    recordFotosKo = [];
     for (const c of cards) {
+      // Las fotos de envase y etiquetas se guardan en este preset; las de filtro siguen con su banco
+      if (c.kind === 'file' && !esFotoDeFiltro(c) && !isPegatinaInicio(c)) {
+        const cap = await capturarFotoDeTarjeta(c);
+        if (cap.ok) {
+          recordFotosOk.push(`${c.cLbl} (${cap.kb} KB)`);
+          addLog('ok', `📸 Foto guardada en el preset: [${c.sec}] ${c.cLbl} (${cap.kb} KB)`);
+        } else {
+          recordFotosKo.push(`${c.cLbl}: ${cap.motivo}`);
+          addLog('warn', `⚠️ No se pudo guardar la foto de [${c.sec}] ${c.cLbl}: ${cap.motivo}`);
+        }
+        posArr.push(null);
+        continue;
+      }
       if (isExcludedFromRecording(c)) { posArr.push(null); continue; }
       const val = readCardCurrentValue(c);
       posArr.push(val ? { k: c.kind, v: val } : null);
@@ -1088,6 +1179,19 @@
           } else failed.push(c.label + ' (falta la foto de la pegatina de hoy)');
           continue;
         }
+        // Foto propia de esta sección en este preset (envases y etiquetas)
+        const regSec = fotoSecDe(c, cfg.activePreset);
+        if (regSec && !esFotoDeFiltro(c)) {
+          const b0 = snapCard(c.card);
+          const resSec = await attachRandomPhotoToInput(c.fileInput, regSec.slotId);
+          if (resSec) {
+            if (statusFn) statusFn(`📷 ${c.label} → subiendo la foto guardada...`);
+            if (!(await waitUpload(c.card, b0))) failed.push(c.label + ' (no pude confirmar que la foto se subiera: revísala)');
+            else addLog('ok', `📷 Foto del preset subida en [${c.sec}] ${c.cLbl}`);
+          } else failed.push(c.label + ' (la foto guardada de esta sección ya no está: vuelve a grabarla)');
+          continue;
+        }
+
         const slotId = matchPhotoSlot(c);
         if (slotId) {
           const b0 = snapCard(c.card);
@@ -1400,15 +1504,6 @@
   // Devuelve true si se puede continuar; false si hay que parar (preset cambiado o duda).
   const confirmPresetFit = async () => {
     try {
-      // Primero: la foto de la etiqueta debe corresponder al lote que esta puesto
-      const malos = lotesDesfasados();
-      if (malos.length) {
-        if (!confirm(`La foto de la etiqueta guardada no es del lote que tienes puesto en: ${malos.join(', ')}.\n\nAceptar = rellenar igualmente\nCancelar = ir a la pestaña 3 y subir la foto nueva`)) {
-          addLog('warn', `⚠️ Parado: la foto de la etiqueta es de otro lote en ${malos.join(', ')}`);
-          return false;
-        }
-        addLog('warn', `⚠️ Se rellena con foto de etiqueta de otro lote en ${malos.join(', ')}`);
-      }
       const names = Object.keys(cfg.presets || {});
       if (names.length < 2) return true;
       const act = presetFitScore(cfg.activePreset);
@@ -1596,6 +1691,16 @@
       if (statusFn) statusFn(c.label);
 
       if (c.kind === 'file') {
+        const regSecF = fotoSecDe(c, cfg.activePreset);
+        if (regSecF && !esFotoDeFiltro(c)) {
+          const b0f = snapCard(c.card);
+          const resF = await attachRandomPhotoToInput(c.fileInput, regSecF.slotId);
+          if (resF) {
+            if (statusFn) statusFn(`📷 ${c.label} → subiendo la foto guardada...`);
+            if (!(await waitUpload(c.card, b0f))) failed.push(c.label + ' (revisar subida de foto)');
+          } else failed.push(c.label + ' (la foto guardada de esta sección ya no está)');
+          continue;
+        }
         const slotId = matchPhotoSlot(c);
         if (slotId) {
           const b0 = snapCard(c.card);
@@ -1970,6 +2075,14 @@
   // =========================================================================
   // HISTORICO DE PARTES (alimenta la pagina de estadisticas)
   // =========================================================================
+  // Resumen de las fotos capturadas en la ultima grabacion, para que el usuario lo revise
+  const resumenFotosGrabadas = () => {
+    let t = '';
+    if (recordFotosOk.length) t += `\n\n📸 Fotos guardadas en el preset (revísalas):\n- ${recordFotosOk.join('\n- ')}`;
+    if (recordFotosKo.length) t += `\n\n⚠️ Fotos que NO se pudieron guardar:\n- ${recordFotosKo.join('\n- ')}`;
+    return t;
+  };
+
   const registrarParte = (extra = {}) => {
     try {
       const cData = cfg.cierre || {};
@@ -2416,7 +2529,7 @@
           BTN('🔴 Grabar sección', '#dc2626', async () => {
             const n = await recordCurrentSection();
             await render();
-            alert(`✅ Grabados ${n} datos en "${cfg.activePreset}".`);
+            alert(`✅ Grabados ${n} datos en "${cfg.activePreset}".` + resumenFotosGrabadas());
           }, 'flex:1'),
           BTN('▶ Rellenar sección', '#16a34a', async () => {
             if (!(await confirmPresetFit())) return;
@@ -2461,7 +2574,8 @@
           catch (e) { addLog('err', 'EXCEPCIÓN: ' + e.message); alert('ERR: ' + e.message); }
           finally { forcedSec = ''; tabsBar.style.display = 'flex'; await render(); }
           setLastRun(mode === 'record' ? 'grabar-todo' : 'rellenar-todo', res.failedAll, { secciones: res.sections, ops: res.n, parado: !!stopFlag });
-          const warn = res.failedAll.length ? `\n\n⚠️ Revisa a mano (detalle en 🔍Log):\n- ${res.failedAll.slice(0, 15).join('\n- ')}` : '';
+          const fotosTxt = mode === 'record' ? resumenFotosGrabadas() : '';
+          const warn = (res.failedAll.length ? `\n\n⚠️ Revisa a mano (detalle en 🔍Log):\n- ${res.failedAll.slice(0, 15).join('\n- ')}` : '') + fotosTxt;
           if (stopFlag) alert((mode === 'record' ? 'Grabación' : 'Rellenado') + ' detenido.' + warn);
           else if (mode === 'record') alert(`✅ Grabación automática terminada: ${res.sections} secciones, ${res.n} datos en "${cfg.activePreset}".` + warn);
           else alert(`✅ Rellenadas y guardadas ${res.sections} secciones.` + warn);
@@ -3052,6 +3166,38 @@
           'font-size:10.5px;color:#78350f;margin-top:3px'));
         body.append(lotBox);
       }
+
+      // --- Fotos propias de este preset, capturadas al grabar ---
+      const regTodas = cfg.fotosSeccion || {};
+      const misFotos = Object.keys(regTodas)
+        .filter(k => k.startsWith(cfg.activePreset + '|'))
+        .map(k => ({ k, r: regTodas[k] }))
+        .sort((a, b) => (a.r.sec || '').localeCompare(b.r.sec || ''));
+      const fotoBox = E('div', '', 'border:1px solid #bbf7d0;border-radius:7px;padding:7px;margin-bottom:7px;background:#f0fdf4');
+      fotoBox.append(E('div', `📸 Fotos de envase y etiquetas — ${cfg.activePreset}`, 'font-weight:800;font-size:12px;color:#166534;margin-bottom:4px'));
+      if (!misFotos.length) {
+        fotoBox.append(E('div', 'Ninguna todavía. Se guardan solas al pulsar "Grabar sección" o "Grabar TODO" en una sección que tenga foto.',
+          'font-size:11px;color:#166534'));
+      } else {
+        for (const { k, r } of misFotos) {
+          const row = E('div', '', 'display:flex;align-items:center;gap:6px;margin-bottom:3px');
+          const txt = E('div', '', 'flex:1;min-width:0;font-size:11px;overflow:hidden');
+          txt.append(E('div', `${r.sec} · ${r.label}`, 'font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'));
+          txt.append(E('div', `${r.kb || '?'} KB · ${String(r.ts || '').slice(0, 10)}`, 'color:#15803d;font-size:10.5px'));
+          const delB = BTN('🗑️', '#dc2626', async () => {
+            if (!confirm(`¿Borrar la foto guardada de "${r.label}"?\n\nLa próxima vez que grabes esa sección se volverá a guardar.`)) return;
+            try { await savePool(r.slotId, []); } catch (e) {}
+            delete cfg.fotosSeccion[k];
+            saveCfg();
+            render();
+          }, 'padding:4px 7px;font-size:11px');
+          row.append(txt, delB);
+          fotoBox.append(row);
+        }
+        fotoBox.append(E('div', 'Cada grabación reemplaza la foto anterior de esa sección. Los filtros no entran aquí: siguen con su banco de abajo.',
+          'font-size:10.5px;color:#166534;margin-top:3px'));
+      }
+      body.append(fotoBox);
 
       const list = E('div', '', 'display:flex;flex-direction:column;gap:7px;max-height:54vh;overflow:auto');
 
