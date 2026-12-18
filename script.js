@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.1)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.2)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.1';
+  const VERSION = '7.2';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1232,6 +1232,11 @@
       if (statusFn) statusFn(c.label);
 
       if (c.kind === 'file') {
+        // Si la tarjeta ya enseña una foto subida, no se le pone otra encima
+        if (imgHttpDe(c.card)) {
+          addLog('info', `📷 [${c.sec}] ${c.cLbl}: ya tiene foto puesta, la dejo como está`);
+          continue;
+        }
         if (isPegatinaInicio(c)) {
           const b0 = snapCard(c.card);
           if (await attachPegatina(c.fileInput)) {
