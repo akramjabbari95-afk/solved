@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-18T17:20:37.495Z",
+  "partes": [
+    {
+      "fecha": "2026-12-18",
+      "preset": "PET aloe vera 0,5 l",
+      "lote": "26121801",
+      "unidades": 98,
+      "turnos": {
+        "t1": 0,
+        "t2": 0,
+        "t3": 0
+      },
+      "nombreTurno": "",
+      "mermas": {
+        "p": 0,
+        "s": 0,
+        "t": 0
+      },
+      "horaInicio": "08:00",
+      "horaFin": "18:16",
+      "incidencias": 0,
+      "ts": "2026-12-18T17:18:46.292Z",
+      "v": "7.3"
+    }
+  ]
+}
