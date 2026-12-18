@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.3)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.4)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.3';
+  const VERSION = '7.4';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -993,7 +993,16 @@
         }));
       } catch (e) {}
     }
-    try { el.form && el.form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); } catch (e) {}
+  };
+
+  // Tras elegir, dejar el buscador cerrado para que Solved no se quede pensando
+  const cierraBuscador = async (input) => {
+    try { input.blur(); } catch (e) {}
+    await W(150);
+    if (overlayOpts().length) {
+      D.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await W(200);
+    }
   };
 
   const esperaOpciones = async (veces) => {
@@ -1016,18 +1025,22 @@
       for (const modo of ['rapido', 'lento']) {
         input.click();
         if (modo === 'rapido') setVal(input, q, true); else await tecleaLento(input, q);
-        let opts = await esperaOpciones(modo === 'rapido' ? 10 : 15);
+        let opts = await esperaOpciones(modo === 'rapido' ? 4 : 6);
         if (!opts.length) {
           // no ha buscado solo: se le da a Intro, que es como se hace a mano
           pulsaEnter(input);
-          opts = await esperaOpciones(20);
-          if (opts.length) addLog('info', `⌨️ ${c.cLbl}: el buscador solo sacó la lista después de pulsar Intro`);
+          opts = await esperaOpciones(18);
         }
         if (!opts.length) continue;
         salioAlgo = true;
         vistas = opts.slice(0, 5).map(o => cleanText(o).replace(/\s+/g, ' ').slice(0, 40));
         const m = pickOption(opts, val);
-        if (m) { m.click(); await W(350); return true; }
+        if (m) {
+          m.click();
+          await W(300);
+          await cierraBuscador(input);
+          return true;
+        }
         break;
       }
       if (!salioAlgo) break;
