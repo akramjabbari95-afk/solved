@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.7)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.8)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '6.7';
+  const VERSION = '6.8';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -2244,7 +2244,7 @@
             nextPool.push(localMap.get(meta.uid));
             continue;
           }
-          if (statusFn) statusFn(`Descargando foto (${slot.id} ${i + 1}/${remoteList.length})...`);
+          if (statusFn) statusFn(`Descargando foto (${sid} ${i + 1}/${remoteList.length})...`);
           const fObj = await ghGetFile(meta.path);
           if (fObj) {
             const bytes = fObj.bytes();
@@ -2261,7 +2261,7 @@
             downloadedPhotos++;
           }
         }
-        await savePool(slot.id, nextPool);
+        await savePool(sid, nextPool);
       }
     }
 
