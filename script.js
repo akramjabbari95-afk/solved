@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.2)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.3)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.2';
+  const VERSION = '7.3';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -40,7 +40,17 @@
   const attrText = b => ['aria-label', 'title', 'mattooltip', 'ng-reflect-message'].map(a => b.getAttribute(a) || '').join(' ').toLowerCase();
 
   // --- Sistema de Log y Diagnóstico en memoria ---
-  const diagLogs = [];
+  const LOG_KEY = 'sv003_log_v1';
+  let diagLogs = [];
+  try { const guardado = localStorage.getItem(LOG_KEY); if (guardado) diagLogs = JSON.parse(guardado) || []; } catch (e) { diagLogs = []; }
+  let logSaveT = null;
+  const guardaLog = () => {
+    if (logSaveT) return;
+    logSaveT = setTimeout(() => {
+      logSaveT = null;
+      try { localStorage.setItem(LOG_KEY, JSON.stringify(diagLogs.slice(-250))); } catch (e) {}
+    }, 1200);
+  };
   let recordFotosOk = [];
   let recordFotosKo = [];
   let lastDiagSnapshot = null;
@@ -52,6 +62,7 @@
     if (data !== null && data !== undefined) entry.data = data;
     diagLogs.push(entry);
     if (diagLogs.length > 500) diagLogs.shift();
+    guardaLog();
     if (logBoxEl && logBoxEl.isConnected) {
       logBoxEl.textContent = diagLogs.slice(-100).map(e => `[${e.t}] ${e.msg}`).join('\n');
       logBoxEl.scrollTop = logBoxEl.scrollHeight;
@@ -973,6 +984,24 @@
     }
   };
 
+  // Muchos buscadores de Solved no buscan hasta que se pulsa Intro
+  const pulsaEnter = (el) => {
+    for (const tipo of ['keydown', 'keypress', 'keyup']) {
+      try {
+        el.dispatchEvent(new KeyboardEvent(tipo, {
+          key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true
+        }));
+      } catch (e) {}
+    }
+    try { el.form && el.form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); } catch (e) {}
+  };
+
+  const esperaOpciones = async (veces) => {
+    let opts = [];
+    for (let t = 0; t < veces; t++) { await W(200); opts = overlayOpts(); if (opts.length) break; }
+    return opts;
+  };
+
   const selectAutocomplete = async (c, val) => {
     const input = c.autoInput;
     if (!input || !val) return true;
@@ -987,9 +1016,13 @@
       for (const modo of ['rapido', 'lento']) {
         input.click();
         if (modo === 'rapido') setVal(input, q, true); else await tecleaLento(input, q);
-        let opts = [];
-        const topes = modo === 'rapido' ? 12 : 20;
-        for (let t = 0; t < topes; t++) { await W(200); opts = overlayOpts(); if (opts.length) break; }
+        let opts = await esperaOpciones(modo === 'rapido' ? 10 : 15);
+        if (!opts.length) {
+          // no ha buscado solo: se le da a Intro, que es como se hace a mano
+          pulsaEnter(input);
+          opts = await esperaOpciones(20);
+          if (opts.length) addLog('info', `⌨️ ${c.cLbl}: el buscador solo sacó la lista después de pulsar Intro`);
+        }
         if (!opts.length) continue;
         salioAlgo = true;
         vistas = opts.slice(0, 5).map(o => cleanText(o).replace(/\s+/g, ' ').slice(0, 40));
@@ -3625,7 +3658,7 @@
         ),
         statusLog,
         logBoxEl,
-        ROW(BTN('Limpiar log', '#64748b', () => { diagLogs.length = 0; lastDiagSnapshot = null; render(); }, 'padding:5px 10px;font-size:11.5px'))
+        ROW(BTN('Limpiar log', '#64748b', () => { diagLogs.length = 0; try { localStorage.removeItem(LOG_KEY); } catch (e) {} lastDiagSnapshot = null; render(); }, 'padding:5px 10px;font-size:11.5px'))
       );
     }
   };
