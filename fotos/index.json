@@ -201,5 +201,31 @@
       "type": "image/jpeg",
       "path": "fotos/final_metal/1797345763722_rejuc.jpg"
     }
+  ],
+  "final_malla__botellas_pet": [
+    {
+      "uid": "1797614420198_9d08z",
+      "name": "55.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla__botellas_pet/1797614420198_9d08z.jpg"
+    },
+    {
+      "uid": "1797614420481_44pot",
+      "name": "49.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla__botellas_pet/1797614420481_44pot.jpg"
+    },
+    {
+      "uid": "1797614420773_y19zd",
+      "name": "25.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla__botellas_pet/1797614420773_y19zd.jpg"
+    },
+    {
+      "uid": "1797614421145_zi8ri",
+      "name": "26.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/final_malla__botellas_pet/1797614421145_zi8ri.jpg"
+    }
   ]
 }
