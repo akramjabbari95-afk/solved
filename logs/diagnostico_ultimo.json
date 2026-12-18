@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-18T13:13:53.122Z",
+  "generatedAt": "2026-12-18T13:14:03.035Z",
   "version": "6.6",
-  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/11",
+  "url": "https://app.trysolved.com/checklist/preview/z2NyxmRHR5PYAUo02EXy/section/12",
   "title": "Solved",
   "viewport": {
     "w": 600,
@@ -111,7 +111,7 @@
       "cLbl": "TEMPERATURA SALIDA PASTER (ºC) TT-0109",
       "key": "CONTROL DE ENVASADO :: TEMPERATURA SALIDA PASTER (ºC) TT-0109",
       "kind": "done",
-      "currentValue": "84",
+      "currentValue": "84,8",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -133,7 +133,7 @@
       "cLbl": "TEMPERATURA LLENADORA LIQUIDOS (ºC) (PCC1)",
       "key": "CONTROL DE ENVASADO :: TEMPERATURA LLENADORA LIQUIDOS (ºC) (PCC1)",
       "kind": "done",
-      "currentValue": "83",
+      "currentValue": "84,9",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -155,7 +155,7 @@
       "cLbl": "TEMPERATURA LLENADORA SOLIDOS (ºC)",
       "key": "CONTROL DE ENVASADO :: TEMPERATURA LLENADORA SOLIDOS (ºC)",
       "kind": "done",
-      "currentValue": "15,6",
+      "currentValue": "12,2",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -221,7 +221,7 @@
       "cLbl": "PRESION DE AGUA LAVADORA BOTELLAS (BAR) (PCC9)",
       "key": "CONTROL DE ENVASADO :: PRESION DE AGUA LAVADORA BOTELLAS (BAR) (PCC9)",
       "kind": "done",
-      "currentValue": "2,00",
+      "currentValue": "2,20",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -491,6 +491,16 @@
     },
     {
       "t": "14:13:44",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1413.json"
+    },
+    {
+      "t": "14:13:53",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 12 tarjetas visibles."
+    },
+    {
+      "t": "14:13:56",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1413.json"
     }
