@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v6.9)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.0)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '6.9';
+  const VERSION = '7.0';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -447,11 +447,21 @@
 
   const isDoneCollapsed = c => !!collapsedValue(c) || /check_circle|error_outline|cancel/.test(QA('mat-icon', c).map(e => e.textContent).join(' '));
 
-  // Al rellenar: solo despliega pendientes. Al grabar: despliega también las completadas cuyo valor no se lea bien colapsadas.
+  // Una tarjeta de foto se reconoce por su etiqueta o porque ya enseña la imagen subida,
+  // no solo por tener el botón de adjuntar a la vista (al grabar un parte hecho no lo tiene)
+  const RE_FOTO_LBL = /ADJUNTAR\s*(UNA\s*)?(IMAGEN|FOTO)|\bFOTO\b|\bFOTOGRAF/;
+  const pareceFotoTexto = (t) => RE_FOTO_LBL.test(U(t || ''));
+  const pareceFotoCardEl = (el) => { const h = Q('h3', el); return pareceFotoTexto(h ? h.textContent : ''); };
+  const imgHttpDe = (card) => card
+    ? [...card.querySelectorAll('img')].find(im => /^https?:/.test(String(im.currentSrc || im.src || ''))) || null
+    : null;
+
+  // Al rellenar: solo despliega pendientes. Al grabar: despliega también las completadas cuyo valor no se lea bien colapsadas,
+  // y SIEMPRE las de foto, porque plegadas no enseñan la imagen que hay que copiar.
   const expandAllCardsIfNeeded = async (forRecord = false) => {
     const allCollapsed = QA('solved-control-card-collapsed').filter(c => !inPanel(c));
     const toOpen = forRecord
-      ? allCollapsed.filter(c => !collapsedValue(c))
+      ? allCollapsed.filter(c => !collapsedValue(c) || pareceFotoCardEl(c))
       : allCollapsed.filter(c => !isDoneCollapsed(c));
     for (const c of toOpen) {
       if (stopFlag) break;
@@ -748,8 +758,18 @@
   };
 
   const capturarFotoDeTarjeta = async (c) => {
-    const img = [...c.card.querySelectorAll('img')]
-      .find(im => /^https?:/.test(String(im.currentSrc || im.src || '')));
+    let card = c.card;
+    let img = imgHttpDe(card);
+    if (!img && card && card.tagName.toLowerCase() === 'solved-control-card-collapsed') {
+      try { (Q('button', card) || card).click(); } catch (e) {}
+      await W(520);
+      // al desplegarse, Solved cambia la tarjeta por otra: hay que localizarla de nuevo por su etiqueta
+      const nueva = QA(CARD_SEL).filter(x => !inPanel(x)).find(x => {
+        const h = Q('h3', x);
+        return h && cleanLabelName(cleanText(h).replace(/\s+/g, ' ').trim()) === c.cLbl;
+      });
+      if (nueva) { card = nueva; img = imgHttpDe(card); }
+    }
     if (!img) return { ok: false, motivo: 'no se ve la imagen en la tarjeta' };
     const url = String(img.currentSrc || img.src);
     let blob;
@@ -1054,17 +1074,31 @@
     const posArr = [];
     recordFotosOk = [];
     recordFotosKo = [];
+    // Resumen de capturas que sobrevive al recorte del log: se reinicia solo si la última fue hace más de 10 min
+    const ahoraMs = Date.now();
+    if (!cfg.capturaUlt || ahoraMs - (cfg.capturaUlt.ms || 0) > 600000) {
+      cfg.capturaUlt = { ms: ahoraMs, at: new Date().toISOString(), ok: [], ko: [], vistas: 0 };
+    }
+    const regCap = cfg.capturaUlt;
+    regCap.ms = ahoraMs;
     for (const c of cards) {
       // Las fotos de envase y etiquetas se guardan en este preset; las de filtro siguen con su banco
-      if (c.kind === 'file' && !esFotoDeFiltro(c) && !isPegatinaInicio(c)) {
+      const esFoto = c.kind === 'file' || !!imgHttpDe(c.card) || pareceFotoTexto(c.label);
+      if (esFoto && !esFotoDeFiltro(c) && !isPegatinaInicio(c)) {
+        regCap.vistas = (regCap.vistas || 0) + 1;
         const cap = await capturarFotoDeTarjeta(c);
         if (cap.ok) {
           recordFotosOk.push(`${c.cLbl} (${cap.kb} KB)`);
+          regCap.ok.push(`[${c.sec}] ${c.cLbl} (${cap.kb} KB)`);
           addLog('ok', `📸 Foto guardada en el preset: [${c.sec}] ${c.cLbl} (${cap.kb} KB)`);
         } else {
           recordFotosKo.push(`${c.cLbl}: ${cap.motivo}`);
+          regCap.ko.push(`[${c.sec}] ${c.cLbl}: ${cap.motivo}`);
           addLog('warn', `⚠️ No se pudo guardar la foto de [${c.sec}] ${c.cLbl}: ${cap.motivo}`);
         }
+        if (regCap.ok.length > 40) regCap.ok = regCap.ok.slice(-40);
+        if (regCap.ko.length > 40) regCap.ko = regCap.ko.slice(-40);
+        saveCfg();
         posArr.push(null);
         continue;
       }
@@ -1950,6 +1984,8 @@
       envAutoNow: cfg.envAutoNow,
       limpiezaKeys: Object.keys((cfg.cierre && cfg.cierre.limpiezaMem) || {}).length,
       lastRun: lastRunInfo,
+      capturaUlt: cfg.capturaUlt || null,
+      fotosSeccionKeys: Object.keys(cfg.fotosSeccion || {}),
       repo: (() => {
         try { return { name: ghCfg.repo || '', branch: ghCfg.branch || '' }; } catch (x) { return null; }
       })(),
