@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-18T14:41:26.294Z",
+  "generatedAt": "2026-12-18T14:41:37.533Z",
   "version": "7.0",
-  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/4",
+  "url": "https://app.trysolved.com/checklist/preview/tgDX45ODnpRXQH0oKO8a/section/5",
   "title": "Solved",
   "viewport": {
     "w": 600,
     "h": 786
   },
   "activePreset": "PET aloe vera 0,5 l",
-  "sectionHeader": "ENVASE PRIMARIO (BOTELLA PET)",
+  "sectionHeader": "ENVASE PRIMARIO (TAPON)",
   "onIndexPage": false,
   "hasSaveBtn": true,
   "hasBackBtn": true,
@@ -18,10 +18,10 @@
     {
       "idx": 0,
       "tag": "solved-control-card-expanded",
-      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
-      "label": "ARTÍCULO ENVASE PRIMARIO (botella PET) *",
-      "cLbl": "ARTICULO ENVASE PRIMARIO (BOTELLA PET)",
-      "key": "ENVASE PRIMARIO (BOTELLA PET) :: ARTICULO ENVASE PRIMARIO (BOTELLA PET)",
+      "sec": "ENVASE PRIMARIO (TAPON)",
+      "label": "ARTÍCULO ENVASE PRIMARIO (tapones PET) *",
+      "cLbl": "ARTICULO ENVASE PRIMARIO (TAPONES PET)",
+      "key": "ENVASE PRIMARIO (TAPON) :: ARTICULO ENVASE PRIMARIO (TAPONES PET)",
       "kind": "auto",
       "currentValue": "",
       "chips": [],
@@ -47,12 +47,12 @@
     {
       "idx": 1,
       "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "sec": "ENVASE PRIMARIO (TAPON)",
       "label": "LOTE RVB *",
       "cLbl": "LOTE RVB",
-      "key": "ENVASE PRIMARIO (BOTELLA PET) :: LOTE RVB",
+      "key": "ENVASE PRIMARIO (TAPON) :: LOTE RVB",
       "kind": "done",
-      "currentValue": "26052502",
+      "currentValue": "26052901",
       "chips": [],
       "toggles": [],
       "radios": [],
@@ -68,18 +68,18 @@
     },
     {
       "idx": 2,
-      "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
-      "label": "LOTE PROV. (adjuntar imagen) *",
-      "cLbl": "LOTE PROV. (ADJUNTAR IMAGEN)",
-      "key": "ENVASE PRIMARIO (BOTELLA PET) :: LOTE PROV. (ADJUNTAR IMAGEN)",
-      "kind": "done",
-      "currentValue": "1797604747708_aea0c710-548e-4322-8bf3-8a7f0be41d25.a8d7a119-4fb9-42f4-9091-35dcf1e49ed8.photo-1797570857617.jpg",
+      "tag": "solved-control-card-expanded",
+      "sec": "ENVASE PRIMARIO (TAPON)",
+      "label": "LOTE PROV. (escanear código) *",
+      "cLbl": "LOTE PROV. (ESCANEAR CODIGO)",
+      "key": "ENVASE PRIMARIO (TAPON) :: LOTE PROV. (ESCANEAR CODIGO)",
+      "kind": "file",
+      "currentValue": "",
       "chips": [],
       "toggles": [],
       "radios": [],
-      "hasFileInput": false,
-      "photoSlotGuess": null,
+      "hasFileInput": true,
+      "photoSlotGuess": "primario",
       "imgs": [],
       "links": [],
       "bgImgs": [],
@@ -91,10 +91,10 @@
     {
       "idx": 3,
       "tag": "solved-control-card-collapsed",
-      "sec": "ENVASE PRIMARIO (BOTELLA PET)",
-      "label": "¿PALET COMPLETO? *",
-      "cLbl": "¿PALET COMPLETO?",
-      "key": "ENVASE PRIMARIO (BOTELLA PET) :: ¿PALET COMPLETO?",
+      "sec": "ENVASE PRIMARIO (TAPON)",
+      "label": "¿CAJA COMPLETA? *",
+      "cLbl": "¿CAJA COMPLETA?",
+      "key": "ENVASE PRIMARIO (TAPON) :: ¿CAJA COMPLETA?",
       "kind": "done",
       "currentValue": "SI",
       "chips": [],
@@ -271,16 +271,6 @@
     "branch": "main"
   },
   "recentLogs": [
-    {
-      "t": "15:25:11",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] TAMANO DEL FILTRO MALLA PRE-PASTER (MICRAS) (done) = \"200\""
-    },
-    {
-      "t": "15:25:11",
-      "level": "ok",
-      "msg": "⏺️ [CONTROLES] ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER (done) = \"OK\""
-    },
     {
       "t": "15:25:11",
       "level": "ok",
@@ -1018,6 +1008,16 @@
     },
     {
       "t": "15:41:19",
+      "level": "ok",
+      "msg": "☁️ Subido logs/diagnostico_2026-12-18_1541.json"
+    },
+    {
+      "t": "15:41:26",
+      "level": "ok",
+      "msg": "📸 Diagnóstico generado: 0 secciones en lista, 4 tarjetas visibles."
+    },
+    {
+      "t": "15:41:30",
       "level": "ok",
       "msg": "☁️ Subido logs/diagnostico_2026-12-18_1541.json"
     }
