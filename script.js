@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.14)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.15)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.14';
+  const VERSION = '7.15';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1506,9 +1506,31 @@
   // Corrige UN solo dato en todos los controles de envasado del parte, sin tocar nada más.
   // Reabre la tarjeta aunque ya esté contestada y vuelve a guardar la sección.
   const corrigeDatoEnEnvasados = async (que, valorTxt, statusFn) => {
-    const items = findSectionListItems(null, true);
+    let items = findSectionListItems(null, true);
+    // Si está dentro de una sección no ve la lista: se sale solo y lo vuelve a intentar
+    if (!items.length) {
+      if (statusFn) statusFn('Saliendo a la lista de secciones...');
+      addLog('info', '↩️ No estoy en la lista de secciones: salgo para poder recorrer los envasados');
+      for (let intento = 0; intento < 3 && !items.length && !stopFlag; intento++) {
+        const atras = QA('button, a').find(e => !inPanel(e) && vis(e) &&
+          /arrow_back|chevron_left/.test((e.textContent || '') + ' ' + (e.getAttribute('aria-label') || '')));
+        if (atras) atras.click(); else history.back();
+        for (let t = 0; t < 25 && !stopFlag; t++) {
+          await W(200);
+          items = findSectionListItems(null, true);
+          if (items.length) break;
+        }
+      }
+    }
     const envN = new Set(items.filter(x => ENV_SEC_RE.test(x.title)).map(x => String(x.num)));
     const dianas = items.filter(x => ENV_SEC_RE.test(x.title) || envN.has(String(x.num)));
+    if (!dianas.length) {
+      addLog('warn', `⚠️ No encontré controles de envasado en la lista (${items.length} secciones vistas)`);
+      return { hechas: 0, cambiados: 0, total: 0, fallos: [],
+        aviso: items.length
+          ? 'Vi la lista pero no hay ninguna sección de CONTROL DE ENVASADO en este parte.'
+          : 'No consigo ver la lista de secciones. Sal del control de envasado con la flecha ← hasta ver la lista de todas las secciones del parte y vuelve a darle.' };
+    }
     const fallos = [];
     let hechas = 0, cambiados = 0;
     addLog('info', `=== CORRIGIENDO "${que.nombre}" EN ${dianas.length} SECCIONES DE ENVASADO ===`);
@@ -3141,6 +3163,7 @@ Todo queda guardado en el preset "${cfg.activePreset}".` : '');
         const r = await corrigeDatoEnEnvasados(que, txt, t => { corrEstado.textContent = t; });
         corrEstado.textContent = `Corregidos ${r.cambiados} de ${r.total}.`;
         await render();
+        if (r.aviso) { alert('⚠️ ' + r.aviso); return; }
         alert(`🔧 ${que.nombre} corregido en ${r.cambiados} de ${r.total} controles de envasado.` +
           (r.fallos.length ? `\n\nNo pude en ${r.fallos.length}:\n- ${r.fallos.slice(0, 8).join('\n- ')}` : ''));
       }, 'width:100%;padding:9px;font-size:12px'));
