@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.12)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.13)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.12';
+  const VERSION = '7.13';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -23,6 +23,9 @@
   const W = ms => new Promise(r => setTimeout(r, ms));
   const TODAY = () => { const d = new Date(); return d.getFullYear() + '-' + Z(d.getMonth() + 1) + '-' + Z(d.getDate()); };
   const NOW_HHMM = () => { const d = new Date(); return Z(d.getHours()) + ':' + Z(d.getMinutes()); };
+  // Identifica el parte: la dirección lleva el código del registro y cambia solo la sección.
+  // Sirve para no arrastrar la cuenta de envases de un parte al siguiente del mismo día.
+  const parteId = () => String(location.pathname || '').replace(/\/section\/.*$/, '');
   const vis = el => !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
   const inPanel = el => {
     const bx = D.getElementById(UI_ID), pl = D.getElementById(PILL_ID);
@@ -3005,7 +3008,7 @@ Todo queda guardado en el preset "${cfg.activePreset}".` : '');
       const autoNowLbl = E('label', '', 'display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:#0f766e;cursor:pointer');
       autoNowLbl.append(autoNowChk, E('span', 'Hora fin = actual si es más tarde'));
 
-      const sessKey = () => `${cfg.date}|${cfg.activePreset}|${env.e1}|${env.e2}|${env.m}`;
+      const sessKey = () => `${parteId()}|${cfg.date}|${cfg.activePreset}|${env.e1}|${env.e2}|${env.m}`;
       const resetSessIfChanged = () => {
         if (cfg.envSession && cfg.envSession.key !== sessKey()) { cfg.envSession = null; sv(); }
       };
@@ -3222,7 +3225,8 @@ Todo queda guardado en el preset "${cfg.activePreset}".` : '');
 
         // Marca del último envase del día, independiente de la clave de sesión:
         // sobrevive a cambios de rango y a las sincronizaciones con GitHub
-        const lastMark = (cfg.envLast && cfg.envLast.date === cfg.date && cfg.envLast.preset === cfg.activePreset)
+        const lastMark = (cfg.envLast && cfg.envLast.date === cfg.date &&
+          cfg.envLast.preset === cfg.activePreset && cfg.envLast.parte === parteId())
           ? cfg.envLast : null;
 
         // Ambos modos ("Siguientes dos" y "Todo automático") respetan la sesión activa y evitan sobrescribir envases ya rellenos
@@ -3388,6 +3392,7 @@ Todo queda guardado en el preset "${cfg.activePreset}".` : '');
             cfg.envLast = {
               date: cfg.date,
               preset: cfg.activePreset,
+              parte: parteId(),
               ev: lastDoneEv,
               sec: secNorm,
               hhmm: fromSec(lastDoneSec)
