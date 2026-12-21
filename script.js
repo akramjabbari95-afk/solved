@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.15)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.16)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.15';
+  const VERSION = '7.16';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1512,10 +1512,9 @@
       if (statusFn) statusFn('Saliendo a la lista de secciones...');
       addLog('info', '↩️ No estoy en la lista de secciones: salgo para poder recorrer los envasados');
       for (let intento = 0; intento < 3 && !items.length && !stopFlag; intento++) {
-        const atras = QA('button, a').find(e => !inPanel(e) && vis(e) &&
-          /arrow_back|chevron_left/.test((e.textContent || '') + ' ' + (e.getAttribute('aria-label') || '')));
+        const atras = findBackBtn();
         if (atras) atras.click(); else history.back();
-        for (let t = 0; t < 25 && !stopFlag; t++) {
+        for (let t = 0; t < 28 && !stopFlag; t++) {
           await W(200);
           items = findSectionListItems(null, true);
           if (items.length) break;
@@ -1533,6 +1532,18 @@
     }
     const fallos = [];
     let hechas = 0, cambiados = 0;
+    const volverALista = async () => {
+      if (onIndexPage()) return;
+      for (let tryBack = 0; tryBack < 2 && !stopFlag && !onIndexPage(); tryBack++) {
+        const backBtn = findBackBtn();
+        if (backBtn) backBtn.click(); else history.back();
+        for (let t = 0; t < 28 && !stopFlag; t++) {
+          if (onIndexPage()) break;
+          await W(200);
+        }
+      }
+      await W(450);
+    };
     addLog('info', `=== CORRIGIENDO "${que.nombre}" EN ${dianas.length} SECCIONES DE ENVASADO ===`);
     for (let i = 0; i < dianas.length; i++) {
       if (stopFlag) break;
@@ -1547,15 +1558,22 @@
         if (cur) break;
         await W(200);
       }
-      if (!cur) { fallos.push(`${it.title}: no la encontré en la lista`); continue; }
+      if (!cur) { fallos.push(`${it.title}: no la encontré en la lista`); await volverALista(); continue; }
 
       cur.card.scrollIntoView({ block: 'center' });
       await W(200);
       cur.link.click();
       let abierta = false;
-      for (let t = 0; t < 45 && !stopFlag; t++) { if (anyCards()) { abierta = true; break; } await W(200); }
-      if (!abierta) { fallos.push(`${it.title}: no se abrió`); continue; }
-      await W(350);
+      for (let t = 0; t < 45 && !stopFlag; t++) {
+        if (anyCards() || (t > 6 && !onIndexPage())) { abierta = true; break; }
+        await W(200);
+      }
+      if (!abierta) { fallos.push(`${it.title}: no se abrió`); await volverALista(); continue; }
+      for (let t = 0; t < 50 && !stopFlag; t++) {
+        if (anyCards() || QA('button.chip, input:not([type="hidden"]), textarea').some(e => !inPanel(e) && vis(e))) break;
+        await W(200);
+      }
+      await W(500);
       await expandAllCardsIfNeeded(false);
 
       let diana = getCards().find(que.test);
@@ -1582,9 +1600,18 @@
         }
       }
       await waitIdle();
-      await saveSection();
+      if (!(await saveSection())) {
+        fallos.push(`${it.title}: no se encontró el botón Guardar`);
+        addLog('warn', `⚠️ ${tag}: no se encontró el botón Guardar`);
+      } else {
+        addLog('ok', `💾 Guardada ${tag}`);
+      }
       hechas++;
       await W(400);
+
+      // volver a la lista de secciones, o no podría entrar en el siguiente envasado
+      if (statusFn) statusFn(`${tag}: volviendo a Secciones...`);
+      await volverALista();
     }
     addLog(fallos.length ? 'warn' : 'ok',
       `=== FIN CORRECCIÓN: ${cambiados} cambiados en ${hechas} secciones, ${fallos.length} avisos ===`);
