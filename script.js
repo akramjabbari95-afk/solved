@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.13)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.14)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.13';
+  const VERSION = '7.14';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1501,6 +1501,72 @@
     saveCfg();
     addLog('ok', `🔢 Secuencia de envases aprendida del parte: ${det.texto} (antes estaba "${antes}")`);
     return det;
+  };
+
+  // Corrige UN solo dato en todos los controles de envasado del parte, sin tocar nada más.
+  // Reabre la tarjeta aunque ya esté contestada y vuelve a guardar la sección.
+  const corrigeDatoEnEnvasados = async (que, valorTxt, statusFn) => {
+    const items = findSectionListItems(null, true);
+    const envN = new Set(items.filter(x => ENV_SEC_RE.test(x.title)).map(x => String(x.num)));
+    const dianas = items.filter(x => ENV_SEC_RE.test(x.title) || envN.has(String(x.num)));
+    const fallos = [];
+    let hechas = 0, cambiados = 0;
+    addLog('info', `=== CORRIGIENDO "${que.nombre}" EN ${dianas.length} SECCIONES DE ENVASADO ===`);
+    for (let i = 0; i < dianas.length; i++) {
+      if (stopFlag) break;
+      const it = dianas[i];
+      const tag = `[${i + 1}/${dianas.length}] ${it.num}. ${it.title}`;
+      if (statusFn) statusFn(`Corrigiendo ${tag}...`);
+
+      let cur = null;
+      for (let t = 0; t < 30 && !stopFlag; t++) {
+        const l = findSectionListItems(null, true);
+        cur = l.find(x => x.num === it.num && x.title === it.title) || l.find(x => x.title === it.title);
+        if (cur) break;
+        await W(200);
+      }
+      if (!cur) { fallos.push(`${it.title}: no la encontré en la lista`); continue; }
+
+      cur.card.scrollIntoView({ block: 'center' });
+      await W(200);
+      cur.link.click();
+      let abierta = false;
+      for (let t = 0; t < 45 && !stopFlag; t++) { if (anyCards()) { abierta = true; break; } await W(200); }
+      if (!abierta) { fallos.push(`${it.title}: no se abrió`); continue; }
+      await W(350);
+      await expandAllCardsIfNeeded(false);
+
+      let diana = getCards().find(que.test);
+      if (diana && diana.kind === 'done') {
+        try { (Q('button', diana.card) || diana.card).click(); } catch (e) {}
+        await W(550);
+        diana = getCards().find(que.test);
+      }
+      if (!diana || !diana.textInputs[0]) {
+        fallos.push(`${it.title}: no encontré la casilla de ${que.nombre}`);
+        addLog('warn', `⚠️ ${tag}: no encontré la casilla de ${que.nombre}`);
+      } else {
+        const antes = String(diana.textInputs[0].value || '');
+        setNum(diana.textInputs[0], resolveRange(valorTxt, true, labelMin(diana.label)));
+        pulsaEnter(diana.textInputs[0]);
+        await W(250);
+        const ahora = String(diana.textInputs[0].value || '');
+        if (ahora && ahora !== antes) {
+          cambiados++;
+          addLog('ok', `🔧 ${tag}: ${que.nombre} ${antes || '(vacío)'} → ${ahora}`);
+        } else {
+          fallos.push(`${it.title}: no cambió (sigue en "${ahora}")`);
+          addLog('warn', `⚠️ ${tag}: ${que.nombre} no cambió, sigue en "${ahora}"`);
+        }
+      }
+      await waitIdle();
+      await saveSection();
+      hechas++;
+      await W(400);
+    }
+    addLog(fallos.length ? 'warn' : 'ok',
+      `=== FIN CORRECCIÓN: ${cambiados} cambiados en ${hechas} secciones, ${fallos.length} avisos ===`);
+    return { hechas, cambiados, fallos, total: dianas.length };
   };
 
   const runBatchSections = async (mode, statusFn) => {
@@ -3040,6 +3106,45 @@ Todo queda guardado en el preset "${cfg.activePreset}".` : '');
         pBox.append(ROW(E('span', pr.name + ':', 'font-size:12px;width:150px'), el));
       });
       body.append(FOLD('⚙️ Parámetros de envasado (valor ± margen)', 'env_params', pBox));
+
+      // Corregir un dato ya rellenado en todos los controles de envasado
+      const corrBox = E('div');
+      corrBox.append(E('div', 'Cambia UN dato en todos los controles de envasado que ya estén rellenados. No toca nada más.',
+        'font-size:11px;color:#475569;margin-bottom:6px'));
+      const corrSel = D.createElement('select');
+      corrSel.style.cssText = 'width:100%;padding:7px;font-size:12px;border:1px solid #cbd5e1;border-radius:6px;margin-bottom:5px';
+      const opciones = [{ id: '__peso', nombre: 'Peso del envase' }]
+        .concat(ENV_PARAMS.filter(pr => !pr.chip).map(pr => ({ id: pr.id, nombre: pr.name })));
+      for (const o of opciones) {
+        const op = D.createElement('option');
+        op.value = o.id;
+        op.textContent = o.nombre;
+        corrSel.append(op);
+      }
+      const corrVal = INP('text', '', 'Valor nuevo: 200 · 200±0.2 · 199.8-200.2');
+      corrVal.style.cssText += ';margin-bottom:5px';
+      const corrEstado = E('div', '', 'font-size:11.5px;font-weight:600;color:#0369a1;margin:4px 0;min-height:14px');
+      corrBox.append(corrSel, corrVal, corrEstado);
+      corrBox.append(BTN('🔧 Corregir ese dato en todos los envasados', '#b45309', async () => {
+        const elegido = opciones.find(o => o.id === corrSel.value);
+        const txt = String(corrVal.value || '').trim();
+        if (!txt) { alert('Escribe primero el valor nuevo.'); return; }
+        const que = elegido.id === '__peso'
+          ? { nombre: 'Peso del envase', test: c => c.kind !== 'file' && !paramFor(c) && isPesoLabel(U(c.label)) }
+          : { nombre: elegido.nombre, test: c => { const pr = paramFor(c); return !!pr && pr.id === elegido.id; } };
+        const ej = resolveRange(txt, true, null);
+        if (!confirm(`Voy a cambiar "${que.nombre}" en TODOS los controles de envasado de este parte.\n\n` +
+          `Valor nuevo: ${txt}` + (String(ej) !== txt ? ` (por ejemplo ${ej})` : '') + `\n\n` +
+          `No se toca ningún otro dato.\n\nAceptar = corregir\nCancelar = dejarlo como está`)) return;
+        stopFlag = false;
+        corrEstado.textContent = 'Corrigiendo...';
+        const r = await corrigeDatoEnEnvasados(que, txt, t => { corrEstado.textContent = t; });
+        corrEstado.textContent = `Corregidos ${r.cambiados} de ${r.total}.`;
+        await render();
+        alert(`🔧 ${que.nombre} corregido en ${r.cambiados} de ${r.total} controles de envasado.` +
+          (r.fallos.length ? `\n\nNo pude en ${r.fallos.length}:\n- ${r.fallos.slice(0, 8).join('\n- ')}` : ''));
+      }, 'width:100%;padding:9px;font-size:12px'));
+      body.append(FOLD('🔧 Corregir un dato ya puesto', 'env_corregir', corrBox));
 
       const cards = getCards();
       if (cards.length) {
