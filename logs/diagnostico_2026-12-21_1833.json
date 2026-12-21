@@ -1,0 +1,1092 @@
+{
+  "generatedAt": "2026-12-21T17:33:15.142Z",
+  "version": "7.11",
+  "url": "https://app.trysolved.com/checklist/preview/c04GfsmBiQw4D5N4fQv2/section/30",
+  "title": "Solved",
+  "viewport": {
+    "w": 600,
+    "h": 792
+  },
+  "activePreset": "ASEPT BAGUSAT. 220KG",
+  "sectionHeader": "CONTROL FINAL",
+  "onIndexPage": false,
+  "hasSaveBtn": true,
+  "hasBackBtn": true,
+  "sectionsIndex": [],
+  "cardsCount": 10,
+  "cards": [
+    {
+      "idx": 0,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL FINAL",
+      "label": "Hora fin",
+      "cLbl": "HORA FIN",
+      "key": "CONTROL FINAL :: HORA FIN",
+      "kind": "done",
+      "currentValue": "21/12/2026",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 1,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL FINAL",
+      "label": "Estado final del filtro",
+      "cLbl": "ESTADO FINAL DEL FILTRO",
+      "key": "CONTROL FINAL :: ESTADO FINAL DEL FILTRO",
+      "kind": "done",
+      "currentValue": "OK",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 2,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Estado final del filtro (adjuntar foto) *",
+      "cLbl": "ESTADO FINAL DEL FILTRO (ADJUNTAR FOTO)",
+      "key": "CONTROL FINAL :: ESTADO FINAL DEL FILTRO (ADJUNTAR FOTO)",
+      "kind": "file",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": true,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 3,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL FINAL",
+      "label": "Control de etiquetado final",
+      "cLbl": "CONTROL DE ETIQUETADO FINAL",
+      "key": "CONTROL FINAL :: CONTROL DE ETIQUETADO FINAL",
+      "kind": "done",
+      "currentValue": "OK",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 4,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL FINAL",
+      "label": "Control de etiquetado final (adjuntar imagen) *",
+      "cLbl": "CONTROL DE ETIQUETADO FINAL (ADJUNTAR IMAGEN)",
+      "key": "CONTROL FINAL :: CONTROL DE ETIQUETADO FINAL (ADJUNTAR IMAGEN)",
+      "kind": "file",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": true,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 5,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL FINAL",
+      "label": "Cantidad producto envasado (unidades) por turno",
+      "cLbl": "CANTIDAD PRODUCTO ENVASADO (UNIDADES) POR TURNO",
+      "key": "CONTROL FINAL :: CANTIDAD PRODUCTO ENVASADO (UNIDADES) POR TURNO",
+      "kind": "done",
+      "currentValue": "100",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 6,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL FINAL",
+      "label": "Mermas material auxiliar - Envase primario (unidades)",
+      "cLbl": "MERMAS MATERIAL AUXILIAR - ENVASE PRIMARIO (UNIDADES)",
+      "key": "CONTROL FINAL :: MERMAS MATERIAL AUXILIAR - ENVASE PRIMARIO (UNIDADES)",
+      "kind": "done",
+      "currentValue": "2",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 7,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL FINAL",
+      "label": "Mermas material auxiliar - Envase secundario (unidades)",
+      "cLbl": "MERMAS MATERIAL AUXILIAR - ENVASE SECUNDARIO (UNIDADES)",
+      "key": "CONTROL FINAL :: MERMAS MATERIAL AUXILIAR - ENVASE SECUNDARIO (UNIDADES)",
+      "kind": "done",
+      "currentValue": "0",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 8,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL FINAL",
+      "label": "Mermas material auxiliar - Envase terciario (unidades)",
+      "cLbl": "MERMAS MATERIAL AUXILIAR - ENVASE TERCIARIO (UNIDADES)",
+      "key": "CONTROL FINAL :: MERMAS MATERIAL AUXILIAR - ENVASE TERCIARIO (UNIDADES)",
+      "kind": "done",
+      "currentValue": "0",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 9,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL FINAL",
+      "label": "Operario",
+      "cLbl": "OPERARIO",
+      "key": "CONTROL FINAL :: OPERARIO",
+      "kind": "done",
+      "currentValue": "286 JABBARI EL AZMI AKRAM",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    }
+  ],
+  "presets": {
+    "active": "ASEPT BAGUSAT. 220KG",
+    "counts": {
+      "Cajas BIB": 0,
+      "bicabezal aseptico mosto blanco": 0,
+      "mosto blanco": 0,
+      "bicabezal mosto 280kg": 42,
+      "ASEPT BAGUSAT. 220KG": 42,
+      "PET aloe vera 0,5 l": 40
+    },
+    "activeKeys": 42,
+    "activeSample": {
+      "ACCESORIOS :: ARO": "SI",
+      "ACCESORIOS :: PRECINTO": "NUMERADO",
+      "ACCESORIOS :: TAPA": "METÁLICA",
+      "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...)": "OK",
+      "CONTROL DE INICIO :: CONTROL DE ETIQUETADO INICIAL": "OK",
+      "CONTROL DE INICIO :: CONTROL DE MATERIAL DE ENVASADO": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO MALLA": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO METALICO": "OK",
+      "CONTROL DE INICIO :: LIMPIEZA DE EQUIPOS/UTENSILIOS": "OK",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO MALLA (MICRAS)": "400",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO METALICO PASTER 2 (MICRAS)": "0,5",
+      "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION CABEZAL DE LLENADO": "95",
+      "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION PASTER 2": "85",
+      "CONTROL DE INICIO :: TEST DE RECIRCULACION CABEZAL DE LLENADO": "OK",
+      "CONTROL DE INICIO :: TEST DE RECIRCULACION DEL PASTER 2": "OK",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA CALIENTE (212905)": "2,5",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA DE ENFRIAMIENTO (212908)": "3,8",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA GLICOLADA (212903)": "2,8",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION ENTRADA PRODUCTO (212904-PT-01)": "1,6",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION SALIDA PRODUCTO PASTEURIZADO (212902)": "1,7",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MANOMETROS (5)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MIRILLAS CABEZAL A (2)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MIRILLAS CABEZAL B (2)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: PANTALLAS (2)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: TABLET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: TERMOMETRO (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: CAUDALIMETRO (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: MANOMETRO HOMOGENEIZADOR (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: MANOMETROS PASTEURIZADOR (9)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: MIRILLAS (5)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: TERMOMETROS (2)": "OK",
+      "DATOS GENERALES :: ALERGENO": "No",
+      "DATOS GENERALES :: Nº DEP. ORIGEN": "DEP 2 SM2",
+      "DATOS GENERALES :: PESO BRUTO (INCLUYE TARA DE ENVASE)": "233",
+      "DATOS GENERALES :: PESO NETO": "220",
+      "DATOS GENERALES :: PRODUCTO": "01301002404704B ZUMO LIMON ECOLOGICO <2% PULPA ASEPT. BD CONICO NT 220KG 4 UDS MR 114X114X14",
+      "ENVASE PRIMARIO :: ARTICULO ENVASE PRIMARIO": "BOL0002 BOLSA ASEPTICA 55 Gg",
+      "ENVASE PRIMARIO :: LOTE RVB": "26111901",
+      "ENVASE SECUNDARIO :: ARTICULO ENVASE SECUNDARIO": "BOL0004 BOLSA VERDE 200 Gg 97x175",
+      "ENVASE SECUNDARIO :: LOTE RVB": "26101901"
+    }
+  },
+  "envSession": null,
+  "envLast": {
+    "date": "2026-12-21",
+    "preset": "ASEPT BAGUSAT. 220KG",
+    "ev": 92,
+    "sec": 63105,
+    "hhmm": "17:31"
+  },
+  "envConfig": {
+    "base": "bidones",
+    "t1": "15:45",
+    "t2": "17:39",
+    "e1": "51",
+    "e2": "92",
+    "m": "bi",
+    "peso": "220.2±0.1",
+    "p": {
+      "pesoVer": "OK",
+      "caudal": "8500",
+      "tt02": "90±0.8",
+      "tt06": "17±1.2",
+      "tcab": "100.4±0.3",
+      "pt0101": "",
+      "pulsos": "",
+      "cabezal": "ALT"
+    },
+    "f": {}
+  },
+  "envJumpMin": 15,
+  "envAutoNow": true,
+  "limpiezaKeys": 0,
+  "lastRun": {
+    "kind": "cierre-limp",
+    "at": "2026-12-21T17:32:58.385Z",
+    "failsCount": 0,
+    "fails": [],
+    "info": {
+      "secciones": 2,
+      "parado": false
+    }
+  },
+  "capturaUlt": null,
+  "fotosSeccionKeys": [],
+  "repo": {
+    "name": "akramjabbari95-afk/solved",
+    "branch": "main"
+  },
+  "recentLogs": [
+    {
+      "t": "21:25:16",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO (done) = \"OK\""
+    },
+    {
+      "t": "21:25:16",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO (ADJUNTAR FOTO) (77 KB)"
+    },
+    {
+      "t": "21:25:16",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] CONTROL DE MATERIAL DE ENVASADO (done) = \"OK\""
+    },
+    {
+      "t": "21:25:16",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] LIMPIEZA DE EQUIPOS/UTENSILIOS (done) = \"OK\""
+    },
+    {
+      "t": "21:25:16",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] CONTROL DE ETIQUETADO INICIAL (done) = \"OK\""
+    },
+    {
+      "t": "21:25:16",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...) (done) = \"OK\""
+    },
+    {
+      "t": "21:25:16",
+      "level": "ok",
+      "msg": "✅ [22/26] 9. CONTROL DE INICIO: 6 datos grabados"
+    },
+    {
+      "t": "21:25:17",
+      "level": "info",
+      "msg": "➡️ Entrando en [23/26] 10. CONTROL DE ENVASADO nº1"
+    },
+    {
+      "t": "21:25:18",
+      "level": "info",
+      "msg": "🧪 [23/26] 10. CONTROL DE ENVASADO nº1: envase nº 1, 5 datos de envasado leídos"
+    },
+    {
+      "t": "21:25:18",
+      "level": "ok",
+      "msg": "✅ [23/26] 10. CONTROL DE ENVASADO nº1: 5 datos grabados"
+    },
+    {
+      "t": "21:25:19",
+      "level": "info",
+      "msg": "➡️ Entrando en [24/26] 11. CONTROL DE ENVASADO nº2"
+    },
+    {
+      "t": "21:25:20",
+      "level": "info",
+      "msg": "🧪 [24/26] 11. CONTROL DE ENVASADO nº2: envase nº 2, 5 datos de envasado leídos"
+    },
+    {
+      "t": "21:25:20",
+      "level": "ok",
+      "msg": "✅ [24/26] 11. CONTROL DE ENVASADO nº2: 0 datos grabados"
+    },
+    {
+      "t": "21:25:21",
+      "level": "info",
+      "msg": "➡️ Entrando en [25/26] 12. CONTROL DE ENVASADO nº3"
+    },
+    {
+      "t": "21:25:22",
+      "level": "info",
+      "msg": "🧪 [25/26] 12. CONTROL DE ENVASADO nº3: envase nº 3, 5 datos de envasado leídos"
+    },
+    {
+      "t": "21:25:22",
+      "level": "ok",
+      "msg": "✅ [25/26] 12. CONTROL DE ENVASADO nº3: 0 datos grabados"
+    },
+    {
+      "t": "21:25:23",
+      "level": "info",
+      "msg": "➡️ Entrando en [26/26] 13. CONTROL DE ENVASADO nº4"
+    },
+    {
+      "t": "21:25:24",
+      "level": "info",
+      "msg": "🧪 [26/26] 13. CONTROL DE ENVASADO nº4: envase nº 4, 5 datos de envasado leídos"
+    },
+    {
+      "t": "21:25:24",
+      "level": "ok",
+      "msg": "✅ [26/26] 13. CONTROL DE ENVASADO nº4: 0 datos grabados"
+    },
+    {
+      "t": "21:25:25",
+      "level": "ok",
+      "msg": "🔢 Secuencia de envases aprendida del parte: seguidos, de 1 en 1 (1, 2, 3, 4…) (antes estaba \"bi\")"
+    },
+    {
+      "t": "21:25:25",
+      "level": "ok",
+      "msg": "🧪 Parámetros de envasado grabados de 4 envasados del parte"
+    },
+    {
+      "t": "21:25:25",
+      "level": "ok",
+      "msg": "=== FIN AUTO: 26/26 secciones, 89 ops, 0 avisos ==="
+    },
+    {
+      "t": "21:26:09",
+      "level": "info",
+      "msg": "=== INICIO RELLENADO AUTO 100% (21 secciones) ==="
+    },
+    {
+      "t": "21:26:09",
+      "level": "info",
+      "msg": "➡️ Entrando en [1/21] 1. DATOS GENERALES"
+    },
+    {
+      "t": "21:26:10",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] Nº DEP. ORIGEN = \"OTROS\""
+    },
+    {
+      "t": "21:26:13",
+      "level": "ok",
+      "msg": "💾 Guardada [1/21] 1. DATOS GENERALES"
+    },
+    {
+      "t": "21:26:13",
+      "level": "info",
+      "msg": "➡️ Entrando en [2/21] 2. CONTROL DE PRESIONES Paster 2 (tubular)"
+    },
+    {
+      "t": "21:26:17",
+      "level": "ok",
+      "msg": "💾 Guardada [2/21] 2. CONTROL DE PRESIONES Paster 2 (tubular)"
+    },
+    {
+      "t": "21:26:17",
+      "level": "info",
+      "msg": "➡️ Entrando en [3/21] 3. CONTROL DE PRESIONES Paster 5 (pulpa)"
+    },
+    {
+      "t": "21:26:21",
+      "level": "ok",
+      "msg": "💾 Guardada [3/21] 3. CONTROL DE PRESIONES Paster 5 (pulpa)"
+    },
+    {
+      "t": "21:26:21",
+      "level": "info",
+      "msg": "➡️ Entrando en [4/21] 3. Controles"
+    },
+    {
+      "t": "21:26:24",
+      "level": "ok",
+      "msg": "📷 Foto del preset subida en [CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN)"
+    },
+    {
+      "t": "21:26:27",
+      "level": "ok",
+      "msg": "💾 Guardada [4/21] 3. Controles"
+    },
+    {
+      "t": "21:26:27",
+      "level": "info",
+      "msg": "➡️ Entrando en [5/21] 3. Controles"
+    },
+    {
+      "t": "21:26:31",
+      "level": "ok",
+      "msg": "💾 Guardada [5/21] 3. Controles"
+    },
+    {
+      "t": "21:26:31",
+      "level": "info",
+      "msg": "➡️ Entrando en [6/21] 3. Controles"
+    },
+    {
+      "t": "21:26:35",
+      "level": "ok",
+      "msg": "💾 Guardada [6/21] 3. Controles"
+    },
+    {
+      "t": "21:26:35",
+      "level": "info",
+      "msg": "➡️ Entrando en [7/21] 3. Controles"
+    },
+    {
+      "t": "21:26:39",
+      "level": "ok",
+      "msg": "💾 Guardada [7/21] 3. Controles"
+    },
+    {
+      "t": "21:26:39",
+      "level": "info",
+      "msg": "➡️ Entrando en [8/21] 3. Controles"
+    },
+    {
+      "t": "21:26:43",
+      "level": "ok",
+      "msg": "💾 Guardada [8/21] 3. Controles"
+    },
+    {
+      "t": "21:26:43",
+      "level": "info",
+      "msg": "➡️ Entrando en [9/21] 4. CONTROL INTEGRIDAD PANELES"
+    },
+    {
+      "t": "21:26:47",
+      "level": "ok",
+      "msg": "💾 Guardada [9/21] 4. CONTROL INTEGRIDAD PANELES"
+    },
+    {
+      "t": "21:26:48",
+      "level": "info",
+      "msg": "➡️ Entrando en [10/21] 4. Controles"
+    },
+    {
+      "t": "21:26:51",
+      "level": "ok",
+      "msg": "💾 Guardada [10/21] 4. Controles"
+    },
+    {
+      "t": "21:26:52",
+      "level": "info",
+      "msg": "➡️ Entrando en [11/21] 5. ENVASE PRIMARIO"
+    },
+    {
+      "t": "21:26:55",
+      "level": "ok",
+      "msg": "💾 Guardada [11/21] 5. ENVASE PRIMARIO"
+    },
+    {
+      "t": "21:26:56",
+      "level": "info",
+      "msg": "➡️ Entrando en [12/21] 5. Controles"
+    },
+    {
+      "t": "21:26:57",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] ZONA: Zona"
+    },
+    {
+      "t": "21:26:59",
+      "level": "ok",
+      "msg": "💾 Guardada [12/21] 5. Controles"
+    },
+    {
+      "t": "21:27:00",
+      "level": "info",
+      "msg": "➡️ Entrando en [13/21] 6. Controles"
+    },
+    {
+      "t": "21:27:03",
+      "level": "ok",
+      "msg": "💾 Guardada [13/21] 6. Controles"
+    },
+    {
+      "t": "21:27:04",
+      "level": "info",
+      "msg": "➡️ Entrando en [14/21] 6. Controles"
+    },
+    {
+      "t": "21:27:07",
+      "level": "ok",
+      "msg": "💾 Guardada [14/21] 6. Controles"
+    },
+    {
+      "t": "21:27:08",
+      "level": "info",
+      "msg": "➡️ Entrando en [15/21] 6. ENVASE SECUNDARIO"
+    },
+    {
+      "t": "21:27:10",
+      "level": "ok",
+      "msg": "📷 Foto del preset subida en [ENVASE SECUNDARIO] LOTE PROV (ADJUNTAR IMAGEN)"
+    },
+    {
+      "t": "21:27:12",
+      "level": "ok",
+      "msg": "💾 Guardada [15/21] 6. ENVASE SECUNDARIO"
+    },
+    {
+      "t": "21:27:13",
+      "level": "info",
+      "msg": "➡️ Entrando en [16/21] 7. Controles"
+    },
+    {
+      "t": "21:27:16",
+      "level": "ok",
+      "msg": "💾 Guardada [16/21] 7. Controles"
+    },
+    {
+      "t": "21:27:17",
+      "level": "info",
+      "msg": "➡️ Entrando en [17/21] 7. ENVASE TERCIARIO"
+    },
+    {
+      "t": "21:27:19",
+      "level": "ok",
+      "msg": "📷 Foto del preset subida en [ENVASE TERCIARIO] LOTE PROVEEDOR (ADJUNTAR IMAGEN)"
+    },
+    {
+      "t": "21:27:21",
+      "level": "ok",
+      "msg": "💾 Guardada [17/21] 7. ENVASE TERCIARIO"
+    },
+    {
+      "t": "21:27:22",
+      "level": "info",
+      "msg": "➡️ Entrando en [18/21] 8. ACCESORIOS"
+    },
+    {
+      "t": "21:27:25",
+      "level": "ok",
+      "msg": "💾 Guardada [18/21] 8. ACCESORIOS"
+    },
+    {
+      "t": "21:27:26",
+      "level": "info",
+      "msg": "➡️ Entrando en [19/21] 8. Controles"
+    },
+    {
+      "t": "21:27:27",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] PESO VERIFICADO = \"OK\""
+    },
+    {
+      "t": "21:27:29",
+      "level": "ok",
+      "msg": "💾 Guardada [19/21] 8. Controles"
+    },
+    {
+      "t": "21:27:30",
+      "level": "info",
+      "msg": "➡️ Entrando en [20/21] 9. CONTROL DE INICIO"
+    },
+    {
+      "t": "21:27:32",
+      "level": "ok",
+      "msg": "📷 Foto del preset subida en [CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO (ADJUNTAR FOTO)"
+    },
+    {
+      "t": "21:27:34",
+      "level": "ok",
+      "msg": "💾 Guardada [20/21] 9. CONTROL DE INICIO"
+    },
+    {
+      "t": "21:27:35",
+      "level": "info",
+      "msg": "➡️ Entrando en [21/21] 11. Controles"
+    },
+    {
+      "t": "21:27:36",
+      "level": "warn",
+      "msg": "⚠️ Sin dato para [CONTROLES] ZONAS (chip)"
+    },
+    {
+      "t": "21:27:38",
+      "level": "ok",
+      "msg": "💾 Guardada [21/21] 11. Controles"
+    },
+    {
+      "t": "21:27:39",
+      "level": "warn",
+      "msg": "=== FIN AUTO: 21/21 secciones, 21 ops, 2 avisos ==="
+    },
+    {
+      "t": "21:30:40",
+      "level": "warn",
+      "msg": "⚠️ Envasado cancelado: no se pudo determinar por dónde iba la tirada"
+    },
+    {
+      "t": "21:30:56",
+      "level": "err",
+      "msg": "❌ No se pudo abrir envase 11: no se encontró el botón \"Añadir sección\""
+    },
+    {
+      "t": "21:31:00",
+      "level": "ok",
+      "msg": "📊 Parte registrado en el histórico (2026-12-18 · ABIERTO concentrado de limón 250)"
+    },
+    {
+      "t": "21:31:21",
+      "level": "ok",
+      "msg": "💾 Envase #11 guardado"
+    },
+    {
+      "t": "21:31:31",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 12"
+    },
+    {
+      "t": "21:31:32",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº2\""
+    },
+    {
+      "t": "21:31:40",
+      "level": "ok",
+      "msg": "💾 Envase #12 guardado"
+    },
+    {
+      "t": "21:31:50",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 13"
+    },
+    {
+      "t": "21:31:51",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº3\""
+    },
+    {
+      "t": "21:31:59",
+      "level": "ok",
+      "msg": "💾 Envase #13 guardado"
+    },
+    {
+      "t": "21:32:09",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 14"
+    },
+    {
+      "t": "21:32:10",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº4\""
+    },
+    {
+      "t": "21:32:19",
+      "level": "ok",
+      "msg": "💾 Envase #14 guardado"
+    },
+    {
+      "t": "21:32:30",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 15"
+    },
+    {
+      "t": "21:32:30",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº5\""
+    },
+    {
+      "t": "21:32:39",
+      "level": "ok",
+      "msg": "💾 Envase #15 guardado"
+    },
+    {
+      "t": "21:32:49",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 16"
+    },
+    {
+      "t": "21:32:50",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº6\""
+    },
+    {
+      "t": "21:32:58",
+      "level": "ok",
+      "msg": "💾 Envase #16 guardado"
+    },
+    {
+      "t": "21:33:08",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 17"
+    },
+    {
+      "t": "21:33:09",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº7\""
+    },
+    {
+      "t": "21:33:35",
+      "level": "warn",
+      "msg": "🔎 OPERARIO: busqué \"286\" y no salió ninguna lista · overlay=sí opciones=0 listbox=0 ventana=1 enTarjeta=0[]"
+    },
+    {
+      "t": "21:33:38",
+      "level": "ok",
+      "msg": "💾 Envase #17 guardado"
+    },
+    {
+      "t": "21:33:44",
+      "level": "ok",
+      "msg": "📊 Parte registrado en el histórico (2026-12-18 · ABIERTO concentrado de limón 250)"
+    },
+    {
+      "t": "21:38:01",
+      "level": "ok",
+      "msg": "📊 Parte registrado en el histórico (2026-12-18 · ABIERTO concentrado de limón 250)"
+    },
+    {
+      "t": "17:28:02",
+      "level": "ok",
+      "msg": "Auto Solved Genérico v7.11 cargado en /checklist/preview/c04GfsmBiQw4D5N4fQv2"
+    },
+    {
+      "t": "17:28:07",
+      "level": "info",
+      "msg": "ℹ️ Sincronización: se conservó por dónde ibas en la tirada"
+    },
+    {
+      "t": "17:29:53",
+      "level": "ok",
+      "msg": "💾 Envase #21 guardado"
+    },
+    {
+      "t": "17:29:58",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 22"
+    },
+    {
+      "t": "17:29:59",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº5\""
+    },
+    {
+      "t": "17:30:08",
+      "level": "ok",
+      "msg": "💾 Envase #22 guardado"
+    },
+    {
+      "t": "17:30:13",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 31"
+    },
+    {
+      "t": "17:30:14",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº6\""
+    },
+    {
+      "t": "17:30:22",
+      "level": "ok",
+      "msg": "💾 Envase #31 guardado"
+    },
+    {
+      "t": "17:30:27",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 32"
+    },
+    {
+      "t": "17:30:28",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº7\""
+    },
+    {
+      "t": "17:30:36",
+      "level": "ok",
+      "msg": "💾 Envase #32 guardado"
+    },
+    {
+      "t": "17:30:41",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 41"
+    },
+    {
+      "t": "17:30:42",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº8\""
+    },
+    {
+      "t": "17:30:50",
+      "level": "ok",
+      "msg": "💾 Envase #41 guardado"
+    },
+    {
+      "t": "17:31:24",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 42"
+    },
+    {
+      "t": "17:31:30",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº9\""
+    },
+    {
+      "t": "17:32:01",
+      "level": "ok",
+      "msg": "💾 Envase #42 guardado"
+    },
+    {
+      "t": "17:32:01",
+      "level": "ok",
+      "msg": "📊 Parte registrado en el histórico (2026-12-21 · ASEPT BAGUSAT. 220KG)"
+    },
+    {
+      "t": "17:32:36",
+      "level": "ok",
+      "msg": "Auto Solved Genérico v7.11 cargado en /checklist/preview/c04GfsmBiQw4D5N4fQv2"
+    },
+    {
+      "t": "17:33:28",
+      "level": "ok",
+      "msg": "💾 Envase #51 guardado"
+    },
+    {
+      "t": "17:33:33",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 52"
+    },
+    {
+      "t": "17:33:34",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº11\""
+    },
+    {
+      "t": "17:33:42",
+      "level": "ok",
+      "msg": "💾 Envase #52 guardado"
+    },
+    {
+      "t": "17:33:48",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 61"
+    },
+    {
+      "t": "17:33:48",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº12\""
+    },
+    {
+      "t": "17:33:57",
+      "level": "ok",
+      "msg": "💾 Envase #61 guardado"
+    },
+    {
+      "t": "17:34:02",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 62"
+    },
+    {
+      "t": "17:34:03",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº13\""
+    },
+    {
+      "t": "17:34:11",
+      "level": "ok",
+      "msg": "💾 Envase #62 guardado"
+    },
+    {
+      "t": "17:34:16",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 71"
+    },
+    {
+      "t": "17:34:17",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº14\""
+    },
+    {
+      "t": "17:34:25",
+      "level": "ok",
+      "msg": "💾 Envase #71 guardado"
+    },
+    {
+      "t": "17:34:30",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 72"
+    },
+    {
+      "t": "17:34:31",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº15\""
+    },
+    {
+      "t": "17:34:40",
+      "level": "ok",
+      "msg": "💾 Envase #72 guardado"
+    },
+    {
+      "t": "17:34:45",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 81"
+    },
+    {
+      "t": "17:34:48",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº16\""
+    },
+    {
+      "t": "17:39:09",
+      "level": "warn",
+      "msg": "🔎 OPERARIO: busqué \"286\" y no salió ninguna lista · overlay=sí opciones=0 listbox=0 ventana=1 enTarjeta=0[]"
+    },
+    {
+      "t": "17:39:11",
+      "level": "ok",
+      "msg": "💾 Envase #81 guardado"
+    },
+    {
+      "t": "17:39:16",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 82"
+    },
+    {
+      "t": "17:39:17",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº17\""
+    },
+    {
+      "t": "17:39:26",
+      "level": "ok",
+      "msg": "💾 Envase #82 guardado"
+    },
+    {
+      "t": "17:39:31",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 91"
+    },
+    {
+      "t": "17:39:32",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº18\""
+    },
+    {
+      "t": "17:39:40",
+      "level": "ok",
+      "msg": "💾 Envase #91 guardado"
+    },
+    {
+      "t": "17:39:45",
+      "level": "info",
+      "msg": "↩️ Solved volvió a la lista de Secciones; reentrando para abrir envase 92"
+    },
+    {
+      "t": "17:39:46",
+      "level": "ok",
+      "msg": "↩️ Reentrado en \"CONTROL DE ENVASADO nº19\""
+    },
+    {
+      "t": "17:39:55",
+      "level": "ok",
+      "msg": "💾 Envase #92 guardado"
+    },
+    {
+      "t": "17:39:55",
+      "level": "ok",
+      "msg": "📊 Parte registrado en el histórico (2026-12-21 · ASEPT BAGUSAT. 220KG)"
+    },
+    {
+      "t": "18:32:36",
+      "level": "ok",
+      "msg": "📊 Parte registrado en el histórico (2026-12-21 · ASEPT BAGUSAT. 220KG)"
+    }
+  ]
+}
