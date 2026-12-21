@@ -1,0 +1,1186 @@
+{
+  "generatedAt": "2026-12-21T20:29:18.541Z",
+  "version": "7.11",
+  "url": "https://app.trysolved.com/checklist/preview/XODJ854AP1eutWlgGvwV/section/9",
+  "title": "Solved",
+  "viewport": {
+    "w": 600,
+    "h": 792
+  },
+  "activePreset": "bicabezal mosto 280kg",
+  "sectionHeader": "CONTROL DE ENVASADO",
+  "onIndexPage": false,
+  "hasSaveBtn": true,
+  "hasBackBtn": true,
+  "sectionsIndex": [],
+  "cardsCount": 10,
+  "cards": [
+    {
+      "idx": 0,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "NÚMERO DE ENVASE",
+      "cLbl": "NUMERO DE ENVASE",
+      "key": "CONTROL DE ENVASADO :: NUMERO DE ENVASE",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 1,
+      "tag": "solved-control-card-collapsed",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "HORA",
+      "cLbl": "HORA",
+      "key": "CONTROL DE ENVASADO :: HORA",
+      "kind": "done",
+      "currentValue": "21/12/2026",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 2,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "CAUDAL PASTER 2 (L/h) (FT-01)",
+      "cLbl": "CAUDAL PASTER 2 (L/H) (FT-01)",
+      "key": "CONTROL DE ENVASADO :: CAUDAL PASTER 2 (L/H) (FT-01)",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 3,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "TEMPERATURA PASTEURIZACIÓN (ºC) (PCC) TT-02",
+      "cLbl": "TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02",
+      "key": "CONTROL DE ENVASADO :: TEMPERATURA PASTEURIZACION (ºC) (PCC) TT-02",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 4,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "TEMPERATURA ENFRIAMIENTO (ºC) TT-06",
+      "cLbl": "TEMPERATURA ENFRIAMIENTO (ºC) TT-06",
+      "key": "CONTROL DE ENVASADO :: TEMPERATURA ENFRIAMIENTO (ºC) TT-06",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 5,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC)",
+      "cLbl": "Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC)",
+      "key": "CONTROL DE ENVASADO :: Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC)",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 6,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "CABEZAL",
+      "cLbl": "CABEZAL",
+      "key": "CONTROL DE ENVASADO :: CABEZAL",
+      "kind": "chip",
+      "currentValue": "",
+      "chips": [
+        "CABEZAL B",
+        "CABEZAL A"
+      ],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 7,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "COMPROBACIÓN DE PESO (KG)",
+      "cLbl": "COMPROBACION DE PESO (KG)",
+      "key": "CONTROL DE ENVASADO :: COMPROBACION DE PESO (KG)",
+      "kind": "text",
+      "currentValue": "",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Introducir número",
+          "value": ""
+        }
+      ],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 8,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "PESO VERIFICADO",
+      "cLbl": "PESO VERIFICADO",
+      "key": "CONTROL DE ENVASADO :: PESO VERIFICADO",
+      "kind": "chip",
+      "currentValue": "",
+      "chips": [
+        "NO OK",
+        "OK"
+      ],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [],
+      "hasAuto": false,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    },
+    {
+      "idx": 9,
+      "tag": "solved-control-card-expanded",
+      "sec": "CONTROL DE ENVASADO",
+      "label": "OPERARIO",
+      "cLbl": "OPERARIO",
+      "key": "CONTROL DE ENVASADO :: OPERARIO",
+      "kind": "auto",
+      "currentValue": "10",
+      "chips": [],
+      "toggles": [],
+      "radios": [],
+      "hasFileInput": false,
+      "photoSlotGuess": null,
+      "imgs": [],
+      "links": [],
+      "bgImgs": [],
+      "textInputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "placeholder": "Buscar...",
+          "value": ""
+        }
+      ],
+      "hasAuto": true,
+      "hasMatSel": false,
+      "hasNativeSel": false
+    }
+  ],
+  "presets": {
+    "active": "bicabezal mosto 280kg",
+    "counts": {
+      "Cajas BIB": 0,
+      "bicabezal aseptico mosto blanco": 0,
+      "mosto blanco": 0,
+      "bicabezal mosto 280kg": 42,
+      "ASEPT BAGUSAT. 220KG": 83,
+      "PET aloe vera 0,5 l": 40
+    },
+    "activeKeys": 42,
+    "activeSample": {
+      "ACCESORIOS :: ARO": "SI",
+      "ACCESORIOS :: PRECINTO": "ANÓNIMO",
+      "ACCESORIOS :: TAPA": "METÁLICA",
+      "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...)": "OK",
+      "CONTROL DE INICIO :: CONTROL DE ETIQUETADO INICIAL": "OK",
+      "CONTROL DE INICIO :: CONTROL DE MATERIAL DE ENVASADO": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO MALLA": "OK",
+      "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO METALICO": "OK",
+      "CONTROL DE INICIO :: LIMPIEZA DE EQUIPOS/UTENSILIOS": "OK",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO MALLA (MICRAS)": "1000",
+      "CONTROL DE INICIO :: TAMANO DEL FILTRO METALICO PASTER 2 (MICRAS)": "1",
+      "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION CABEZAL DE LLENADO": "95",
+      "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION PASTER 2": "85",
+      "CONTROL DE INICIO :: TEST DE RECIRCULACION CABEZAL DE LLENADO": "OK",
+      "CONTROL DE INICIO :: TEST DE RECIRCULACION DEL PASTER 2": "OK",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA CALIENTE (212905)": "2,1",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA DE ENFRIAMIENTO (212908)": "3,2",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA GLICOLADA (212903)": "3,1",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION ENTRADA PRODUCTO (212904-PT-01)": "1,6",
+      "CONTROL DE PRESIONES PASTER 2 :: PRESION SALIDA PRODUCTO PASTEURIZADO (212902)": "1,8",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MANOMETROS (5)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MIRILLAS CABEZAL A (2)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MIRILLAS CABEZAL B (2)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: PANTALLAS (2)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: TABLET (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: TERMOMETRO (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: CAUDALIMETRO (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: MANOMETRO HOMOGENEIZADOR (1)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: MANOMETROS PASTEURIZADOR (9)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: MIRILLAS (5)": "OK",
+      "CONTROL INTEGRIDAD PANELES PASTER 2 :: TERMOMETROS (2)": "OK",
+      "DATOS GENERALES :: ALERGENO": "Si",
+      "DATOS GENERALES :: Nº DEP. ORIGEN": "DEP 3 SM2",
+      "DATOS GENERALES :: PESO BRUTO (INCLUYE TARA DE ENVASE)": "293",
+      "DATOS GENERALES :: PESO NETO": "280",
+      "DATOS GENERALES :: PRODUCTO": "MAQ0036 CONCENTRADO DE MOSTO BLANCO 65º BRIX CON SO2 ASEPT BD CONICO NT 280KG 4 UDS MR 112X112",
+      "ENVASE PRIMARIO :: ARTICULO ENVASE PRIMARIO": "B25279",
+      "ENVASE PRIMARIO :: LOTE RVB": "MAQ0026-26113001",
+      "ENVASE SECUNDARIO :: ARTICULO ENVASE SECUNDARIO": "A2603625",
+      "ENVASE SECUNDARIO :: LOTE RVB": "MAQ0027-26113001"
+    }
+  },
+  "envSession": null,
+  "envLast": {
+    "date": "2026-12-21",
+    "preset": "ASEPT BAGUSAT. 220KG",
+    "ev": 92,
+    "sec": 63105,
+    "hhmm": "17:31"
+  },
+  "envConfig": {
+    "base": "bidones",
+    "t1": "08:00",
+    "t2": "21:29",
+    "e1": "1",
+    "e2": "98",
+    "m": "bi",
+    "peso": "",
+    "p": {
+      "pesoVer": "OK",
+      "caudal": "",
+      "tt02": "",
+      "tt06": "",
+      "tcab": "",
+      "pt0101": "",
+      "pulsos": "",
+      "cabezal": "ALT"
+    },
+    "f": {}
+  },
+  "envJumpMin": 15,
+  "envAutoNow": true,
+  "limpiezaKeys": 0,
+  "lastRun": {
+    "kind": "rellenar-todo",
+    "at": "2026-12-21T17:43:23.956Z",
+    "failsCount": 15,
+    "fails": [
+      "5. Zona",
+      "5. Tipo",
+      "11. Zonas (sin dato grabado en el preset)",
+      "11. Tipo",
+      "11. Conductividad sosa (mS) (solo para limpieza sosa) (sin dato grabado en el preset)",
+      "11. Temperatura sosa (ºC) (solo para limpieza sosa) (sin dato grabado en el preset)",
+      "11. Análisis de SO2 en agua de enjuague (ppm) (laboratorio) (solo para limpiezas post alérgeno)",
+      "11. Analista laboratorio (sin dato grabado en el preset)",
+      "15. FABRICACIÓN TURNO 1 (sin dato grabado en el preset)",
+      "15. FABRICACIÓN TURNO 2 (sin dato grabado en el preset)",
+      "15. FABRICACIÓN TURNO 3 (sin dato grabado en el preset)",
+      "15. Cantidad producto envasado (unidades) (sin dato grabado en el preset)",
+      "15. Mermas material auxiliar - Envase primario (unidades) (sin dato grabado en el preset)",
+      "15. Mermas material auxiliar - Envase secundario (unidades) (sin dato grabado en el preset)",
+      "15. Mermas material auxiliar - Envase terciario (unidades) (sin dato grabado en el preset)"
+    ],
+    "info": {
+      "secciones": 23,
+      "ops": 23,
+      "parado": false
+    }
+  },
+  "capturaUlt": {
+    "ms": 1797874678862,
+    "at": "2026-12-21T17:35:55.897Z",
+    "ok": [
+      "[CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (88 KB)",
+      "[CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (88 KB)",
+      "[CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (88 KB)",
+      "[CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (88 KB)",
+      "[CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (88 KB)",
+      "[ENVASE PRIMARIO] LOTE PROV. (ADJUNTAR IMAGEN) (88 KB)",
+      "[ENVASE SECUNDARIO] LOTE PROV (ADJUNTAR IMAGEN) (104 KB)",
+      "[ENVASE TERCIARIO] LOTE PROVEEDOR (ADJUNTAR IMAGEN) (148 KB)"
+    ],
+    "ko": [
+      "[CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO (ADJUNTAR FOTO): el servidor respondió 504"
+    ],
+    "vistas": 9
+  },
+  "fotosSeccionKeys": [
+    "ASEPT BAGUSAT. 220KG|CONTROLES :: LOTE PROV. (ADJUNTAR IMAGEN)",
+    "ASEPT BAGUSAT. 220KG|ENVASE PRIMARIO :: LOTE PROV. (ADJUNTAR IMAGEN)",
+    "ASEPT BAGUSAT. 220KG|ENVASE SECUNDARIO :: LOTE PROV (ADJUNTAR IMAGEN)",
+    "ASEPT BAGUSAT. 220KG|ENVASE TERCIARIO :: LOTE PROVEEDOR (ADJUNTAR IMAGEN)"
+  ],
+  "repo": {
+    "name": "akramjabbari95-afk/solved",
+    "branch": "main"
+  },
+  "recentLogs": [
+    {
+      "t": "18:37:58",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...) (done) = \"OK\""
+    },
+    {
+      "t": "18:37:58",
+      "level": "ok",
+      "msg": "✅ [39/43] 9. CONTROL DE INICIO: 6 datos grabados"
+    },
+    {
+      "t": "18:38:03",
+      "level": "info",
+      "msg": "➡️ Entrando en [40/43] 10. CONTROL DE ENVASADO nº1"
+    },
+    {
+      "t": "18:38:41",
+      "level": "info",
+      "msg": "🧪 [40/43] 10. CONTROL DE ENVASADO nº1: envase nº 1, 5 datos de envasado leídos"
+    },
+    {
+      "t": "18:38:41",
+      "level": "ok",
+      "msg": "✅ [40/43] 10. CONTROL DE ENVASADO nº1: 5 datos grabados"
+    },
+    {
+      "t": "18:39:10",
+      "level": "info",
+      "msg": "➡️ Entrando en [41/43] 11. CONTROL DE ENVASADO nº2"
+    },
+    {
+      "t": "18:39:11",
+      "level": "info",
+      "msg": "🧪 [41/43] 11. CONTROL DE ENVASADO nº2: envase nº 2, 5 datos de envasado leídos"
+    },
+    {
+      "t": "18:39:11",
+      "level": "ok",
+      "msg": "✅ [41/43] 11. CONTROL DE ENVASADO nº2: 0 datos grabados"
+    },
+    {
+      "t": "18:39:12",
+      "level": "info",
+      "msg": "➡️ Entrando en [42/43] 12. CONTROL DE ENVASADO nº3"
+    },
+    {
+      "t": "18:39:13",
+      "level": "info",
+      "msg": "🧪 [42/43] 12. CONTROL DE ENVASADO nº3: envase nº 11, 5 datos de envasado leídos"
+    },
+    {
+      "t": "18:39:13",
+      "level": "ok",
+      "msg": "✅ [42/43] 12. CONTROL DE ENVASADO nº3: 0 datos grabados"
+    },
+    {
+      "t": "18:39:14",
+      "level": "info",
+      "msg": "➡️ Entrando en [43/43] 13. CONTROL DE ENVASADO nº4"
+    },
+    {
+      "t": "18:39:16",
+      "level": "info",
+      "msg": "🧪 [43/43] 13. CONTROL DE ENVASADO nº4: envase nº 12, 5 datos de envasado leídos"
+    },
+    {
+      "t": "18:39:16",
+      "level": "ok",
+      "msg": "✅ [43/43] 13. CONTROL DE ENVASADO nº4: 0 datos grabados"
+    },
+    {
+      "t": "18:39:17",
+      "level": "ok",
+      "msg": "🔢 Secuencia de envases confirmada: de 2 en 2, por tandas de 10 (1, 2, 11, 12…)"
+    },
+    {
+      "t": "18:39:17",
+      "level": "ok",
+      "msg": "🧪 Parámetros de envasado grabados de 4 envasados del parte: Caudal Paster 2 (FT-01): 6500-8000 · Tª pasteurización (TT-02): 87.3-89.2 · Tª enfriamiento (TT-06): 7.8-8.9 · Peso: 220.1-220.3"
+    },
+    {
+      "t": "18:39:17",
+      "level": "ok",
+      "msg": "=== FIN AUTO: 43/43 secciones, 191 ops, 0 avisos ==="
+    },
+    {
+      "t": "18:41:25",
+      "level": "info",
+      "msg": "=== INICIO RELLENADO AUTO 100% (23 secciones) ==="
+    },
+    {
+      "t": "18:41:25",
+      "level": "info",
+      "msg": "➡️ Entrando en [1/23] 1. DATOS GENERALES"
+    },
+    {
+      "t": "18:41:27",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] PRODUCTO = \"01101002404304B\""
+    },
+    {
+      "t": "18:41:28",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] LOTE = \"26122101\""
+    },
+    {
+      "t": "18:41:28",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] Nº DEP. ORIGEN = \"DEP 3 SM2\""
+    },
+    {
+      "t": "18:41:28",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] TEMPERATURA DEP. ORIGEN (ºC) = \"6.1-7.9\""
+    },
+    {
+      "t": "18:41:28",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] PESO NETO = \"220\""
+    },
+    {
+      "t": "18:41:28",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] PESO BRUTO (INCLUYE TARA DE ENVASE) = \"233\""
+    },
+    {
+      "t": "18:41:28",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] ALERGENO = \"No\""
+    },
+    {
+      "t": "18:41:29",
+      "level": "ok",
+      "msg": "✅ [DATOS GENERALES] OPERARIO = \"286\""
+    },
+    {
+      "t": "18:41:32",
+      "level": "ok",
+      "msg": "💾 Guardada [1/23] 1. DATOS GENERALES"
+    },
+    {
+      "t": "18:41:32",
+      "level": "info",
+      "msg": "➡️ Entrando en [2/23] 2. CONTROL DE PRESIONES PASTER 2"
+    },
+    {
+      "t": "18:41:34",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE PRESIONES PASTER 2] PRESION ENTRADA PRODUCTO (212904-PT-01) = \"1,6\""
+    },
+    {
+      "t": "18:41:34",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE PRESIONES PASTER 2] PRESION AGUA CALIENTE (212905) = \"2,5\""
+    },
+    {
+      "t": "18:41:34",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE PRESIONES PASTER 2] PRESION SALIDA PRODUCTO PASTEURIZADO (212902) = \"1,7\""
+    },
+    {
+      "t": "18:41:34",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE PRESIONES PASTER 2] PRESION AGUA DE ENFRIAMIENTO (212908) = \"3,8\""
+    },
+    {
+      "t": "18:41:34",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE PRESIONES PASTER 2] PRESION AGUA GLICOLADA (212903) = \"2,8\""
+    },
+    {
+      "t": "18:41:35",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE PRESIONES PASTER 2] OPERARIO = \"286\""
+    },
+    {
+      "t": "18:41:38",
+      "level": "ok",
+      "msg": "💾 Guardada [2/23] 2. CONTROL DE PRESIONES PASTER 2"
+    },
+    {
+      "t": "18:41:38",
+      "level": "info",
+      "msg": "➡️ Entrando en [3/23] 3. CONTROL INTEGRIDAD PANELES PASTER 2"
+    },
+    {
+      "t": "18:41:39",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES PASTER 2] MIRILLAS (5) = \"OK\""
+    },
+    {
+      "t": "18:41:40",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES PASTER 2] MANOMETROS PASTEURIZADOR (9) = \"OK\""
+    },
+    {
+      "t": "18:41:40",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES PASTER 2] TERMOMETROS (2) = \"OK\""
+    },
+    {
+      "t": "18:41:40",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES PASTER 2] CAUDALIMETRO (1) = \"OK\""
+    },
+    {
+      "t": "18:41:40",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES PASTER 2] MANOMETRO HOMOGENEIZADOR (1) = \"OK\""
+    },
+    {
+      "t": "18:41:41",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES PASTER 2] OPERARIO = \"286\""
+    },
+    {
+      "t": "18:41:43",
+      "level": "ok",
+      "msg": "💾 Guardada [3/23] 3. CONTROL INTEGRIDAD PANELES PASTER 2"
+    },
+    {
+      "t": "18:41:44",
+      "level": "info",
+      "msg": "➡️ Entrando en [4/23] 3. Controles"
+    },
+    {
+      "t": "18:41:46",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] ARTICULO ENVASE PRIMARIO = \"BOL0002 BOLSA ASEPTICA 55 Gg\""
+    },
+    {
+      "t": "18:41:46",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] LOTE RVB = \"26111901\""
+    },
+    {
+      "t": "18:41:47",
+      "level": "ok",
+      "msg": "📷 Foto del preset subida en [CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN)"
+    },
+    {
+      "t": "18:41:49",
+      "level": "ok",
+      "msg": "💾 Guardada [4/23] 3. Controles"
+    },
+    {
+      "t": "18:41:50",
+      "level": "info",
+      "msg": "➡️ Entrando en [5/23] 3. Controles"
+    },
+    {
+      "t": "18:41:53",
+      "level": "ok",
+      "msg": "💾 Guardada [5/23] 3. Controles"
+    },
+    {
+      "t": "18:41:54",
+      "level": "info",
+      "msg": "➡️ Entrando en [6/23] 3. Controles"
+    },
+    {
+      "t": "18:41:57",
+      "level": "ok",
+      "msg": "💾 Guardada [6/23] 3. Controles"
+    },
+    {
+      "t": "18:41:58",
+      "level": "info",
+      "msg": "➡️ Entrando en [7/23] 3. Controles"
+    },
+    {
+      "t": "18:42:01",
+      "level": "ok",
+      "msg": "💾 Guardada [7/23] 3. Controles"
+    },
+    {
+      "t": "18:42:02",
+      "level": "info",
+      "msg": "➡️ Entrando en [8/23] 3. Controles"
+    },
+    {
+      "t": "18:42:06",
+      "level": "ok",
+      "msg": "💾 Guardada [8/23] 3. Controles"
+    },
+    {
+      "t": "18:42:06",
+      "level": "info",
+      "msg": "➡️ Entrando en [9/23] 4. CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL"
+    },
+    {
+      "t": "18:42:07",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL] MIRILLAS CABEZAL A (2) = \"OK\""
+    },
+    {
+      "t": "18:42:07",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL] MIRILLAS CABEZAL B (2) = \"OK\""
+    },
+    {
+      "t": "18:42:07",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL] MANOMETROS (5) = \"OK\""
+    },
+    {
+      "t": "18:42:07",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL] TERMOMETRO (1) = \"OK\""
+    },
+    {
+      "t": "18:42:07",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL] PANTALLAS (2) = \"OK\""
+    },
+    {
+      "t": "18:42:08",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL] TABLET (1) = \"OK\""
+    },
+    {
+      "t": "18:42:08",
+      "level": "ok",
+      "msg": "✅ [CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL] OPERARIO = \"286\""
+    },
+    {
+      "t": "18:42:11",
+      "level": "ok",
+      "msg": "💾 Guardada [9/23] 4. CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL"
+    },
+    {
+      "t": "18:42:11",
+      "level": "info",
+      "msg": "➡️ Entrando en [10/23] 4. Controles"
+    },
+    {
+      "t": "18:42:13",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] DESCRIPCION = \"N/A\""
+    },
+    {
+      "t": "18:42:14",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] OPERARIO = \"286\""
+    },
+    {
+      "t": "18:42:17",
+      "level": "ok",
+      "msg": "💾 Guardada [10/23] 4. Controles"
+    },
+    {
+      "t": "18:42:17",
+      "level": "info",
+      "msg": "➡️ Entrando en [11/23] 5. ENVASE PRIMARIO"
+    },
+    {
+      "t": "18:42:21",
+      "level": "ok",
+      "msg": "💾 Guardada [11/23] 5. ENVASE PRIMARIO"
+    },
+    {
+      "t": "18:42:21",
+      "level": "info",
+      "msg": "➡️ Entrando en [12/23] 5. Controles"
+    },
+    {
+      "t": "18:42:22",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] ZONA: Zona"
+    },
+    {
+      "t": "18:42:22",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] TIPO: Tipo"
+    },
+    {
+      "t": "18:42:23",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] OPERARIO = \"286\""
+    },
+    {
+      "t": "18:42:26",
+      "level": "ok",
+      "msg": "💾 Guardada [12/23] 5. Controles"
+    },
+    {
+      "t": "18:42:27",
+      "level": "info",
+      "msg": "➡️ Entrando en [13/23] 6. Controles"
+    },
+    {
+      "t": "18:42:30",
+      "level": "ok",
+      "msg": "💾 Guardada [13/23] 6. Controles"
+    },
+    {
+      "t": "18:42:31",
+      "level": "info",
+      "msg": "➡️ Entrando en [14/23] 6. Controles"
+    },
+    {
+      "t": "18:42:34",
+      "level": "ok",
+      "msg": "💾 Guardada [14/23] 6. Controles"
+    },
+    {
+      "t": "18:42:35",
+      "level": "info",
+      "msg": "➡️ Entrando en [15/23] 6. ENVASE SECUNDARIO"
+    },
+    {
+      "t": "18:42:36",
+      "level": "ok",
+      "msg": "✅ [ENVASE SECUNDARIO] ARTICULO ENVASE SECUNDARIO = \"BOL0004 BOLSA VERDE 200 Gg 97x175\""
+    },
+    {
+      "t": "18:42:37",
+      "level": "ok",
+      "msg": "✅ [ENVASE SECUNDARIO] LOTE RVB = \"26101901\""
+    },
+    {
+      "t": "18:42:38",
+      "level": "ok",
+      "msg": "📷 Foto del preset subida en [ENVASE SECUNDARIO] LOTE PROV (ADJUNTAR IMAGEN)"
+    },
+    {
+      "t": "18:42:40",
+      "level": "ok",
+      "msg": "💾 Guardada [15/23] 6. ENVASE SECUNDARIO"
+    },
+    {
+      "t": "18:42:41",
+      "level": "info",
+      "msg": "➡️ Entrando en [16/23] 7. Controles"
+    },
+    {
+      "t": "18:42:44",
+      "level": "ok",
+      "msg": "💾 Guardada [16/23] 7. Controles"
+    },
+    {
+      "t": "18:42:45",
+      "level": "info",
+      "msg": "➡️ Entrando en [17/23] 7. ENVASE TERCIARIO"
+    },
+    {
+      "t": "18:42:46",
+      "level": "ok",
+      "msg": "✅ [ENVASE TERCIARIO] ARTICULO ENVASE TERCIARIO = \"ENV0006 BIDON TRONCOCONICO ASEPTICO VERDE 220 LT PERFORADO\""
+    },
+    {
+      "t": "18:42:47",
+      "level": "ok",
+      "msg": "✅ [ENVASE TERCIARIO] LOTE RVB = \"26120901\""
+    },
+    {
+      "t": "18:42:48",
+      "level": "ok",
+      "msg": "📷 Foto del preset subida en [ENVASE TERCIARIO] LOTE PROVEEDOR (ADJUNTAR IMAGEN)"
+    },
+    {
+      "t": "18:42:50",
+      "level": "ok",
+      "msg": "💾 Guardada [17/23] 7. ENVASE TERCIARIO"
+    },
+    {
+      "t": "18:42:51",
+      "level": "info",
+      "msg": "➡️ Entrando en [18/23] 8. ACCESORIOS"
+    },
+    {
+      "t": "18:42:52",
+      "level": "ok",
+      "msg": "✅ [ACCESORIOS] TAPA = \"METÁLICA\""
+    },
+    {
+      "t": "18:42:52",
+      "level": "ok",
+      "msg": "✅ [ACCESORIOS] ARO = \"SI\""
+    },
+    {
+      "t": "18:42:52",
+      "level": "ok",
+      "msg": "✅ [ACCESORIOS] PRECINTO = \"NUMERADO\""
+    },
+    {
+      "t": "18:42:55",
+      "level": "ok",
+      "msg": "💾 Guardada [18/23] 8. ACCESORIOS"
+    },
+    {
+      "t": "18:42:55",
+      "level": "info",
+      "msg": "➡️ Entrando en [19/23] 9. Controles"
+    },
+    {
+      "t": "18:42:59",
+      "level": "ok",
+      "msg": "💾 Guardada [19/23] 9. Controles"
+    },
+    {
+      "t": "18:42:59",
+      "level": "info",
+      "msg": "➡️ Entrando en [20/23] 9. CONTROL DE INICIO"
+    },
+    {
+      "t": "18:43:01",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] TAMANO DEL FILTRO MALLA (MICRAS) = \"400\""
+    },
+    {
+      "t": "18:43:01",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO MALLA = \"OK\""
+    },
+    {
+      "t": "18:43:02",
+      "level": "ok",
+      "msg": "📷 Foto (inicio_malla) subida en [CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO MALLA (ADJUNTAR FOTO)"
+    },
+    {
+      "t": "18:43:02",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] TAMANO DEL FILTRO METALICO PASTER 2 (MICRAS) = \"0,5\""
+    },
+    {
+      "t": "18:43:02",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO METALICO = \"OK\""
+    },
+    {
+      "t": "18:43:03",
+      "level": "ok",
+      "msg": "📷 Foto (inicio_metal) subida en [CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO METALICO (ADJUNTAR FOTO)"
+    },
+    {
+      "t": "18:43:03",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] TEST DE RECIRCULACION DEL PASTER 2 = \"OK\""
+    },
+    {
+      "t": "18:43:03",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] TEMPERATURA DE RECIRCULACION PASTER 2 = \"85\""
+    },
+    {
+      "t": "18:43:03",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] TEST DE RECIRCULACION CABEZAL DE LLENADO = \"OK\""
+    },
+    {
+      "t": "18:43:04",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] TEMPERATURA DE RECIRCULACION CABEZAL DE LLENADO = \"95\""
+    },
+    {
+      "t": "18:43:04",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] LIMPIEZA DE EQUIPOS/UTENSILIOS = \"OK\""
+    },
+    {
+      "t": "18:43:04",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] CONTROL DE MATERIAL DE ENVASADO = \"OK\""
+    },
+    {
+      "t": "18:43:04",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] CONTROL DE ETIQUETADO INICIAL = \"OK\""
+    },
+    {
+      "t": "18:43:05",
+      "level": "ok",
+      "msg": "📷 Pegatina subida en [CONTROL DE INICIO] CONTROL DE ETIQUETADO (ADJUNTAR IMAGEN)"
+    },
+    {
+      "t": "18:43:05",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...) = \"OK\""
+    },
+    {
+      "t": "18:43:06",
+      "level": "ok",
+      "msg": "✅ [CONTROL DE INICIO] OPERARIO = \"286\""
+    },
+    {
+      "t": "18:43:08",
+      "level": "ok",
+      "msg": "💾 Guardada [20/23] 9. CONTROL DE INICIO"
+    },
+    {
+      "t": "18:43:09",
+      "level": "info",
+      "msg": "➡️ Entrando en [21/23] 11. Controles"
+    },
+    {
+      "t": "18:43:11",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] OPERARIO = \"286\""
+    },
+    {
+      "t": "18:43:11",
+      "level": "warn",
+      "msg": "⚠️ Sin dato para [CONTROLES] ZONAS (chip)"
+    },
+    {
+      "t": "18:43:11",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] TIPO: Tipo"
+    },
+    {
+      "t": "18:43:11",
+      "level": "warn",
+      "msg": "⚠️ Sin dato para [CONTROLES] CONDUCTIVIDAD SOSA (MS) (SOLO PARA LIMPIEZA SOSA) (text)"
+    },
+    {
+      "t": "18:43:11",
+      "level": "warn",
+      "msg": "⚠️ Sin dato para [CONTROLES] TEMPERATURA SOSA (ºC) (SOLO PARA LIMPIEZA SOSA) (text)"
+    },
+    {
+      "t": "18:43:11",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] POST ALERGENO = \"No\""
+    },
+    {
+      "t": "18:43:11",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] PH AGUA DE ENJUAGUE (SOLO PARA LIMPIEZA SOSA) = \"OK\""
+    },
+    {
+      "t": "18:43:11",
+      "level": "err",
+      "msg": "❌ Fallo en [CONTROLES] ANALISIS DE SO2 EN AGUA DE ENJUAGUE (PPM) (LABORATORIO) (SOLO PARA LIMPIEZAS POST ALERGENO): Análisis de SO2 en agua de enjuague (ppm) (laboratorio) (solo para limpiezas post alérgeno)"
+    },
+    {
+      "t": "18:43:11",
+      "level": "warn",
+      "msg": "⚠️ Sin dato para [CONTROLES] ANALISTA LABORATORIO (chip)"
+    },
+    {
+      "t": "18:43:14",
+      "level": "ok",
+      "msg": "💾 Guardada [21/23] 11. Controles"
+    },
+    {
+      "t": "18:43:14",
+      "level": "info",
+      "msg": "➡️ Entrando en [22/23] 15. Controles"
+    },
+    {
+      "t": "18:43:15",
+      "level": "warn",
+      "msg": "⚠️ Sin dato para [CONTROLES] FABRICACION TURNO 1 (text)"
+    },
+    {
+      "t": "18:43:15",
+      "level": "warn",
+      "msg": "⚠️ Sin dato para [CONTROLES] FABRICACION TURNO 2 (text)"
+    },
+    {
+      "t": "18:43:15",
+      "level": "warn",
+      "msg": "⚠️ Sin dato para [CONTROLES] FABRICACION TURNO 3 (text)"
+    },
+    {
+      "t": "18:43:15",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] ESTADO FINAL DEL FILTRO MALLA = \"OK\""
+    },
+    {
+      "t": "18:43:15",
+      "level": "warn",
+      "msg": "⚠️ Foto sin categoría asignada: [CONTROLES] Estado final del filtro malla (adjuntar foto) *"
+    },
+    {
+      "t": "18:43:15",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] ESTADO FINAL DEL FILTRO METALICO = \"OK\""
+    },
+    {
+      "t": "18:43:15",
+      "level": "warn",
+      "msg": "⚠️ Foto sin categoría asignada: [CONTROLES] Estado final del filtro metálico (adjuntar foto) *"
+    },
+    {
+      "t": "18:43:15",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] CONTROL DE ETIQUETADO FINAL = \"OK\""
+    },
+    {
+      "t": "18:43:16",
+      "level": "warn",
+      "msg": "⚠️ Foto sin categoría asignada: [CONTROLES] Control de etiquetado final (adjuntar imagen) *"
+    },
+    {
+      "t": "18:43:16",
+      "level": "warn",
+      "msg": "⚠️ Sin dato para [CONTROLES] CANTIDAD PRODUCTO ENVASADO (UNIDADES) (text)"
+    },
+    {
+      "t": "18:43:16",
+      "level": "warn",
+      "msg": "⚠️ Sin dato para [CONTROLES] MERMAS MATERIAL AUXILIAR - ENVASE PRIMARIO (UNIDADES) (text)"
+    },
+    {
+      "t": "18:43:16",
+      "level": "warn",
+      "msg": "⚠️ Sin dato para [CONTROLES] MERMAS MATERIAL AUXILIAR - ENVASE SECUNDARIO (UNIDADES) (text)"
+    },
+    {
+      "t": "18:43:16",
+      "level": "warn",
+      "msg": "⚠️ Sin dato para [CONTROLES] MERMAS MATERIAL AUXILIAR - ENVASE TERCIARIO (UNIDADES) (text)"
+    },
+    {
+      "t": "18:43:16",
+      "level": "ok",
+      "msg": "✅ [CONTROLES] OPERARIO = \"286\""
+    },
+    {
+      "t": "18:43:19",
+      "level": "ok",
+      "msg": "💾 Guardada [22/23] 15. Controles"
+    },
+    {
+      "t": "18:43:19",
+      "level": "info",
+      "msg": "➡️ Entrando en [23/23] 17. Controles"
+    },
+    {
+      "t": "18:43:23",
+      "level": "ok",
+      "msg": "💾 Guardada [23/23] 17. Controles"
+    },
+    {
+      "t": "18:43:23",
+      "level": "warn",
+      "msg": "=== FIN AUTO: 23/23 secciones, 23 ops, 15 avisos ==="
+    },
+    {
+      "t": "21:29:14",
+      "level": "warn",
+      "msg": "⚠️ Se continúa con \"bicabezal mosto 280kg\" aunque encajaba mejor \"ASEPT BAGUSAT. 220KG\""
+    },
+    {
+      "t": "21:29:15",
+      "level": "warn",
+      "msg": "⚠️ Envasado cancelado: faltan en \"bicabezal mosto 280kg\": Caudal Paster 2 (FT-01), Tª pasteurización (TT-02), Tª enfriamiento (TT-06), Tª cabezal (TT-A01/B01), Peso hoy (kg)"
+    }
+  ]
+}
