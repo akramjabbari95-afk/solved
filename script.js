@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.11)
+// AUTO SOLVED — MOTOR GENÉRICO + ENVASADO SEMIAUTOMÁTICO (v7.12)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '7.11';
+  const VERSION = '7.12';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1800,6 +1800,9 @@
       if (names.length < 2) return true;
       const act = presetFitScore(cfg.activePreset);
       if (!act.total) return true;
+      // Si el preset activo está vacío, no es que no encaje: es que aún no se ha grabado.
+      // Ahí no se molesta con este aviso; ya avisa luego de los parámetros que falten.
+      if (!act.hits) return true;
       let best = cfg.activePreset, bestHits = act.hits;
       for (const n of names) {
         if (n === cfg.activePreset) continue;
@@ -1810,7 +1813,7 @@
       const msg = `El preset activo no parece el de este parte.\n\n` +
         `Activo: "${cfg.activePreset}" → ${act.hits} de ${act.total} campos\n` +
         `Encaja mejor: "${best}" → ${bestHits} de ${act.total} campos\n\n` +
-        `Aceptar = cambiar a "${best}" (luego vuelve a pulsar)\nCancelar = seguir con "${cfg.activePreset}"`;
+        `ACEPTAR = cambiar a "${best}" y volver a pulsar el botón\n\nCANCELAR = seguir con el tuyo, "${cfg.activePreset}"`;
       if (confirm(msg)) {
         cfg.activePreset = best;
         cfg.envSession = null;
