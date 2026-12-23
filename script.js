@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — GRABAR UN PARTE Y DUPLICARLO + ENVASADO SEMIAUTOMÁTICO (v8.0)
+// AUTO SOLVED — GRABAR UN PARTE Y DUPLICARLO + ENVASADO SEMIAUTOMÁTICO (v8.1)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '8.0';
+  const VERSION = '8.1';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -2996,8 +2996,20 @@
     const txt = f ? f.text() : '';
     if (!txt || txt.length < 500 || !/sv003_panel/.test(txt)) throw new Error('No encontré script.js en el repositorio.');
     ponProgramaEnHub(txt);
+    await bajaGestor();
     return { txt, version: versionDe(txt), nuevo: versionDe(txt) !== VERSION };
   };
+  // La pantalla principal con PIN también se guarda en la tablet, para que se abra sin conexión
+  const bajaGestor = async () => {
+    try {
+      const f = await ghGetFile('gestor.js'), t = f ? f.text() : '';
+      if (!/puertaPin/.test(t)) return false;
+      L.sv_gestor = t;
+      return true;
+    } catch (e) { return false; }
+  };
+  // Lo que va en el marcador de Chrome: abre la pantalla principal, que lo primero que hace es pedir el PIN
+  const MARCADOR = "javascript:(async()=>{const L=localStorage;try{let c=L.sv_gestor;if(!c){const r=await fetch('https://raw.githubusercontent.com/akramjabbari95-afk/solved/main/gestor.js?_='+Date.now());if(!r.ok)throw Error('GitHub '+r.status);c=L.sv_gestor=await r.text()}Function(c)()}catch(e){L.removeItem('sv_gestor');alert('No se pudo abrir: '+e.message+'. Vuelve a pulsar.')}})()";
 
   const syncPullFromGitHub = async (statusFn) => {
     await ghTest(false);
@@ -3329,6 +3341,18 @@
     return d;
   };
 
+  const alPortapapeles = async (txt) => {
+    try { await navigator.clipboard.writeText(txt); return true; } catch (e) {}
+    try {
+      const ta = E('textarea', '', 'position:fixed;left:-999px');
+      ta.value = txt; D.body.append(ta); ta.select();
+      const ok = D.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  };
+  const gestorConPin = () => !!L.sv_gestor_ok;                        // lo apunta la pantalla nueva la primera vez que se abre
+
   // Resultado de rellenar: lo que ha fallado, lo que le toca a él y lo copiado que hay que mirar antes de firmar
   const muestraResultado = async (nombre, r) => {
     if (!r) return;
@@ -3528,6 +3552,7 @@
       saveCfg(); render();
     }, 'padding:6px 8px;font-size:11.5px');
 
+    if (!gestorConPin()) body.append(ROW(BTN('🔒 Falta poner el PIN en la pantalla principal: toca aquí', '#b45309', () => { cfg.tab = 'gh'; saveCfg(); render(); }, 'flex:1;padding:10px')));
     body.append(ROW(pSel, newPresetBtn), ROW(editPresetBtn, renamePresetBtn, newDayBtn, delPresetBtn));
 
     // --- DATOS DEL DÍA ---
@@ -4177,6 +4202,19 @@
       }, extra);
       return b;
     };
+
+    const marca = E('div', '', `border:2px solid ${gestorConPin() ? '#86efac' : '#f59e0b'};border-radius:8px;padding:8px;margin-bottom:7px;background:${gestorConPin() ? '#f0fdf4' : '#fffbeb'}`);
+    const copiado = E('div', '', 'font-size:12px;font-weight:700;color:#15803d;margin-top:4px');
+    marca.append(
+      E('div', gestorConPin() ? '🔒 La pantalla principal ya pide el PIN' : '🔒 Poner el PIN en la pantalla principal', 'font-weight:800;font-size:13px;margin-bottom:4px'),
+      ...(gestorConPin() ? [] : [E('div', 'Solo se hace una vez. Esa pantalla vive en el marcador de Chrome y hay que cambiarlo a mano:\n1. Toca el botón de abajo para copiar el marcador nuevo.\n2. En Chrome: ⋮ (arriba a la derecha) → Marcadores.\n3. En tu marcador de Solved: ⋮ → Editar.\n4. En «URL» borra todo, mantén pulsado y Pegar.\n5. Flecha ← para guardar.', 'font-size:12.5px;white-space:pre-line;margin-bottom:6px')]),
+      BTN('📋 Copiar el marcador nuevo', gestorConPin() ? '#64748b' : '#b45309', async () => {
+        const ok = await alPortapapeles(MARCADOR);
+        copiado.textContent = ok ? '✅ Copiado. Ahora los pasos 2 a 5.' : '';
+        if (!ok) prompt('Copia este texto entero:', MARCADOR);
+        bajaGestor();
+      }, 'width:100%;padding:11px'), copiado);
+    body.append(marca);
 
     body.append(
       ROW(boton('⬇️ Actualizar el programa', '#16a34a', async () => {

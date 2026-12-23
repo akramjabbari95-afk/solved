@@ -13,5 +13,6 @@ No toca Solved de verdad ni GitHub.
     python3 t6_para.py               # parar con un envase a medias y seguir
     python3 t7_formas.py             # la lista de secciones con distintas formas de página
     python3 t8_preset_viejo.py       # rellenar con presets grabados con la 7.16
+    python3 t10_gestor_pin.py        # pantalla principal (gestor.js) con PIN y marcador nuevo
 
 Cada línea sale como OK o MAL. `SCRIPT=ruta` prueba otro archivo y `PORT=8102` permite lanzar varias a la vez.
