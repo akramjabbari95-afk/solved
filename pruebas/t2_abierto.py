@@ -15,7 +15,7 @@ with sync_playwright() as p:
     t0=time.time(); t.boton('Rellenar TODO'); x=t.esperaTxt('Rellenado( parado)?: ',300); print('--- pantalla tras rellenar (%.0f s)\n%s\n---'%(time.time()-t0,x)); t.pg.screenshot(path='fx/s_relleno.png')
     B=t.parte('ABI_B'); m=compara(A0,B,INI,['^LOTE$','operario','filtro \\(adjuntar','etiquetado \\(adjuntar'])
     ok('inicio duplicado tal cual', not m, m); b=vals(B)
-    ok('lote de hoy', b[('DATOS GENERALES',1,'LOTE')]=='26122301', b[('DATOS GENERALES',1,'LOTE')])
+    ok('lote de hoy', b[('DATOS GENERALES',1,'LOTE')]==HOY[2:].replace('-','')+'01', b[('DATOS GENERALES',1,'LOTE')])
     ok('cierre y envasado sin tocar', not [k for k,v in b.items() if (k[0] in CIE+['CONTROL DE ENVASADO','NOMBRE RESPONSABLE DE TURNO']) and v and 'hora' not in k[2].lower()], [k for k,v in b.items() if (k[0] in CIE+['CONTROL DE ENVASADO']) and v])
     t.boton('Cerrar'); t.boton('4.Cierre'); t.pg.wait_for_timeout(300); t.pg.screenshot(path='fx/s_cierre.png')
     t.boton('Rellenar TODO el cierre'); x=t.esperaTxt('Cierre( parado)?: ',300); print('--- cierre\n%s\n---'%x)

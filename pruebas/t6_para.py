@@ -1,8 +1,8 @@
 from ciclo import *
 with sync_playwright() as p:
     br=navegador(p); DB['partes']={'A':P.asept(True),'B':P.asept(False)}; t=Tablet(br,s); t.resp=[('qué nombre','ASEPT')]; t.siembra(cfg={'presets':{'x':{}},'envPause':1,'envAutoNow':False,'esquema':8})
-    t.abre('A'); t.corre(); t.pin(); t.boton('Grabar TODO'); t.esperaTxt('Grabado: ASEPT',300); t.boton('Revisar envasado'); t.va('B'); t.boton('2.Envase'); t.pg.wait_for_timeout(300)
-    n=t.pg.locator('#sv003_panel input[type=number]'); n.nth(1).fill('22'); t.pg.wait_for_timeout(200)
+    t.ctx.add_init_script(RELOJ%(12,0)); t.abre('A'); t.corre(); t.pin(); t.boton('Grabar TODO'); t.esperaTxt('Grabado: ASEPT',300); t.boton('Revisar envasado'); t.va('B'); t.boton('2.Envase'); t.pg.wait_for_timeout(300)
+    n=t.pg.locator('#sv003_panel input[type=number]'); n.nth(1).fill('22'); t.pg.locator('#sv003_panel input[type=time]').nth(0).fill('08:00'); t.pg.locator('#sv003_panel input[type=time]').nth(1).fill('11:00'); t.pg.wait_for_timeout(200)
     t.boton('Todo autom'); t.esperaTxt('Repasa antes',60); t.boton('empezar')
     # se para con el envase 11 a medio rellenar
     t.esperaTxt('Envase 11 ',90); t.pg.wait_for_timeout(1900); t.boton('Parar'); t.esperaTxt('Todo autom',60); t.pg.wait_for_timeout(300)

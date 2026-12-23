@@ -1,5 +1,6 @@
 from ciclo import *
 import copy
+otraversion=lambda x: re.sub(r"const VERSION = '[\d.]+'","const VERSION = '9.9'",x,1)
 def T(br,partes,cfg=None,gh=None,tok=''):
     DB['partes']=partes; t=Tablet(br,s,gh=gh); t.siembra(cfg=cfg or {'presets':{'x':{}},'esquema':8,'envPause':1,'envAutoNow':False}, gh={'repo':'akramjabbari95-afk/solved','branch':'main','token':tok}); return t
 que=sys.argv[1:] or ['corr','stop','mig','sync']
@@ -31,8 +32,8 @@ with sync_playwright() as p:
         t.resp=[('Borrar el preset',True)]; t.boton('1.Inicio'); t.pg.wait_for_timeout(300); t.pg.locator('#sv003_panel select').first.select_option('PET aloe vera 0,5 l'); t.pg.wait_for_timeout(300); t.boton('🗑️'); t.pg.wait_for_timeout(500); t.boton('GH'); t.boton('Traer presets'); t.hasta('Solo suma',60); ok('uno borrado a propósito no vuelve','PET aloe vera 0,5 l' not in t.cfg()['presets'])
         t.boton('Subir TODO'); t.esperaTxt('Subidos los presets',90); up=json.loads(gh.f['presets.json']); ok('subir: los míos, los de la nube y sin el borrado', set(up['presets'])=={'ABIERTO concentrado de limón 250','ASEPT BAGUSAT. 220KG','bicabezal mosto 280kg'}, list(up['presets'])); todo=b''.join(v for v in gh.f.values() if isinstance(v,bytes) and v!=s.encode()); ok('sin nombres de turnos en lo que se sube', b'PEPE' not in todo); ok('ni token ni PIN en lo que se sube', b'github_pat_BUENO' not in todo and PIN_PRUEBA.encode() not in todo)
         t.boton('Actualizar el programa'); x=t.esperaTxt('última versión',30); ok('ya tengo la última', True)
-        gh.f['script.js']=s.replace("const VERSION = '8.0'","const VERSION = '8.1'").encode(); antes=t.cfg()['presets']; t.boton('Actualizar el programa'); t.hasta('Descargada la v8.1',30); t.pg.wait_for_timeout(1500); x=t.panel(); ok('se abre la nueva sin volver a pedir PIN','v8.1' in x and '1.Inicio' in x, x[:200]); ok('actualizar no toca los presets', t.cfg()['presets']==antes)
-        t.script=t.script.replace("const VERSION = '8.0'","const VERSION = '8.1'"); t.boton('✕'); t.corre(); ok('y al cerrar sí lo pide','Escribe el PIN' in t.panel()); t.pin(crea=False)
+        gh.f['script.js']=otraversion(s).encode(); antes=t.cfg()['presets']; t.boton('Actualizar el programa'); t.hasta('Descargada la v9.9',30); t.pg.wait_for_timeout(1500); x=t.panel(); ok('se abre la nueva sin volver a pedir PIN','v9.9' in x and '1.Inicio' in x, x[:200]); ok('actualizar no toca los presets', t.cfg()['presets']==antes)
+        t.script=otraversion(t.script); t.boton('✕'); t.corre(); ok('y al cerrar sí lo pide','Escribe el PIN' in t.panel()); t.pin(crea=False)
         t.boton('GH'); t.pg.wait_for_timeout(400); t.pg.evaluate("[...document.querySelectorAll('#sv003_panel details')].forEach(d=>d.open=true)"); print(re.findall(r'[^\n]*\(\d+ presets\)',t.panel())); t.pg.locator('#sv003_panel button',has_text='Recuperar').last.click(); t.hasta('Recuperado',20); ok('recuperar la copia más vieja', set(t.cfg()['presets'])==set(loc['presets']), list(t.cfg()['presets']))
         t.boton('Log'); t.pg.wait_for_timeout(200); t.boton('Diagnóstico para Claude'); t.esperaTxt('Subido logs',40); dg=json.loads(gh.f['logs/diagnostico_ultimo.json']); ok('diagnóstico sin nombres ni token','OPERARIO UNO' not in json.dumps(dg) and 'github_pat' not in json.dumps(dg)); print('muestra',dg['muestra']['seccion'][:200]); print('errores',t.err); t.ctx.close()
     br.close()

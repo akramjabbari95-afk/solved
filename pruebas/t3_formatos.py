@@ -13,7 +13,7 @@ def corre(nombre):
     with sync_playwright() as p:
         br=navegador(p); t=Tablet(br,s); t.resp=[('qué nombre','P '+nombre)]; t.siembra(cfg={'presets':{'x':{}},'envPause':1,'envAutoNow':False,'esquema':8})
         if LENTO: t.ctx.add_init_script('window.__lento = true')
-        if nombre=='PET': t.ctx.add_init_script(RELOJ%(12,30))      # el PET no hace controles de horas que no han llegado
+        t.ctx.add_init_script(RELOJ%(12,30))      # no se hacen controles de horas que no han llegado
         t.abre('A'); t.corre(); t.pin(); t.boton('Grabar TODO'); x=t.esperaTxt('Grabado: P ',300)
         print(f'\n######## {nombre}\n', '\n '.join(x.split('\n')[4:22]))
         if k.get('elige'):

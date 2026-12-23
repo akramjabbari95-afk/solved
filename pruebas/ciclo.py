@@ -26,5 +26,5 @@ def compara(A,B,secs,excl):
 INI=['DATOS GENERALES','CONTROL DE PRESIONES Paster 2 (tubular)','CONTROL DE PRESIONES Paster 5 (pulpa)','CONTROL DE PRESIONES PASTER PET','CONTROL INTEGRIDAD PANELES','DADOS ALOE VERA','ENVASE PRIMARIO','ENVASE PRIMARIO (botella PET)','ENVASE PRIMARIO (tapón)','ENVASE SECUNDARIO','ENVASE TERCIARIO','ACCESORIOS','CONTROL DE INICIO','ETIQUETA DE CAJA','ETIQUETA DE PALET']
 CIE=['CONTROL FINAL','INCIDENCIAS','LIMPIEZAS DE LINEA','LIMPIEZAS DE ÁREA']
 # Reloj que se puede mover: la tablet cree que es la hora que se le diga
-RELOJ = """(() => { const R = Date; window.__reloj = (h, m) => { const d = new R(); window.__off = new R(d.getFullYear(), d.getMonth(), d.getDate(), h, m, 20).getTime() - R.now(); };
+RELOJ = """(() => { const R = Date; window.__reloj = (h, m, dias = 0) => { const d = new R(); window.__off = new R(d.getFullYear(), d.getMonth(), d.getDate() + dias, h, m, 20).getTime() - R.now(); };
  class F extends R { constructor(...a) { if (a.length) super(...a); else super(R.now() + (window.__off || 0)); } static now() { return R.now() + (window.__off || 0); } } window.Date = F; window.__reloj(%d, %d); })();"""

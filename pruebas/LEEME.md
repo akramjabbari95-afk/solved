@@ -15,5 +15,6 @@ No toca Solved de verdad ni GitHub.
     python3 t8_preset_viejo.py       # rellenar con presets grabados con la 7.16
     python3 t10_gestor_pin.py        # pantalla principal (gestor.js) con PIN y marcador nuevo
     python3 t11_pet_horas.py         # PET: un control cada 60 minutos desde el primero, y solo en los PET
+    python3 t12_horas_envases.py     # bidones: horas de hoy, cambio de día, controles puestos a mano
 
 Cada línea sale como OK o MAL. `SCRIPT=ruta` prueba otro archivo y `PORT=8102` permite lanzar varias a la vez.
