@@ -1,5 +1,6 @@
 """Partes de prueba con las mismas secciones y etiquetas que se ven en los diagnosticos reales."""
-import copy, os
+import copy, os, time
+HOY = time.strftime('%Y-%m-%d')
 PORT = os.environ.get('PORT', '8099')
 OP = ['286 OPERARIO UNO', '250 OPERARIO DOS', '128 OPERARIO TRES']
 OKNO = ['NO OK', 'OK']
@@ -26,7 +27,7 @@ def cierre(d, unfiltro=False):
     filt = ([chip('Estado final del filtro', OKNO, d and 'OK'), foto('Estado final del filtro (adjuntar foto)', d and F('filtro_final_A'))] if unfiltro else
             [chip('Estado final del filtro malla', OKNO, d and 'OK'), foto('Estado final del filtro malla (adjuntar foto)', d and F('malla_final_A')),
              chip('Estado final del filtro metálico', OKNO, d and 'OK'), foto('Estado final del filtro metálico (adjuntar foto)', d and F('metal_final_A'))])
-    H = lambda l, v: hora(l, d and v or '2026-12-23 06:00', auto=True)
+    H = lambda l, v: hora(l, d and v or HOY + ' 06:00', auto=True)
     return [
       dict(t='CONTROL FINAL', c=[txt('FABRICACIÓN TURNO 1', d and 'PEPE 40', largo=True), txt('FABRICACIÓN TURNO 2', d and '0', largo=True), txt('FABRICACIÓN TURNO 3', d and '0', largo=True),
         H('Hora fin', '2026-12-10 13:40')] + filt + [chip('Control de etiquetado final', OKNO, d and 'OK'), foto('Control de etiquetado final (adjuntar imagen)', d and F('etq_final_A')),
@@ -59,10 +60,10 @@ def abierto(d=True, nums=(1, 11, 21, 31, 41, 51), pesos=('250.1', '250.3', '249.
     ]
     def ctrl(n=None, p=''):
         if raro:
-            return dict(t='CONTROL DE ENVASADO', c=[num('Nº DE BIDÓN', str(n) if n else ''), hora('HORA', ('2026-12-10 %02d:%02d' % (8 + (n or 1) // 60, (n or 1) % 60)) if n else '2026-12-23 06:00', auto=True),
+            return dict(t='CONTROL DE ENVASADO', c=[num('Nº DE BIDÓN', str(n) if n else ''), hora('HORA', ('2026-12-10 %02d:%02d' % (8 + (n or 1) // 60, (n or 1) % 60)) if n else HOY + ' 06:00', auto=True),
                 num('TEMPERATURA PRODUCTO (ºC)', '4.' + str((n // 10) % 5) if n else ''), num('COMPROBACIÓN DE PESO (KG)', p), chip('PESO VERIFICADO', OKNO, 'OK' if n else ''),
                 chip('CIERRE DE BOLSA', OKNO, 'OK' if n else ''), num('VELOCIDAD BOMBA (Hz)', '35' if n else ''), oper(O if n else '')])
-        return dict(t='CONTROL DE ENVASADO', c=[num('NÚMERO DE ENVASE', str(n) if n else ''), hora('HORA', ('2026-12-10 %02d:%02d' % (8 + (n or 1) // 60, (n or 1) % 60)) if n else '2026-12-23 06:00', auto=True),
+        return dict(t='CONTROL DE ENVASADO', c=[num('NÚMERO DE ENVASE', str(n) if n else ''), hora('HORA', ('2026-12-10 %02d:%02d' % (8 + (n or 1) // 60, (n or 1) % 60)) if n else HOY + ' 06:00', auto=True),
             num('CAUDAL PASTER 2 (L/h) (FT-01)', '0' if n else '', miles=True), num('TEMPERATURA PASTEURIZACIÓN (ºC) (PCC) TT-02', '0' if n else ''), num('TEMPERATURA ENFRIAMIENTO (ºC) TT-06', '0' if n else ''),
             num('COMPROBACIÓN DE PESO (KG)', p), chip('PESO VERIFICADO', OKNO, 'OK' if n else ''), oper(O if n else '')])
     env = [ctrl(n, pesos[i % len(pesos)]) for i, n in enumerate(nums)] if d else [ctrl()]
@@ -75,7 +76,7 @@ def asept(d=True, nums=(1, 2, 11, 12, 21, 22, 31, 32)):
     i = [s['t'] for s in secs].index('CONTROL FINAL')
     def ctrl(n=None, k=0):
         t2 = ['90.2', '90.6', '89.4', '90.7', '89.9', '90.1', '90.3', '89.6'][k % 8]
-        return dict(t='CONTROL DE ENVASADO', c=[num('NÚMERO DE ENVASE', str(n) if n else '', False), hora('HORA', '2026-12-10 09:%02d' % (k * 5) if n else '2026-12-23 06:00', auto=True),
+        return dict(t='CONTROL DE ENVASADO', c=[num('NÚMERO DE ENVASE', str(n) if n else '', False), hora('HORA', '2026-12-10 09:%02d' % (k * 5) if n else HOY + ' 06:00', auto=True),
             num('CAUDAL PASTER 2 (L/h) (FT-01)', ['8500', '8600', '8450', '8550'][k % 4] if n else '', False, miles=True), num('TEMPERATURA PASTEURIZACIÓN (ºC) (PCC) TT-02', t2 if n else '', False),
             num('TEMPERATURA ENFRIAMIENTO (ºC) TT-06', ['17.0', '17.4', '16.6'][k % 3] if n else '', False), num('Tª CABEZAL (ºC) PCC (TT-A01/TT-B01) (>90ºC)', ['100.6', '100.2'][k % 2] if n else '', False),
             chip('CABEZAL', ['CABEZAL B', 'CABEZAL A'], ('CABEZAL A' if n % 2 else 'CABEZAL B') if n else '', False), num('COMPROBACIÓN DE PESO (KG)', ['220.2', '220.1', '220.3'][k % 3] if n else '', False),
@@ -88,7 +89,7 @@ def bib(d=True, nums=(1, 31, 61, 91)):
     secs = [s for s in r['secs'] if s['t'] != 'CONTROL DE ENVASADO']
     i = [s['t'] for s in secs].index('CONTROL FINAL')
     def ctrl(n=None, k=0):
-        return dict(t='CONTROL DE ENVASADO', c=[num('NÚMERO DE ENVASE', str(n) if n else ''), hora('HORA', '2026-12-10 09:%02d' % (k * 9) if n else '2026-12-23 06:00', auto=True),
+        return dict(t='CONTROL DE ENVASADO', c=[num('NÚMERO DE ENVASE', str(n) if n else ''), hora('HORA', '2026-12-10 09:%02d' % (k * 9) if n else HOY + ' 06:00', auto=True),
             num('CAUDAL PASTER 2 (L/h) (FT-01)', '3500' if n else '', miles=True), num('TEMPERATURA PASTEURIZACIÓN (ºC) (PCC) TT-02', ['90.2', '91.0', '89.7'][k % 3] if n else ''),
             num('PRESIÓN TANQUE (PT0101)', ['0.21', '0.30'][k % 2] if n else ''), num('PULSOS', '9700' if n else '', miles=True), num('PESO CAJA (KG)', ['10.2', '10.1', '10.4'][k % 3] if n else ''), chip('PESO VERIFICADO', OKNO, 'OK' if n else ''), oper(O if n else '')])
     env = [ctrl(n, k) for k, n in enumerate(nums)] if d else [ctrl()]
@@ -110,8 +111,9 @@ def pet(d=True, horas=('08:00', '09:00', '10:00', '11:00', '12:00')):
         num('TEMPERATURA DE RECIRCULACIÓN PASTER PET', d and '85'), chip('CONTROL DE ETIQUETADO INICIAL', OKNO, d and 'OK'), foto('CONTROL DE ETIQUETADO (adjuntar imagen)', d and F('pegatina_A')), chip('CONTROL DE PRESIÓN AGUA DE LAVADO DE BOTELLAS (PCC9)', OKNO, d and 'OK')]),
     ]
     def ctrl(h=None, k=0):
-        return dict(t='CONTROL DE ENVASADO', c=[hora('HORA', '2026-12-10 ' + h if h else '2026-12-23 06:00', auto=True), num('TEMPERATURA DEP. ORIGEN', ['6', '6.3'][k % 2] if h else ''), num('CAUDAL PASTER PET (L/h) (FT-0101)', '3000' if h else ''),
+        return dict(t='CONTROL DE ENVASADO', c=[hora('HORA', '2026-12-10 ' + h if h else HOY + ' 06:00', auto=True), num('TEMPERATURA DEP. ORIGEN', ['6', '6.3'][k % 2] if h else ''), num('CAUDAL PASTER PET (L/h) (FT-0101)', '3000' if h else ''),
             num('TEMPERATURA PASTEURIZACIÓN (ºC) TT-0104', ['94.6', '94.9', '94.4'][k % 3] if h else ''), num('TEMPERATURA SALIDA PASTER (ºC) TT-0109', ['84', '85'][k % 2] if h else ''), num('TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC1)', ['83', '84', '83.5'][k % 3] if h else ''),
-            num('VELOCIDAD LLENADORA PET (B/h)', '2500' if h else ''), num('PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) (PCC9)', '2.00' if h else ''), oper(OP[1] if h else '')])
+            num('TEMPERATURA LLENADORA SÓLIDOS (ºC)', '15.6' if h else ''), num('VELOCIDAD LLENADORA PET (B/h)', '2500' if h else ''), num('REGULACIÓN LLENADO SÓLIDOS', '400' if h else ''),
+            num('PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) (PCC9)', '2.00' if h else ''), num('VELOCIDAD INVERSOR DE BOTELLAS (PCC1)', '4000' if h else ''), oper(OP[1] if h else '')])
     env = [ctrl(h, k) for k, h in enumerate(horas)] if d else [ctrl()]
     return dict(secs=ini + env + cierre(d))

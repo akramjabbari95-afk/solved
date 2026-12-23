@@ -1,8 +1,4 @@
 from ciclo import *
-import os
-from PIL import Image
-os.makedirs('fx',exist_ok=True)
-for n in ('banco_malla_ini','banco_metal_ini','banco_malla_fin','banco_metal_fin','pegatina_hoy'): Image.new('RGB',(800,1000),(len(n)*9%255,80,150)).save(f'fx/{n}.jpg')
 DB['partes']={'A':P.pet(True),'B':P.pet(False)}; A0=json.loads(json.dumps(DB['partes']['A']))
 with sync_playwright() as p:
     br=navegador(p); t=Tablet(br,s); t.resp=[('qué nombre','ALOE: ORIGINAL')]; t.siembra(cfg={'presets':{'x':{}},'esquema':8,'abiertos':{'pho_banco':True}})

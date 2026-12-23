@@ -1,10 +1,10 @@
 // ============================================================================
-// AUTO SOLVED — GRABAR UN PARTE Y DUPLICARLO + ENVASADO SEMIAUTOMÁTICO (v8.1)
+// AUTO SOLVED — GRABAR UN PARTE Y DUPLICARLO + ENVASADO SEMIAUTOMÁTICO (v8.2)
 // Repositorio: akramjabbari95-afk/solved (rama main) — Ruta: script.js
 // ============================================================================
 (async () => {
   const D = document, L = localStorage, J = JSON, M = Math;
-  const VERSION = '8.1';
+  const VERSION = '8.2';
   const UI_ID = 'sv003_panel', PILL_ID = 'sv003_pill';
   const old = D.getElementById(UI_ID);
   const oldPill = D.getElementById(PILL_ID);
@@ -1092,7 +1092,7 @@
   // =========================================================================
   // PONER VALORES EN LAS TARJETAS
   // =========================================================================
-  // Opciones que hay que marcar para un valor grabado: "DEP 2 SM2, PASTER 2" son dos; "286" es "286 JABBARI…"
+  // Opciones que hay que marcar para un valor grabado: "DEP 2 SM2, PASTER 2" son dos; "286" es "286 NOMBRE…"
   const opcionesDeChip = (chips, val) => {
     const v = U(val), t = b => U(txtChip(b));
     const igual = chips.find(b => t(b) === v);
@@ -1129,7 +1129,7 @@
   const overlayOpts = () => QA('.cdk-overlay-container mat-option, .cdk-overlay-container .mat-mdc-option, .cdk-overlay-container [role="option"], .cdk-overlay-pane button, .cdk-overlay-pane li, [role="listbox"] [role="option"]')
     .filter(o => vis(o) && !inPanel(o));
 
-  // "ENV0006 BIDON…" → ENV0006 · "71170701087060L-BEBIDAS…" → 71170701087060L · "286 JABBARI" → 286
+  // "ENV0006 BIDON…" → ENV0006 · "71170701087060L-BEBIDAS…" → 71170701087060L · "286 NOMBRE" → 286
   const codigoDe = (v) => {
     const p = U(v).split(/[\s\-–:|()]+/)[0] || '';
     return /\d/.test(p) && p.length >= 3 ? p : '';
@@ -1950,7 +1950,7 @@
   // =========================================================================
   // CONTROLES DE ENVASADO: PARÁMETROS, SECUENCIA, LECTURA Y RELLENADO
   // =========================================================================
-  const ENV_BASES = { bidones: 'Bidones', bib10: 'Cajas BIB 10 kg', bib20: 'Cajas BIB 20 kg' };
+  const ENV_BASES = { bidones: 'Bidones', bib10: 'Cajas BIB 10 kg', bib20: 'Cajas BIB 20 kg', pet: 'PET (un control cada hora)' };
   const ENV_PARAMS = [
     { id: 'pesoVer', name: 'Peso verificado', re: /VERIFICAD/, chip: ['OK', 'NO OK'] },
     { id: 'caudal', name: 'Caudal Paster 2 (FT-01)', re: /FT-01|CAUDAL/, ph: '8500' },
@@ -1962,8 +1962,9 @@
     { id: 'cabezal', name: 'Cabezal', re: /^CABEZAL\b/, chip: ['ALT', 'CABEZAL A', 'CABEZAL B'], bidones: true }
   ];
   const paramFor = c => ENV_PARAMS.find(p => p.re.test(c.cLbl));
-  const envBaseDefaults = base => base === 'bidones'
-    ? { pesoVer: 'OK', caudal: '', tt02: '', tt06: '', tcab: '', pt0101: '', pulsos: '', cabezal: 'ALT' }
+  const envBaseDefaults = base => base === 'pet'
+    ? { pesoVer: '', caudal: '', tt02: '', tt06: '', tcab: '', pt0101: '', pulsos: '', cabezal: '' }
+    : base === 'bidones' ? { pesoVer: 'OK', caudal: '', tt02: '', tt06: '', tcab: '', pt0101: '', pulsos: '', cabezal: 'ALT' }
     : { pesoVer: 'OK', caudal: '3500', tt02: '89.1-91.9', tt06: '15.1-17.7', tcab: '94.5-96.9', pt0101: '0.20-0.35', pulsos: base === 'bib20' ? '19600' : '9700', cabezal: '' };
   const pesoBase = (env) => env.base === 'bib20' ? '20.0-20.6' : env.base === 'bib10' ? '10.0-10.4' : '';
 
@@ -1975,6 +1976,44 @@
     if (paramFor(c) || isPesoLabel(u) || c.kind === 'chip' || c.kind === 'file' || /HORA|FECHA/.test(u)) return false;
     if (/ARTICULO|LOTE|PROV|COMPLET|TIPO|MATERIAL|CIERRE|TEMPERATURA|VELOCIDAD|PRESION|ESTADO|LIMPIEZA/.test(u)) return false;
     return /ENVASE|BIDON|\bBIB\b/.test(u) || /\bN(UMERO|UM|RO|[º°])?\.?\s*(DE\s+)?(CAJA|BOTELLA|BOLSA|UNIDAD|GARRAFA|SACO|PALET)\b/.test(u);
+  };
+
+  // --- PET: por horas. Los demás formatos: por número de envase ---
+  // En el PET (todas las variedades) se hace un control cada 60 minutos contando desde el primero.
+  // Lo que no es PET no va nunca por horas, aunque no se encuentre la casilla del número.
+  const HORA_PET = 3600;
+  const RE_PET = /\bR?PET\b|LLENADORA (DE )?(LIQUIDOS|SOLIDOS)|LAVADORA (DE )?BOTELLAS|INVERSOR (DE )?BOTELLAS/;
+  const RE_NO_PET = /BIDON|\bBIB\b|\bVIP\b|ABIERTO|BICABEZAL|ASEPT|\d\s*(KG|KILOS)\b/;
+  // Lo que pide un control de envasado de PET, en el orden de Solved
+  const PARAMS_PET = ['TEMPERATURA DEP. ORIGEN', 'caudal', 'tt02', 'TEMPERATURA SALIDA PASTER (ºC) TT-0109', 'TEMPERATURA LLENADORA LIQUIDOS (ºC) (PCC1)',
+    'TEMPERATURA LLENADORA SOLIDOS (ºC)', 'VELOCIDAD LLENADORA PET (B/H)', 'REGULACION LLENADO SOLIDOS', 'PRESION DE AGUA LAVADORA BOTELLAS (BAR) (PCC9)', 'VELOCIDAD INVERSOR DE BOTELLAS (PCC1)'];
+  const NOMBRES_PET = { caudal: 'Caudal Paster PET (FT-0101)', tt02: 'Tª pasteurización (TT-0104)' };
+
+  // De qué es un preset: 'pet', 'num' (por número de envase) o '' si aún no se sabe (sin grabar y con un nombre que no lo dice)
+  const tipoPreset = (name = cfg.activePreset) => {
+    const p = (cfg.presets || {})[name] || {}, e = (cfg.presetEnv || {})[name] || {}, u = U(name), k = Object.keys(p);
+    if (e.baseMano) return e.base === 'pet' ? 'pet' : 'num';
+    const dice = RE_PET.test(U([...k, ...k.filter(x => /(^| :: )PRODUCTO$/.test(x)).map(x => p[x])].join(' | ')));
+    if (k.length >= 10) return dice ? 'pet' : 'num';                 // grabado: manda lo que hay en el parte
+    if (dice || /\bR?PET\b/.test(u)) return 'pet';
+    if (RE_NO_PET.test(u)) return 'num';
+    if (/\bALOE\b/.test(u) || RE_PET.test(U(Object.keys(e.f || {}).join(' | ')))) return 'pet';
+    return k.length ? 'num' : '';
+  };
+  // De qué es el control de envasado que está abierto
+  const tipoPagina = () => {
+    const l = getCards();
+    if (l.some(c => RE_PET.test(c.cLbl))) return 'pet';
+    return l.some(esNumEnvase) ? 'num' : '';
+  };
+  // Y el parte, por su lista de secciones ("…PASTER PET", "…LÍNEA PET", "(botella PET)")
+  const tipoLista = (l) => l.length < 4 ? '' : l.some(x => RE_PET.test(U(x.title))) ? 'pet' : 'num';
+  // El parte abierto es de PET y el preset activo no, o al revés. No se arregla solo: podría estar mal elegido el preset
+  const otroTipo = (pag) => !!pag && (pag === 'pet') !== (tipoPreset() === 'pet');
+  const textoOtroTipo = (pag) => {
+    const c = Object.keys(cfg.presets).filter(n => tipoPreset(n) === pag && Object.keys(cfg.presets[n]).length);
+    return (pag === 'pet' ? `Este parte es de PET y el preset «${cfg.activePreset}» no.` : `Este parte va por número de envase y el preset «${cfg.activePreset}» es de PET.`) +
+      ` Elige arriba ${c.length === 1 ? `«${c[0]}»` : 'el que toca'}` + (pag === 'pet' && !tipoPreset() ? ' o, si este es uno nuevo de PET, cambia el «Tipo» en la pestaña 2' : '') + '.';
   };
 
   // --- Secuencia: cuántos envases seguidos por tanda y cada cuántos empieza la siguiente ---
@@ -2033,14 +2072,20 @@
   const getPresetEnv = (name = cfg.activePreset) => {
     cfg.presetEnv = cfg.presetEnv || {};
     let e = cfg.presetEnv[name];
+    const pet = tipoPreset(name) === 'pet';
     if (!e) {
-      const base = /\bBIB\b|\bVIP\b/.test(U(name)) ? (/20/.test(name) ? 'bib20' : 'bib10') : 'bidones';
+      const base = pet ? 'pet' : /\bBIB\b|\bVIP\b/.test(U(name)) ? (/20/.test(name) ? 'bib20' : 'bib10') : 'bidones';
       e = { base, t1: '08:00', t2: base === 'bidones' ? '09:30' : '12:00', e1: '1', e2: base === 'bidones' ? '98' : '120', peso: '', p: envBaseDefaults(base), f: {} };
       const s = adivinaSecuencia(name);
       if (s) ponSecuencia(e, s.tanda, s.salto);
       cfg.presetEnv[name] = e;
     }
-    if (!ENV_BASES[e.base]) e.base = 'bidones';
+    // por horas o por envases lo dice siempre el formato: ya viene con el preset
+    if (pet) { e.base = 'pet'; e.sinNum = true; e.cada = 60; }
+    else {
+      if (!ENV_BASES[e.base] || e.base === 'pet') e.base = 'bidones';
+      if (e.sinNum) { delete e.sinNum; delete e.cada; }
+    }
     if (!e.p) e.p = envBaseDefaults(e.base);
     if (!e.f) e.f = {};
     return e;
@@ -2097,18 +2142,16 @@
     // de dónde a dónde iba el parte grabado: luego él pone las de cada día
     const horas = llenos.map(x => x.hhmm).filter(Boolean);
     const info = { leidos: envs.length, llenos: llenos.length, nums: [], etiqueta: '', ultimo: null, seq: null, duda: '', params: 0, noOk: [], sinNum: false, cada: 0 };
-    if (!llenos.length) return info;
+    // lo recién grabado dice si es PET; lo que se eligiera a mano antes ya no hace falta
+    if (cfg.presetEnv && cfg.presetEnv[preset]) delete cfg.presetEnv[preset].baseMano;
+    if (envs.some(x => x.campos.some(f => RE_PET.test(f.cLbl))) && tipoPreset(preset) !== 'pet') { const x = getPresetEnv(preset); x.base = 'pet'; x.baseMano = true; }
     const e = getPresetEnv(preset);
+    info.sinNum = !!e.sinNum;
+    if (!llenos.length) return info;
 
-    e.sinNum = info.sinNum = !envs.some(x => x.tieneNum);
     const seguidos = envs.filter(x => !x.ultimo);
-    if (info.sinNum) {
-      const hs = seguidos.map(x => x.hhmm).filter(Boolean).map(toSec);
-      const difs = hs.slice(1).map((h, i) => (h - hs[i] + 86400) % 86400).filter(x => x > 0).sort((a, b) => a - b);
-      if (difs.length) e.cada = M.max(5, M.round(difs[(difs.length / 2) | 0] / 300) * 5);
-      if (!e.cada) e.cada = 60;
-      info.cada = e.cada;
-    } else {
+    if (info.sinNum) info.cada = e.cada;
+    else {
       info.nums = seguidos.map(x => x.num).filter(x => x != null);
       info.etiqueta = (envs.find(x => x.etiqueta) || {}).etiqueta || '';
       const u = envs.find(x => x.ultimo && x.num != null);
@@ -2150,7 +2193,7 @@
       if (v) info.params++;
     }
     addLog('ok', `🧪 Envasado grabado de ${llenos.length} controles: ${e.orden.map(id => `${e.campos[id].lbl}: ${valorId(e, id) || '(vacío)'}`).join(' · ')}`.slice(0, 900));
-    addLog(info.duda ? 'warn' : 'ok', info.sinNum ? `🔢 Sin número de envase: un control cada ${e.cada} min`
+    addLog(info.duda ? 'warn' : 'ok', info.sinNum ? '⏱️ PET: un control cada 60 min desde el primero'
       : `🔢 Números leídos en "${info.etiqueta}": ${info.nums.join(', ') || '(ninguno)'}${info.ultimo ? ` … ${info.ultimo}` : ''} → ${info.seq ? `${info.seq.tanda} por tanda, cada ${info.seq.salto}` : 'no sale una secuencia clara'}${info.duda ? ' (por confirmar)' : ''}`);
     return info;
   };
@@ -2169,21 +2212,27 @@
     else env.f[id] = v;
   };
   const idDe = (c) => { const pr = paramFor(c); return pr ? pr.id : isPesoLabel(c.cLbl) ? 'peso' : c.cLbl; };
-  const nombreId = (env, id) => ((env.campos || {})[id] || {}).lbl || (ENV_PARAMS.find(p => p.id === id) || {}).name || (id === 'peso' ? 'Peso' : id);
+  const nombreId = (env, id) => ((env.campos || {})[id] || {}).lbl || (env.base === 'pet' && NOMBRES_PET[id]) || (ENV_PARAMS.find(p => p.id === id) || {}).name || (id === 'peso' ? 'Peso' : id);
 
   // Lista de parámetros de este preset, en el orden de Solved si se ha grabado
   const idsEnv = (env) => {
     if (env.orden && env.orden.length) return env.orden;
+    if (env.base === 'pet') {                                        // sin grabar: lo que pide el PET y, detrás, lo que hubiera de más
+      const ya = new Set(PARAMS_PET.map(normLbl));
+      return [...PARAMS_PET, ...Object.keys(env.f || {}).filter(k => !ya.has(normLbl(k)) && ya.add(normLbl(k)))];
+    }
     const fijos = ENV_PARAMS.filter(pr => !(pr.bib && env.base === 'bidones') && !(pr.bidones && env.base !== 'bidones')).map(p => p.id);
     return ['peso', ...fijos, ...Object.keys(env.f || {})];
   };
 
   // Un solo control abierto → al preset. Respeta el margen que ya tuviera cada parámetro
   const grabaUnEnvase = async () => {
+    const pag = tipoPagina(), pre = tipoPreset();
+    if (pre && otroTipo(pag) && !confirm(textoOtroTipo(pag) + '\n\n¿Lo grabo en este de todas formas?')) return null;
     const l = await leeEnvasado(false);
-    const env = getPresetEnv();
+    let env = getPresetEnv();
+    if (pag && pag !== pre) { env.base = pag === 'pet' ? 'pet' : 'bidones'; env.baseMano = true; env = getPresetEnv(); }
     let n = 0;
-    env.sinNum = !l.tieneNum;
     const orden = [], campos = {};
     for (const f of l.campos) {
       orden.push(f.id);
@@ -2195,7 +2244,6 @@
       n++;
     }
     env.orden = orden; env.campos = campos;
-    if (env.sinNum && !env.cada) env.cada = 60;
     saveCfg();
     return n;
   };
@@ -2307,18 +2355,29 @@
   // =========================================================================
   // LA TIRADA DE ENVASADO: POR DÓNDE VA Y QUÉ TOCA
   // =========================================================================
-  // Pasos de la tirada. ev = número de envase; en los formatos sin número (PET) solo hay hora
-  const pasosEnv = (env) => {
-    const s1 = toSec(env.t1);
-    let s2 = toSec(env.t2);
-    if (s2 < s1) s2 += 86400;
-    if (!env.sinNum) return secuenciaEnv(env).map(ev => ({ ev, seg: null }));
-    const paso = M.max(1, +env.cada || 60) * 60, l = [];
-    for (let s = s1; s <= s2 && l.length < 300; s += paso) l.push({ ev: null, seg: s });
-    return l;
-  };
+  // Pasos de la tirada por número de envase. En el PET solo hay hora: ver horasPET
+  const pasosEnv = (env) => secuenciaEnv(env).map(ev => ({ ev, seg: null }));
   const marcaEnv = () => (cfg.envLast && cfg.envLast.parte === parteId()) ? cfg.envLast : null;
   const nombrePaso = (p) => p.ev != null ? 'envase ' + p.ev : 'control de las ' + fromSec(p.seg);
+
+  // --- PET ---
+  // Primera hora y hora de fin valen para el parte en el que él las escribe; las de otro día no cuentan
+  const deEste = (env, cual) => env[cual + 'De'] === parteId();
+  const ponHoraPET = (env, cual, v) => { if (v) { env[cual] = v; env[cual + 'De'] = parteId(); } else delete env[cual + 'De']; saveCfg(); };
+  const marcaPET = () => { const m = marcaEnv(); return m && m.date === cfg.date && m.sec != null ? +m.sec : null; };
+  // Controles que tocan ya: una hora después del último (o la primera hora, si no hay ninguno) y desde ahí cada 60 minutos,
+  // hasta la hora de fin o hasta ahora. Nunca uno de una hora que todavía no ha llegado.
+  // Si se paró la línea, una primera hora posterior a ese siguiente control manda: se vuelve a contar desde ella
+  const horasPET = (env, ult) => {
+    const s1 = deEste(env, 't1') ? toSec(env.t1) : null;
+    const ini = ult == null ? s1 : M.max(ult + HORA_PET, s1 || 0);
+    const ahora = cfg.date === TODAY() ? toSec(NOW_HHMM()) : null;
+    const fin = deEste(env, 't2') ? toSec(env.t2) : ahora;
+    const l = [];
+    if (ini != null && fin != null) for (let s = ini; s <= (ahora == null ? M.min(fin, 86399) : M.min(fin, ahora)); s += HORA_PET) l.push(s);
+    return { ini, fin, ahora, l };
+  };
+  const cuantosPET = (l) => `${resumeLista(l.map(fromSec))} (${l.length} ${l.length === 1 ? 'control' : 'controles'})`;
 
   // Si "Hora fin = actual" está puesto, la hora de fin no se queda atrás
   const syncHoraFin = (env, minSeg = null) => {
@@ -2350,9 +2409,9 @@
 
   // Deja abierto el control por el que hay que seguir y dice qué envase toca
   const preparaEnvasado = async (env, st) => {
-    const m = marcaEnv();
+    const m = marcaEnv(), pet = !!env.sinNum;
     let visto = enEnvasado() ? await inspecciona() : null, previo = null;
-    if (!visto || (!visto.lleno && !m)) {
+    if (!visto || (!visto.lleno && (!m || pet))) {
       if (!onIndexPage()) await volverALista();
       ultimaLista = findSectionListItems();
       const l = paraPlan(ultimaLista.filter(x => x.tipo === 'env'));
@@ -2364,7 +2423,9 @@
         if (mal) return stopFlag ? null : { aviso: `${l[i].title}: ${mal}` };
         const x = await inspecciona();
         if (i === l.length - 1) visto = x;
-        if (x.lleno || m) { previo = x; if (i === l.length - 1) break; await volverALista(); break; }
+        // el primero lo ha hecho él a mano: su hora es la primera hora
+        if (pet && !i && x.lleno && x.seg != null && !deEste(env, 't1')) ponHoraPET(env, 't1', fromSec(x.seg));
+        if (x.lleno || (m && !pet)) { previo = x; if (i === l.length - 1) break; await volverALista(); break; }
         if (i === 0 && l.length === 1) break;
         await volverALista();
       }
@@ -2372,33 +2433,37 @@
       if (!enEnvasado()) { const mal = await abreSeccion(l[l.length - 1]); if (mal) return { aviso: `${l[l.length - 1].title}: ${mal}` }; }
     }
     if (stopFlag) return null;
-    if (getCards().length >= 3) {
-      const conNum = getCards().some(esNumEnvase);
-      if (!conNum !== !!env.sinNum) { env.sinNum = !conNum; if (env.sinNum && !env.cada) env.cada = 60; saveCfg(); }
-    }
+    // Por horas solo el PET. Si el parte y el preset no son del mismo tipo, no se toca nada
+    let pag = '';
+    for (let t = 0; t < 12 && !stopFlag && !(pag = tipoPagina()); t++) await W(250);
+    if (stopFlag) return null;
+    if (otroTipo(pag)) return { aviso: textoOtroTipo(pag) + ' No he tocado nada.' };
+    if (!pag && !env.sinNum) return { aviso: 'En este control no encuentro la casilla del número de envase, así que no he tocado nada. Sube el diagnóstico desde la pestaña Log y lo arreglo.' };
     if (!env.sinNum && !hayS(env)) return { aviso: 'Elige primero cómo van los envases (1, 11, 21… o 1, 2, 11, 12…) en esta pestaña.' };
     if (!(await confirmPresetFit())) return null;
 
     const leido = visto.lleno ? visto : previo && previo.lleno ? previo : null;
+    // se paró con un control a medio rellenar y sigue abierto: se termina ese antes de pasar al siguiente
+    const med = cfg.envMedias && cfg.envMedias.parte === parteId() ? cfg.envMedias : null;
+    if (env.sinNum) {                                                 // PET: solo cuenta la hora del último control; las que tocan las saca ajustaPET
+      if (med && visto.lleno && visto.seg === med.seg) return { pet: true, medio: med.seg, ult: marcaPET(), nuevo: false };
+      const ult = leido && leido.seg != null ? leido.seg : marcaPET();
+      if (leido && ult == null && !deEste(env, 't1')) return { aviso: 'El último control está hecho, pero no consigo leerle la hora. Pon en «Primer control» la hora del siguiente y vuelve a pulsar.' };
+      return { pet: true, medio: null, ult, nuevo: visto.lleno };
+    }
     const s1 = toSec(env.t1);
     let ev = m ? +m.ev || 0 : 0, seg = m && m.date === cfg.date && m.sec != null ? relSec(+m.sec, s1) : null;
-    if (leido && (env.sinNum ? leido.seg != null && (seg == null || relSec(leido.seg, s1) > seg) : (leido.num || 0) > ev)) {
+    if (leido && (leido.num || 0) > ev) {
       ev = leido.num || 0;
       seg = leido.seg != null ? relSec(leido.seg, s1) : null;
     }
     const pasos = pasosEnv(env);
-    // se paró con un control a medio rellenar y sigue abierto: se termina ese antes de pasar al siguiente
-    const med = cfg.envMedias && cfg.envMedias.parte === parteId() ? cfg.envMedias : null;
-    if (med && (env.sinNum ? visto.seg === med.seg : visto.num === med.ev)) {
-      const k = pasos.findIndex(p => env.sinNum ? p.seg % 86400 === med.seg : p.ev === med.ev);
+    if (med && visto.num === med.ev) {
+      const k = pasos.findIndex(p => p.ev === med.ev);
       if (k >= 0) return { pasos, i: k, nuevo: false, antes: { ev: m ? +m.ev || 0 : 0, seg: m && m.date === cfg.date && m.sec != null ? relSec(+m.sec, s1) : null } };
     }
-    const i = env.sinNum ? pasos.findIndex(p => seg == null || p.seg > seg + 30) : pasos.findIndex(p => p.ev > ev);
-    if (i < 0) {
-      return { aviso: env.sinNum
-        ? `El último control es de las ${fromSec(seg)} y toca uno cada ${env.cada} min: el siguiente es a las ${fromSec(seg + env.cada * 60)}. Si ya ha pasado, pon esa hora como hora de fin.`
-        : `Ya está hecha toda la tirada: el último es el ${ev} y el Total es ${env.e2}. Si hay más envases, sube el Total.` };
-    }
+    const i = pasos.findIndex(p => p.ev > ev);
+    if (i < 0) return { aviso: `Ya está hecha toda la tirada: el último es el ${ev} y el Total es ${env.e2}. Si hay más envases, sube el Total.` };
     return { pasos, i, nuevo: visto.lleno, antes: { ev, seg } };
   };
 
@@ -2497,7 +2562,10 @@
       addLog('err', '❌ Envasado parado: ' + e.message);
     }
     r.parado = stopFlag;
-    if (r.hechos.length) syncHoraFin(env, t);
+    if (r.hechos.length) {
+      if (!env.sinNum) syncHoraFin(env, t);
+      else if (!deEste(env, 't2')) { env.t2 = fromSec(cfg.date === TODAY() ? M.max(t, toSec(NOW_HHMM())) : t); saveCfg(); }   // para la hora fin del cierre
+    }
     return r;
   };
 
@@ -2681,7 +2749,7 @@
         } catch (x) { return null; }
       })(),
       envLast: cfg.envLast || null,
-      envConfig: (() => { try { return getPresetEnv(); } catch (x) { return null; } })(),
+      envConfig: (() => { try { return { tipo: tipoPreset(), pagina: tarjetas.length ? tipoPagina() : tipoLista(lista), ...getPresetEnv() }; } catch (x) { return null; } })(),
       envJumpMin: cfg.envJumpMin,
       envAutoNow: cfg.envAutoNow,
       cierre: { ...cfg.cierre, nombreTurno: cfg.cierre.nombreTurno ? '(nombre)' : '', responsable: cfg.cierre.responsable ? '(nombre)' : '', limpiezaMem: Object.keys(cfg.cierre.limpiezaMem || {}).length },
@@ -2830,7 +2898,7 @@
       ent.turnos = { t1: Number(hoy.t1 || 0), t2: Number(hoy.t2 || 0), t3: Number(hoy.t3 || 0) };
       ent.nombreTurno = cfg.cierre.nombreTurno || '';
       ent.mermas = { p: Number(hoy.merma1 || 0), s: Number(hoy.merma2 || 0), t: Number(hoy.merma3 || 0) };
-      ent.horaInicio = env.t1 || '';
+      ent.horaInicio = env.sinNum && !deEste(env, 't1') ? '' : env.t1 || '';
       ent.horaFin = hoy.horaFin || env.t2 || '';
       if (extra.envases != null) ent.envases = Number(extra.envases) || 0;
       if (extra.incidencias != null) ent.incidencias = Number(extra.incidencias) || 0;
@@ -3372,8 +3440,9 @@
   // =========================================================================
   const vistaTirada = (env) => {
     if (env.sinNum) {
-      const l = pasosEnv(env).map(p => fromSec(p.seg));
-      return `→ ${resumeLista(l)} (${l.length} controles)`;
+      const h = horasPET(env, marcaPET());
+      if (h.ini == null) return 'Pon la hora del primer control. Si ya lo has hecho en Solved, la cojo de ahí.';
+      return h.l.length ? `→ Tocan: ${cuantosPET(h.l)}` : `→ El siguiente es a las ${fromSec(h.ini)}`;
     }
     if (!hayS(env)) return '⚠️ Elige cómo van los envases';
     const sq = secuenciaEnv(env);
@@ -3430,14 +3499,14 @@
     const nodos = [E('div', `${r.datos} datos y ${r.fotos.length} fotos de ${r.secs} secciones.`, 'font-size:12.5px;color:#334155')];
     if (i && i.llenos) {
       const b = E('div', '', `border:2px solid ${i.duda ? '#f59e0b' : '#86efac'};border-radius:8px;padding:8px;margin:7px 0`);
-      if (i.sinNum) b.append(E('div', `Este formato no lleva número de envase: un control cada ${i.cada} min. Lo puedes cambiar en la pestaña 2.`, 'font-size:12.5px;font-weight:700'));
+      if (i.sinNum) b.append(E('div', '⏱️ Es PET: un control de envasado cada hora, contando desde el primero.', 'font-size:12.5px;font-weight:700;color:#166534'));
       else {
         const leido = i.nums.length ? `He leído los envases ${i.nums.join(', ')}${i.ultimo ? ' … ' + i.ultimo : ''}.` : 'No he podido leer el número de los envases.';
         b.append(E('div', leido + (i.duda ? ' No lo tengo claro: elige tú cómo van en este formato.' : ' Van así:'), `font-size:12.5px;font-weight:700;color:${i.duda ? '#92400e' : '#166534'};margin-bottom:4px`),
           selectorSecuencia(env));
       }
       nodos.push(b, LISTA('Valores leídos en los controles de envasado (pon el margen en la pestaña 2)', idsEnv(env).filter(id => valorId(env, id)).map(id => `${nombreId(env, id)}: ${valorId(env, id) === 'ALT' ? 'alterna A / B' : valorId(env, id)}`), '#166534', '#f0fdf4'));
-    } else if (i) nodos.push(NOTA('Los controles de envasado de este parte están vacíos. Cuando los tengas hechos, vuelve a grabarlo y se añaden.', '#92400e', '#fffbeb'));
+    } else if (i) nodos.push(NOTA('Los controles de envasado de este parte están vacíos. Cuando los tengas hechos, vuelve a grabarlo y se añaden.' + (i.sinNum ? ' Al ser PET, irán uno cada hora.' : ''), '#92400e', '#fffbeb'));
     nodos.push(
       LISTA('No se ha podido grabar', [...r.fallos, ...r.fotosKo.map(f => `Foto ${f.lbl}: ${f.motivo}`)], '#b91c1c', '#fef2f2'),
       LISTA('Estaba en NO OK y así se copiará', r.noOk.map(k => k.replace(' :: ', ' → ')), '#92400e', '#fffbeb'),
@@ -3473,8 +3542,8 @@
       return vuelcaLecturas(cfg.activePreset, { [sec]: l }, () => true);
     });
     await render();
-    if (!r) return;
-    if (r.env != null) alert(r.env ? `✅ Grabados ${r.env} datos de envasado en "${cfg.activePreset}".` : 'No hay datos contestados.');
+    if (!r || r.env === null) return;
+    if (r.env !== undefined) alert(r.env ? `✅ Grabados ${r.env} datos de envasado en "${cfg.activePreset}".` : 'No hay datos contestados.');
     else alert(`✅ Grabados ${r.datos} datos en "${cfg.activePreset}".` + (r.fotos.length ? `\n\n📸 Fotos: ${r.fotos.join(', ')}` : '') + (r.fotosKo.length ? `\n\n⚠️ Fotos que no se pudieron leer:\n- ${r.fotosKo.map(f => `${f.lbl}: ${f.motivo}`).join('\n- ')}` : ''));
   };
 
@@ -3704,7 +3773,7 @@
   // PESTAÑA 2: CONTROL DE ENVASADO
   // =========================================================================
   // Repaso de una vez por parte: los valores que se van a poner en todos los controles
-  const firmaEnv = (env) => J.stringify([cfg.activePreset, env.sinNum ? ['h', env.cada] : [env.tanda, env.salto], idsEnv(env).map(id => valorId(env, id))]);
+  const firmaEnv = (env) => J.stringify([cfg.activePreset, env.sinNum ? ['h', 60] : [env.tanda, env.salto], idsEnv(env).map(id => valorId(env, id))]);
   const textoValor = (v) => {
     if (v === 'ALT') return 'alterna A / B';
     const [c, g] = splitPM(v), t = rangeTxt(c, g);
@@ -3719,7 +3788,8 @@
     const vacios = [...pide].filter(id => !valorId(env, id));
     const p = prep.pasos[prep.i];
     const v = await pantalla('Repasa antes de empezar', [
-      NOTA((env.sinNum ? `Un control cada ${env.cada} min: ` : 'Envases: ') + vistaTirada(env).replace('→ ', '') + `\nDe ${env.t1} a ${env.t2}\n` +
+      NOTA(env.sinNum ? `PET, un control cada hora: ${cuantosPET((semi ? [p] : prep.pasos).map(x => x.seg))}` + (prep.antes.seg != null ? `\nEl último hecho es el de las ${fromSec(prep.antes.seg)}` : '')
+        : 'Envases: ' + vistaTirada(env).replace('→ ', '') + `\nDe ${env.t1} a ${env.t2}\n` +
         `Empiezo por el ${nombrePaso(p)}${prep.antes.ev ? ` (el último es el ${prep.antes.ev})` : ''}`, '#0c4a6e', '#e0f2fe'),
       LISTA('¿Son los valores de la gráfica de hoy?', llenos.map(id => `${nombreId(env, id)}: ${textoValor(valorId(env, id))}`)),
       LISTA('Sin valor (se quedarán vacías)', vacios.map(id => nombreId(env, id)), '#b91c1c', '#fef2f2')
@@ -3730,11 +3800,51 @@
     return true;
   };
 
+  // PET: con la hora del último control, qué horas tocan. Solo pregunta lo que falte. false = no hay nada que hacer
+  const pideHora = async (titulo, txt, valor) => {
+    const i = INP('time', valor, '', 'width:100%;font-size:20px;padding:10px;box-sizing:border-box');
+    const v = await pantalla(titulo, [NOTA(txt), i], [{ txt: 'Cancelar', bg: '#64748b', v: 0 }, { txt: '✅ Seguir', bg: '#16a34a', v: 1 }]);
+    return v ? i.value : '';
+  };
+  const ajustaPET = async (env, prep) => {
+    const ya = prep.medio != null ? prep.medio : prep.ult;
+    if (ya == null && !deEste(env, 't1')) {
+      const v = await pideHora('¿A qué hora es el primer control?', 'Desde esa hora va un control cada 60 minutos.', cfg.date === TODAY() ? NOW_HHMM() : '');
+      if (!v) return false;
+      ponHoraPET(env, 't1', v);
+    }
+    let h = horasPET(env, ya);
+    if (h.fin == null) {
+      const v = await pideHora('¿A qué hora terminó el envasado?', 'La fecha del panel no es la de hoy, así que no sé hasta qué hora hacer controles.', '');
+      if (!v) return false;
+      ponHoraPET(env, 't2', v);
+      h = horasPET(env, ya);
+    }
+    if (prep.medio != null) h.l.unshift(prep.medio);                  // primero se acaba el que se quedó a medias
+    if (!h.l.length) {
+      const hecho = ya != null ? `El último control es el de las ${fromSec(ya)}. ` : '';
+      if (h.ini >= 86400) { await pantalla('Cambio de día', [NOTA(hecho + 'El siguiente ya cae en el día de después: cambia la fecha de arriba y pon en «Primer control» la hora que toca.')], [{ txt: 'Cerrar', bg: '#0284c7', v: 1 }]); return false; }
+      if (!deEste(env, 't2') || h.ini <= toSec(env.t2)) {
+        if (!(await pantalla('Todavía no toca', [NOTA(`${hecho}El siguiente es a las ${fromSec(h.ini)} y son las ${fromSec(h.ahora)}.`)],
+          [{ txt: 'Esperar', bg: '#0284c7', v: 0 }, { txt: `Hacer ya el de las ${fromSec(h.ini)}`, bg: '#64748b', v: 1 }]))) return false;
+        h.l = [h.ini];
+      } else {
+        if (!(await pantalla('Envasado terminado', [NOTA(`${hecho}Has puesto que el envasado acaba a las ${env.t2} y el siguiente sería a las ${fromSec(h.ini)}.`)],
+          [{ txt: 'Dejarlo así', bg: '#0284c7', v: 0 }, { txt: 'Quitar la hora de fin', bg: '#64748b', v: 1 }]))) return false;
+        ponHoraPET(env, 't2', '');
+        return ajustaPET(env, prep);
+      }
+    }
+    Object.assign(prep, { pasos: h.l.map(seg => ({ ev: null, seg })), i: 0, antes: { ev: 0, seg: prep.ult } });
+    return true;
+  };
+
   const uiEnvasado = async (semi) => {
     const env = getPresetEnv();
-    syncHoraFin(env);
+    if (!env.sinNum) syncHoraFin(env);
     const prep = await conBarra('Mirando por dónde va la tirada…', '#0369a1', st => preparaEnvasado(env, st));
     if (!prep || prep.aviso) { await render(); if (prep) alert(prep.aviso); return; }
+    if (prep.pet && !(await ajustaPET(env, prep))) { await render(); return; }
     if (!(await confirmaEnvasado(env, prep, semi))) { await render(); return; }
     const r = await conBarra('Rellenando envasado…', '#15803d', st => correEnvasado(env, prep, semi, st));
     if (!r) { await render(); return; }
@@ -3755,28 +3865,25 @@
   const proximos = (env) => {
     const m = marcaEnv();
     if (!m) return '';
-    const l = pasosEnv(env), seg = m.date === cfg.date && m.sec != null ? relSec(+m.sec, toSec(env.t1)) : null;
-    const i = env.sinNum ? l.findIndex(p => seg == null || p.seg > seg + 30) : l.findIndex(p => p.ev > (+m.ev || 0));
-    if (i < 0) return env.sinNum && seg != null ? ': ' + fromSec(seg + env.cada * 60) : ' (tirada completa)';
-    if (env.sinNum) return ': ' + fromSec(l[i].seg);
+    if (env.sinNum) { const h = horasPET(env, marcaPET()); return h.ini == null ? '' : ': ' + fromSec(h.ini); }
+    const l = pasosEnv(env), i = l.findIndex(p => p.ev > (+m.ev || 0));
+    if (i < 0) return ' (tirada completa)';
     return ': ' + (+env.tanda > 1 && l[i + 1] && l[i + 1].ev === l[i].ev + 1 ? `${l[i].ev} y ${l[i + 1].ev}` : l[i].ev);
   };
 
   const pintaEnvase = async () => {
-    const env = getPresetEnv();
     const sv = () => saveCfg();
     const LB = 'font-size:12px;font-weight:600;width:92px';
     const SELCSS = 'flex:1;min-width:0;padding:6px;border:1px solid #cbd5e1;border-radius:5px;font-size:12.5px;background:#fff;color:#0f172a';
-    const dentro = enEnvasado();
-    if (dentro && getCards().length >= 3) {
-      const conNum = getCards().some(esNumEnvase);
-      if (!conNum !== !!env.sinNum) { env.sinNum = !conNum; if (env.sinNum && !env.cada) env.cada = 60; sv(); }
-    }
+    const env = getPresetEnv(), dentro = enEnvasado();
+    // el parte abierto es de un tipo y el preset de otro: se avisa aquí, antes de pulsar nada
+    const pag = dentro ? tipoPagina() : onIndexPage() ? tipoLista(findSectionListItems()) : '';
 
     const pSel = E('select', '', SELCSS + ';font-weight:bold;border-color:#0284c7;background:#f0f9ff;color:#0369a1');
     Object.keys(cfg.presets).forEach(name => { const o = E('option', name); o.value = name; o.selected = name === cfg.activePreset; pSel.append(o); });
     pSel.onchange = () => { cfg.activePreset = pSel.value; saveCfg(); render(); };
     body.append(ROW(E('span', 'Preset:', LB), pSel));
+    if (otroTipo(pag)) body.append(NOTA('⚠️ ' + textoOtroTipo(pag), '#92400e', '#fffbeb'));
 
     if (!env.orden) {                                                 // sin grabar: el tipo decide qué parámetros se enseñan
       const bSel = E('select', '', SELCSS + ';font-weight:bold');
@@ -3784,27 +3891,32 @@
       bSel.onchange = () => {
         const oldDef = envBaseDefaults(env.base), nb = bSel.value, def = envBaseDefaults(nb);
         env.base = nb;
+        env.baseMano = true;
         for (const k in def) if (!env.p[k] || env.p[k] === oldDef[k]) env.p[k] = def[k];
-        if (nb !== 'bidones' && !(env.tanda === 1 && env.salto > 1)) ponSecuencia(env, 1, 30);
+        if (/^bib/.test(nb) && !(env.tanda === 1 && env.salto > 1)) ponSecuencia(env, 1, 30);
         saveCfg(); render();
       };
       body.append(ROW(E('span', 'Tipo:', LB), bSel));
     }
 
     const dI = INP('date', cfg.date); dI.onchange = () => { cfg.date = dI.value || TODAY(); sv(); };
-    const t1I = INP('time', env.t1), t2I = INP('time', env.t2);
+    // en el PET las horas son de cada parte: si no las ha puesto en este, salen vacías
+    const t1I = INP('time', env.sinNum && !deEste(env, 't1') ? '' : env.t1), t2I = INP('time', env.sinNum && !deEste(env, 't2') ? '' : env.t2);
     let selSec = null, vista = null;
     const repinta = () => { if (selSec) selSec.repinta(); if (vista) vista.textContent = vistaTirada(env); botones(); };
-    t1I.oninput = t1I.onchange = () => { env.t1 = t1I.value.trim() || env.t1; sv(); repinta(); };
-    t2I.oninput = t2I.onchange = () => { env.t2 = t2I.value.trim() || env.t2; sv(); repinta(); };
-    body.append(ROW(E('span', 'Fecha/Horas:', LB), dI, t1I, t2I));
-
     if (env.sinNum) {
-      const cI = INP('number', String(env.cada || 60), '60', 'max-width:80px');
-      cI.oninput = () => { env.cada = M.max(1, +cI.value || 60); sv(); repinta(); };
-      vista = E('div', vistaTirada(env), 'font-size:12px;font-weight:700;color:#0f766e;margin:0 0 4px 2px');
-      body.append(ROW(E('span', 'Un control cada:', LB), cI, E('span', 'min (sin número de envase)', 'font-size:12px;color:#475569')), vista);
+      t1I.oninput = t1I.onchange = () => { ponHoraPET(env, 't1', t1I.value.trim()); repinta(); };
+      t2I.oninput = t2I.onchange = () => { ponHoraPET(env, 't2', t2I.value.trim()); repinta(); };
+      dI.addEventListener('change', () => repinta());
+      vista = E('div', vistaTirada(env), 'font-size:12.5px;font-weight:700;color:#0f766e;margin:2px 0 6px 2px');
+      body.append(NOTA('⏱️ PET: un control cada hora, contando desde el primero.', '#115e59', '#ccfbf1'),
+        ROW(E('span', 'Fecha:', LB), dI),
+        ROW(E('span', 'Primer control:', LB), t1I, E('span', 'Fin:', 'font-size:12px;font-weight:600'), t2I),
+        E('div', 'Fin vacío = hasta la hora de ahora.', 'font-size:11px;color:#475569;margin:0 0 2px 2px'), vista);
     } else {
+      t1I.oninput = t1I.onchange = () => { env.t1 = t1I.value.trim() || env.t1; sv(); repinta(); };
+      t2I.oninput = t2I.onchange = () => { env.t2 = t2I.value.trim() || env.t2; sv(); repinta(); };
+      body.append(ROW(E('span', 'Fecha/Horas:', LB), dI, t1I, t2I));
       const e1I = INP('number', env.e1, 'Desde'), e2I = INP('number', env.e2, 'Total');
       e1I.oninput = e1I.onchange = () => { env.e1 = e1I.value.trim(); sv(); repinta(); };
       e2I.oninput = e2I.onchange = () => { env.e2 = e2I.value.trim(); sv(); repinta(); };
@@ -3830,8 +3942,8 @@
       });
       jSel.onchange = () => { cfg.envJumpMin = Number(jSel.value) || 15; sv(); };
       body.append(ROW(E('span', 'Salto semiauto:', LB), jSel, autoNowLbl));
-    } else body.append(ROW(autoNowLbl));
-    body.append(ROW(E('span', 'Pausa envases (s):', LB), pI));
+    }
+    body.append(ROW(E('span', env.sinNum ? 'Pausa (s):' : 'Pausa envases (s):', LB), pI));
 
     // --- Parámetros: valor ± margen, con los nombres y el orden de Solved si el preset está grabado ---
     const pmRow = (label, get, set, ph, lcss) => {
@@ -3864,7 +3976,7 @@
         const el = INP('text', val);
         el.oninput = () => { ponValorId(env, id, el.value.trim()); sv(); };
         pBox.append(ROW(E('span', nom + ':', css), el));
-      } else pBox.append(pmRow(nom + ':', () => valorId(env, id), v => ponValorId(env, id, v), (pr && pr.ph) || (id === 'peso' ? '250.1' : ''), css));
+      } else pBox.append(pmRow(nom + ':', () => valorId(env, id), v => ponValorId(env, id, v), (!env.sinNum && pr && pr.ph) || (id === 'peso' ? '250.1' : ''), css));
     }
     if (cfg.abiertos.env_params === undefined) cfg.abiertos.env_params = true;
     body.append(FOLD('⚙️ Parámetros de envasado (valor ± margen)', 'env_params', pBox));
@@ -3874,7 +3986,7 @@
     corrBox.append(E('div', 'Cambia UN dato en todos los controles de envasado que ya estén rellenados. No toca nada más.',
       'font-size:11px;color:#475569;margin-bottom:6px'));
     const corrSel = E('select', '', 'width:100%;padding:7px;font-size:12px;border:1px solid #cbd5e1;border-radius:6px;margin-bottom:5px');
-    const opciones = ['peso', ...idsEnv(env).filter(id => id !== 'peso')].filter(id => {
+    const opciones = [...(env.sinNum ? [] : ['peso']), ...idsEnv(env).filter(id => id !== 'peso')].filter(id => {
       const pr = ENV_PARAMS.find(p => p.id === id);
       return !(pr && pr.chip) && ((env.campos || {})[id] || {}).k !== 'chip';
     }).map(id => ({ id, nombre: id === 'peso' ? 'Peso del envase' : nombreId(env, id) }));
@@ -3905,7 +4017,7 @@
     }, 'width:100%;padding:9px;font-size:12px'));
     body.append(FOLD('🔧 Corregir un dato ya puesto', 'env_corregir', corrBox));
 
-    if (dentro) body.append(ROW(BTN('🔴 Grabar este envase al preset', '#dc2626', uiGrabarSeccion, 'flex:1')));
+    if (dentro) body.append(ROW(BTN(env.sinNum ? '🔴 Grabar este control al preset' : '🔴 Grabar este envase al preset', '#dc2626', uiGrabarSeccion, 'flex:1')));
 
     const m = marcaEnv();
     if (m) {
