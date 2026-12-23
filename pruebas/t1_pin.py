@@ -1,0 +1,30 @@
+import sys; sys.path.insert(0,'.')
+from banco import *; import plantillas as P
+servidor(); s=open(SCRIPT,encoding='utf-8').read()
+DB['partes']={'A':P.pet(True)}
+TOK='github_pat_BUENO'; PIN=PIN_PRUEBA
+def ok(n,c,x=''): print(('OK   ' if c else 'MAL  ')+n, x if not c else ''); return c
+def almacen(t): return t.pg.evaluate("JSON.stringify(Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)])))")
+with sync_playwright() as p:
+    br=navegador(p); t=Tablet(br,s); t.siembra(cfg=json.load(open('presets_v716.json')), gh={'repo':'akramjabbari95-afk/solved','branch':'main','token':TOK})
+    t.abre('A'); t.corre()
+    tx=t.panel(); ok('primera vez: pide crear PIN y no enseña nada más','Crea un PIN' in tx and 'Inicio' not in tx, tx)
+    i=t.pg.locator('#sv003_panel input'); i.nth(0).fill('111111'); i.nth(1).fill('222222'); t.pg.wait_for_timeout(300); ok('si no coinciden, avisa','no coinciden' in t.panel())
+    t.pin(PIN); ok('entra','1.Inicio' in t.panel(), t.panel()[:200])
+    t.pg.wait_for_timeout(700); a=almacen(t)
+    ok('el PIN no está en la tablet a la vista', PIN not in a); ok('el token no está a la vista', TOK not in a)
+    ok('logs sin PIN ni token', all(PIN not in x and TOK not in x for x in t.log()))
+    t.boton('Minimizar'); t.pg.wait_for_timeout(200); t.pg.locator('#sv003_pill [data-abrir]').click(); t.pg.wait_for_timeout(300); ok('minimizar y volver no pide PIN','1.Inicio' in t.panel())
+    t.boton('Minimizar'); t.corre(); ok('con la pastilla puesta, el marcador lo reabre sin PIN','1.Inicio' in t.panel())
+    t.boton('✕'); t.pg.wait_for_timeout(200); ok('cerrado', t.pg.locator('#sv003_panel').count()==0)
+    t.corre(); tx=t.panel(); ok('tras cerrar con la cruz pide PIN','Escribe el PIN' in tx and '1.Inicio' not in tx, tx)
+    t.pg.locator('#sv003_panel input').fill('000000'); x=t.esperaTxt('incorrecto',20); ok('PIN malo','1 de 5' in x, x)
+    t.pin(PIN,crea=False); ok('PIN bueno entra','1.Inicio' in t.panel())
+    t.boton('GH'); t.pg.wait_for_timeout(300); t.pg.evaluate("[...document.querySelectorAll('#sv003_panel details')].forEach(d=>d.open=true)"); t.boton('Probar conexi'); x=t.esperaTxt('Conectado',15); ok('el token sigue funcionando tras entrar','sin token' not in x, x[-300:])
+    t.boton('Minimizar'); t.pg.locator('#sv003_pill span').nth(1).click(); t.corre(); ok('cerrar desde la pastilla también pide PIN','Escribe el PIN' in t.panel())
+    for k in range(5): t.pg.locator('#sv003_panel input').fill('00000%d'%k); t.pg.wait_for_timeout(1500)
+    x=t.panel(); ok('5 fallos: bloquea un rato','Demasiados' in x or 'espera' in x, x)
+    t.pg.locator('#sv003_panel input').fill(PIN); t.pg.wait_for_timeout(1500); ok('ni con el bueno mientras espera','Demasiados' in t.panel(), t.panel())
+    t.pg.locator('#sv003_panel',has_text='olvidado').get_by_text('olvidado').click(); t.pg.locator('#sv003_panel input').fill('malo'); t.boton('Comprobar'); x=t.esperaTxt('inv.lido|401',10); ok('olvido con token malo no deja','Token' in x)
+    t.pg.locator('#sv003_panel input').fill(TOK); t.boton('Comprobar'); t.esperaTxt('Token correcto',10); t.pin(PIN_PRUEBA[::-1]); ok('olvido con token bueno: PIN nuevo','1.Inicio' in t.panel())
+    print('presets', {k:len(v) for k,v in t.cfg()['presets'].items()}, t.cfg()['esquema']); print('log',[x for x in t.log() if 'v8' in x][:2]); print('errores',t.err); br.close()

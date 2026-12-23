@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Solved</title>
+<style>
+ body{margin:0;font:14px sans-serif;background:#f4f6fa}
+ mat-icon{font-size:11px;color:#888}
+ .barra{display:flex;gap:8px;align-items:center;padding:8px;background:#2456c9;color:#fff}
+ .tarj{background:#fff;border:1px solid #ccd;border-radius:8px;margin:8px;padding:10px}
+ solved-control-card-expanded,solved-control-card-collapsed{display:block;background:#fff;border:1px solid #ccd;border-radius:8px;margin:8px;padding:10px}
+ .chip{border:1px solid #99a;border-radius:12px;padding:4px 10px;margin:2px}
+ .bg-transparent{background:transparent}.bg-green-200{background:#bbf7d0}
+ .cdk-overlay-container{position:fixed;left:20px;top:120px;background:#fff;z-index:50}
+ img{width:60px;height:60px}
+ .tarj>div,.tarj button,solved-control-card-expanded>div,solved-control-card-collapsed>div,.barra button{display:flex;gap:6px}
+</style></head><body><div id="app"></div><div class="cdk-overlay-container"></div>
+<script>
+// Copia simulada de Solved: misma forma de lista, tarjetas, buscadores, guardado y "Añadir sección"
+(() => {
+  const app = document.getElementById('app'), ov = document.querySelector('.cdk-overlay-container');
+  const E = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
+  const db = window.__db;                      // { partes: {id: {secs:[...]}} } lo pone la prueba
+  const reg = window.__reg = { guardados: [], abiertas: [], subidas: [] };
+  const id = () => location.pathname.split('/')[3];
+  const parte = () => db.partes[id()];
+  const secIdx = () => { const m = location.pathname.match(/\/section\/(\d+)/); return m ? +m[1] : null; };
+  // modo lento: la dirección cambia ya, las tarjetas viejas siguen un momento, luego ruedecita y al final lo nuevo
+  const nav = (p) => {
+    history.pushState({}, '', p);
+    if (!window.__lento) { pinta(); return; }
+    setTimeout(() => { app.replaceChildren(E('div', 'Cargando')); setTimeout(pinta, 700); }, 450);
+  };
+  window.addEventListener('popstate', () => pinta());
+  const titulo = (s, secs) => {
+    const iguales = secs.filter(x => x.t === s.t);
+    return iguales.length > 1 ? s.t + ' nº' + (iguales.indexOf(s) + 1) : s.t;
+  };
+  const fmt = (c) => {
+    const v = c.v;
+    if (v == null || v === '') return '';
+    if (c.k === 'num' && /^-?\d+([.,]\d+)?$/.test(v)) {
+      let [a, b] = String(v).replace(',', '.').split('.');
+      if (c.miles) a = a.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return b ? a + ',' + b : a;
+    }
+    if (c.k === 'hora') return v.split(' ')[0].split('-').reverse().join('/');
+    if (c.k === 'foto') return v.split('/').pop();
+    return v;
+  };
+  const pintaIndice = () => {
+    const root = document.createElement('solved-checklist-preview-tidy');
+    const secs = parte().secs;
+    secs.forEach((s, i) => {
+      const cd = E('div', null, 'tarj'), fila = E('div');
+      fila.append(E('span', String(i + 1)), document.createTextNode(' '), E('span', titulo(s, secs)), E('mat-icon', 'keyboard_arrow_down'),
+        E('span', s.c.filter(c => c.v).length + '/' + s.c.length), E('span', ' SALA MEZCLAS 2'));
+      const ir = () => nav('/checklist/preview/' + id() + '/section/' + i), cu = s.c.length + ' Controles', fo = window.__forma || 0;
+      let b;
+      if (fo === 1) { b = E('a'); b.append(E('div', cu), E('i', 'navigate_next')); b.style.display = 'flex'; }              // otro icono, sin mat-icon
+      else if (fo === 2) { b = E('div'); const w = E('div'), bb = E('button', cu); bb.append(E('mat-icon', 'chevron_right')); w.append(bb); b.append(w); }   // envuelto en más cajas
+      else if (fo === 3) { b = E('div'); const m = E('button', cu), d = E('button', cu); m.style.display = 'none'; b.append(m, d); }   // versión móvil y de escritorio
+      else if (fo === 4) { b = E('button', cu); }
+      else { b = E('button'); b.append(E('span', cu), E('mat-icon', 'chevron_right')); }
+      b.onclick = ir;
+      if (fo === 4) { const izq = E('div'), der = E('div'); izq.append(fila); der.append(b); cd.style.display = 'flex'; cd.append(izq, der); }
+      else cd.append(fila, b);
+      root.append(cd);
+      const ult = secs.filter(x => x.t === s.t).pop() === s;
+      if (ult) { const a = E('button', 'Añadir sección ' + s.t); a.setAttribute('data-testid', 'add-section-btn'); a.onclick = () => anade(s); root.append(a); }
+    });
+    const barra = E('div', null, 'barra'); const v = E('button'); v.setAttribute('aria-label', 'Volver'); v.append(E('mat-icon', 'arrow_back'));
+    barra.append(v, E('span', 'Registros')); v.onclick = () => {};
+    app.replaceChildren(barra, root);
+  };
+  const anade = (s) => {
+    const secs = parte().secs; const ult = secs.filter(x => x.t === s.t).pop();
+    const nueva = { t: s.t, c: s.c.map(c => ({ ...c, v: c.k === 'hora' && c.auto ? ahora() : '' })) };
+    secs.splice(secs.indexOf(ult) + 1, 0, nueva);
+    setTimeout(() => nav('/checklist/preview/' + id() + '/section/' + secs.indexOf(nueva)), 250);
+  };
+  const ahora = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+  window.__ahora = ahora;
+  let editando = new Set();
+  const pintaSeccion = (i) => {
+    const secs = parte().secs, s = secs[i];
+    reg.abiertas.push(titulo(s, secs));
+    editando = new Set();
+    const barra = E('div', null, 'barra'); const v = E('button'); v.setAttribute('aria-label', 'Volver'); v.append(E('mat-icon', 'arrow_back'));
+    v.onclick = () => nav('/checklist/preview/' + id());
+    const g = E('button'); g.append(E('mat-icon', 'save'));
+    g.onclick = () => { reg.guardados.push(titulo(s, secs)); setTimeout(() => { if (secIdx() === i) nav('/checklist/preview/' + id()); }, window.__lento ? 2300 : 700); };
+    barra.append(v, E('h1', titulo(s, secs)), E('span', (i + 1) + '/' + secs.length), g);
+    const cont = E('div'); app.replaceChildren(barra, cont);
+    s.c.forEach((c, k) => { const h = E('div'); cont.append(h); pintaTarjeta(h, s, c, k); });
+    const a = E('button', 'Añadir sección'); a.onclick = () => anade(s); cont.append(a);
+  };
+  const pintaTarjeta = (h, s, c, k) => {
+    const plegada = c.v && !editando.has(c);
+    const t = document.createElement(plegada ? 'solved-control-card-collapsed' : 'solved-control-card-expanded');
+    const cab = E('div'); cab.append(E('span', String(k + 1)));
+    const h3 = E('h3', c.l + (c.req ? ' *' : '')); cab.append(h3);
+    const repinta = () => pintaTarjeta(h, s, c, k);
+    if (plegada) {
+      cab.append(E('span', fmt(c)));
+      if (c.k === 'hora' && c.verHora) cab.append(E('span', c.v.split(' ')[1]));
+      const b = E('button'); b.append(E('mat-icon', 'check_circle'), E('mat-icon', 'expand_more')); b.onclick = () => { editando.add(c); repinta(); };
+      t.append(cab, b); h.replaceChildren(t); return;
+    }
+    t.append(cab);
+    const fin = (val) => { c.v = val; editando.delete(c); repinta(); };
+    if (c.k === 'num' || c.k === 'txt') {
+      const inp = E(c.k === 'txt' && c.largo ? 'textarea' : 'input'); if (inp.tagName === 'INPUT') inp.type = 'text';
+      inp.placeholder = c.k === 'num' ? 'Introducir número' : 'Mensaje'; inp.value = c.v || '';
+      // como en Solved: escribir no basta, la casilla se da por puesta al pulsar Intro
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter' && inp.value) fin(inp.value); });
+      inp.addEventListener('change', () => { if (c.sinIntro) fin(inp.value); });
+      t.append(inp);
+    } else if (c.k === 'chip') {
+      c.o.forEach(o => {
+        const sel = c.multi ? String(c.v || '').split(', ').includes(o) : c.v === o;
+        const b = E('button', o, 'chip ' + (sel ? 'bg-green-200' : 'bg-transparent'));
+        b.onclick = () => { if (c.multi) { const a = new Set(String(c.v || '').split(', ').filter(Boolean)); a.has(o) ? a.delete(o) : a.add(o); c.v = [...a].join(', '); editando.add(c); } else { c.v = o; editando.add(c); } repinta(); };
+        t.append(b);
+      });
+    } else if (c.k === 'busca') {
+      const inp = E('input'); inp.type = 'text'; inp.placeholder = 'Buscar...'; inp.value = '';
+      const res = E('div');
+      if (c.v) t.append(E('span', c.v));
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { ov.replaceChildren(); return; }
+        if (e.key !== 'Enter' || !inp.value) return;
+        const q = inp.value.toUpperCase();
+        if (c.enTarjeta) {                       // en LIMPIEZAS DE ÁREA los resultados salen como botones dentro de la tarjeta
+          setTimeout(() => res.replaceChildren(...(c.o || []).filter(o => o.toUpperCase().includes(q)).map(o => { const b = E('button', o, 'chip bg-transparent'); b.onclick = () => fin(o); return b; })), 250);
+          return;
+        }
+        setTimeout(() => {
+          ov.replaceChildren(...(c.o || []).filter(o => o.toUpperCase().includes(q)).slice(0, 8).map(o => { const m = document.createElement('mat-option'); m.setAttribute('role', 'option'); m.textContent = o; m.style.display = 'block'; m.onclick = () => { ov.replaceChildren(); fin(o); }; return m; }));
+        }, 250);
+      });
+      t.append(inp, res);
+    } else if (c.k === 'hora') {
+      const [f, hh] = String(c.v || ' ').split(' ');
+      const d = E('input'), ti = E('input'); d.type = 'date'; ti.type = 'time'; d.value = f || ''; ti.value = hh || '';
+      const up = () => { if (d.value && ti.value) c.v = d.value + ' ' + ti.value; };
+      d.addEventListener('change', up); ti.addEventListener('change', up); t.append(d, ti);
+    } else if (c.k === 'foto') {
+      if (c.v) { const im = E('img'); im.src = c.v; t.append(im); }
+      const fi = E('input'); fi.type = 'file';
+      fi.addEventListener('change', async () => {
+        const f = fi.files[0]; if (!f) return;
+        const nom = f.name, size = f.size; reg.subidas.push({ sec: titulo(s, parte().secs), l: c.l, nom, size });
+        setTimeout(() => { c.v = 'http://127.0.0.1:8099/foto/' + encodeURIComponent('subida_' + nom); editando.add(c); repinta(); }, 400);
+      });
+      t.append(fi);
+    }
+    h.replaceChildren(t);
+  };
+  const pinta = () => { ov.replaceChildren(); const i = secIdx(); if (i == null) pintaIndice(); else pintaSeccion(i); };
+  window.__pinta = pinta; pinta();
+})();
+</script></body></html>

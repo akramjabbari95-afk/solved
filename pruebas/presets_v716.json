@@ -1,0 +1,896 @@
+{
+ "tab": "gh",
+ "date": "2026-12-18",
+ "loteSeq": "01",
+ "operario": "286",
+ "activePreset": "PET aloe vera 0,5 l",
+ "presets": {
+  "Cajas BIB": {},
+  "bicabezal aseptico mosto blanco": {},
+  "mosto blanco": {},
+  "bicabezal mosto 280kg": {
+   "DATOS GENERALES :: PRODUCTO": "MAQ0036 CONCENTRADO DE MOSTO BLANCO 65º BRIX CON SO2 ASEPT BD CONICO NT 280KG 4 UDS MR 112X112",
+   "DATOS GENERALES :: Nº DEP. ORIGEN": "DEP 3 SM2",
+   "DATOS GENERALES :: PESO NETO": "280",
+   "DATOS GENERALES :: PESO BRUTO (INCLUYE TARA DE ENVASE)": "293",
+   "DATOS GENERALES :: ALERGENO": "Si",
+   "CONTROL DE PRESIONES PASTER 2 :: PRESION ENTRADA PRODUCTO (212904-PT-01)": "1,6",
+   "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA CALIENTE (212905)": "2,1",
+   "CONTROL DE PRESIONES PASTER 2 :: PRESION SALIDA PRODUCTO PASTEURIZADO (212902)": "1,8",
+   "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA DE ENFRIAMIENTO (212908)": "3,2",
+   "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA GLICOLADA (212903)": "3,1",
+   "CONTROL INTEGRIDAD PANELES PASTER 2 :: MIRILLAS (5)": "OK",
+   "CONTROL INTEGRIDAD PANELES PASTER 2 :: MANOMETROS PASTEURIZADOR (9)": "OK",
+   "CONTROL INTEGRIDAD PANELES PASTER 2 :: TERMOMETROS (2)": "OK",
+   "CONTROL INTEGRIDAD PANELES PASTER 2 :: CAUDALIMETRO (1)": "OK",
+   "CONTROL INTEGRIDAD PANELES PASTER 2 :: MANOMETRO HOMOGENEIZADOR (1)": "OK",
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MIRILLAS CABEZAL A (2)": "OK",
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MIRILLAS CABEZAL B (2)": "OK",
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MANOMETROS (5)": "OK",
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: TERMOMETRO (1)": "OK",
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: PANTALLAS (2)": "OK",
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: TABLET (1)": "OK",
+   "ENVASE PRIMARIO :: ARTICULO ENVASE PRIMARIO": "B25279",
+   "ENVASE PRIMARIO :: LOTE RVB": "MAQ0026-26113001",
+   "ENVASE SECUNDARIO :: ARTICULO ENVASE SECUNDARIO": "A2603625",
+   "ENVASE SECUNDARIO :: LOTE RVB": "MAQ0027-26113001",
+   "ENVASE TERCIARIO :: ARTICULO ENVASE TERCIARIO": "403.324",
+   "ENVASE TERCIARIO :: LOTE RVB": "26113001",
+   "ACCESORIOS :: TAPA": "METÁLICA",
+   "ACCESORIOS :: ARO": "SI",
+   "ACCESORIOS :: PRECINTO": "ANÓNIMO",
+   "CONTROL DE INICIO :: TAMANO DEL FILTRO MALLA (MICRAS)": "1000",
+   "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO MALLA": "OK",
+   "CONTROL DE INICIO :: TAMANO DEL FILTRO METALICO PASTER 2 (MICRAS)": "1",
+   "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO METALICO": "OK",
+   "CONTROL DE INICIO :: TEST DE RECIRCULACION DEL PASTER 2": "OK",
+   "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION PASTER 2": "85",
+   "CONTROL DE INICIO :: TEST DE RECIRCULACION CABEZAL DE LLENADO": "OK",
+   "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION CABEZAL DE LLENADO": "95",
+   "CONTROL DE INICIO :: LIMPIEZA DE EQUIPOS/UTENSILIOS": "OK",
+   "CONTROL DE INICIO :: CONTROL DE MATERIAL DE ENVASADO": "OK",
+   "CONTROL DE INICIO :: CONTROL DE ETIQUETADO INICIAL": "OK",
+   "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...)": "OK"
+  },
+  "ASEPT BAGUSAT. 220KG": {
+   "DATOS GENERALES :: PRODUCTO": "01301002404704B ZUMO LIMON ECOLOGICO <2% PULPA ASEPT. BD CONICO NT 220KG 4 UDS MR 114X114X14",
+   "DATOS GENERALES :: Nº DEP. ORIGEN": "DEP 2 SM2",
+   "DATOS GENERALES :: PESO NETO": "220",
+   "DATOS GENERALES :: PESO BRUTO (INCLUYE TARA DE ENVASE)": "233",
+   "DATOS GENERALES :: ALERGENO": "No",
+   "CONTROL DE PRESIONES PASTER 2 :: PRESION ENTRADA PRODUCTO (212904-PT-01)": "1,6",
+   "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA CALIENTE (212905)": "2,5",
+   "CONTROL DE PRESIONES PASTER 2 :: PRESION SALIDA PRODUCTO PASTEURIZADO (212902)": "1,7",
+   "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA DE ENFRIAMIENTO (212908)": "3,8",
+   "CONTROL DE PRESIONES PASTER 2 :: PRESION AGUA GLICOLADA (212903)": "2,8",
+   "CONTROL INTEGRIDAD PANELES PASTER 2 :: MIRILLAS (5)": "OK",
+   "CONTROL INTEGRIDAD PANELES PASTER 2 :: MANOMETROS PASTEURIZADOR (9)": "OK",
+   "CONTROL INTEGRIDAD PANELES PASTER 2 :: TERMOMETROS (2)": "OK",
+   "CONTROL INTEGRIDAD PANELES PASTER 2 :: CAUDALIMETRO (1)": "OK",
+   "CONTROL INTEGRIDAD PANELES PASTER 2 :: MANOMETRO HOMOGENEIZADOR (1)": "OK",
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MIRILLAS CABEZAL A (2)": "OK",
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MIRILLAS CABEZAL B (2)": "OK",
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: MANOMETROS (5)": "OK",
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: TERMOMETRO (1)": "OK",
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: PANTALLAS (2)": "OK",
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL :: TABLET (1)": "OK",
+   "ENVASE PRIMARIO :: ARTICULO ENVASE PRIMARIO": "BOL0002 BOLSA ASEPTICA 55 Gg",
+   "ENVASE PRIMARIO :: LOTE RVB": "26111901",
+   "ENVASE SECUNDARIO :: ARTICULO ENVASE SECUNDARIO": "BOL0004 BOLSA VERDE 200 Gg 97x175",
+   "ENVASE SECUNDARIO :: LOTE RVB": "26101901",
+   "ENVASE TERCIARIO :: ARTICULO ENVASE TERCIARIO": "ENV0006 BIDON TRONCOCONICO ASEPTICO VERDE 220 LT PERFORADO",
+   "ENVASE TERCIARIO :: LOTE RVB": "26111604",
+   "ACCESORIOS :: TAPA": "METÁLICA",
+   "ACCESORIOS :: ARO": "SI",
+   "ACCESORIOS :: PRECINTO": "NUMERADO",
+   "CONTROL DE INICIO :: TAMANO DEL FILTRO MALLA (MICRAS)": "400",
+   "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO MALLA": "OK",
+   "CONTROL DE INICIO :: TAMANO DEL FILTRO METALICO PASTER 2 (MICRAS)": "0,5",
+   "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO METALICO": "OK",
+   "CONTROL DE INICIO :: TEST DE RECIRCULACION DEL PASTER 2": "OK",
+   "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION PASTER 2": "85",
+   "CONTROL DE INICIO :: TEST DE RECIRCULACION CABEZAL DE LLENADO": "OK",
+   "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION CABEZAL DE LLENADO": "95",
+   "CONTROL DE INICIO :: LIMPIEZA DE EQUIPOS/UTENSILIOS": "OK",
+   "CONTROL DE INICIO :: CONTROL DE MATERIAL DE ENVASADO": "OK",
+   "CONTROL DE INICIO :: CONTROL DE ETIQUETADO INICIAL": "OK",
+   "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOLSAS,...)": "OK"
+  },
+  "PET aloe vera 0,5 l": {
+   "DATOS GENERALES :: PRODUCTO": "71170701087060L-BEBIDAS ALOE VERA CONV. ELOA MAX 3% ORIGINAL BT rPET GREEN HF 0,5 LT 1512 UDS MRT 120X80X14 EUR",
+   "DATOS GENERALES :: Nº DEP. ORIGEN": "DEP 2 SM2",
+   "DATOS GENERALES :: CONTENIDO NETO (ML)": "500",
+   "DATOS GENERALES :: LIMITE DE PESO (G)": "510",
+   "DATOS GENERALES :: ALERGENO": "No",
+   "CONTROL DE PRESIONES PASTER PET :: PRESION ENTRADA PRODUCTO (214701 PT-0102)": "1,6",
+   "CONTROL DE PRESIONES PASTER PET :: PRESION AGUA CALIENTE (214702)": "1,1",
+   "CONTROL DE PRESIONES PASTER PET :: PRESION SALIDA PRODUCTO PASTEURIZADO (214703 PT-0103)": "1",
+   "CONTROL DE PRESIONES PASTER PET :: PRESION AGUA DE ENFRIAMIENTO (214704)": "1,2",
+   "CONTROL INTEGRIDAD PANELES LINEA PET :: PANTALLA LLENADORA PET (1)": "OK",
+   "CONTROL INTEGRIDAD PANELES LINEA PET :: PANELES PROTECTORES LLENADORA PET (10)": "OK",
+   "CONTROL INTEGRIDAD PANELES LINEA PET :: VENTANAS ELEVADOR TAPONES (2)": "OK",
+   "CONTROL INTEGRIDAD PANELES LINEA PET :: SENAL LUMINOSA LLENADORA PET (1)": "OK",
+   "CONTROL INTEGRIDAD PANELES LINEA PET :: MANOMETROS Y TERMOMETROS PASTER PET (15)": "OK",
+   "CONTROL INTEGRIDAD PANELES LINEA PET :: MANOMETRO Y VALVULA AIRE PASTER PET (1)": "OK",
+   "CONTROL INTEGRIDAD PANELES LINEA PET :: CAUDALIMETRO PASTER PET (1)": "OK",
+   "CONTROL INTEGRIDAD PANELES LINEA PET :: MIRILLAS PASTER PET (4)": "OK",
+   "CONTROL INTEGRIDAD PANELES LINEA PET :: PANTALLA PASTER PET (1)": "OK",
+   "ENVASE PRIMARIO (BOTELLA PET) :: ARTICULO ENVASE PRIMARIO (BOTELLA PET)": "ENV0047",
+   "ENVASE PRIMARIO (BOTELLA PET) :: LOTE RVB": "26052501",
+   "ENVASE PRIMARIO (BOTELLA PET) :: ¿PALET COMPLETO?": "SI",
+   "ENVASE PRIMARIO (TAPON) :: ARTICULO ENVASE PRIMARIO (TAPONES PET)": "ENV0049",
+   "ENVASE PRIMARIO (TAPON) :: LOTE RVB": "26052901",
+   "ENVASE PRIMARIO (TAPON) :: ¿CAJA COMPLETA?": "SI",
+   "ENVASE PRIMARIO (ETIQUETA) :: ARTICULO ENVASE SECUNDARIO": "EMB0047",
+   "ENVASE PRIMARIO (ETIQUETA) :: LOTE RVB": "26070201",
+   "ENVASE PRIMARIO (ETIQUETA) :: ¿ROLLO COMPLETO?": "SI",
+   "ENVASE SECUNDARIO (CAJA) :: ARTICULO ENVASE SECUNDARIO (CAJA)": "EMB0042",
+   "ENVASE SECUNDARIO (CAJA) :: LOTE RVB": "26060101",
+   "CONTROL DE INICIO :: TAMANO DEL FILTRO MALLA PRE-PASTER (MICRAS)": "200",
+   "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER": "OK",
+   "CONTROL DE INICIO :: TAMANO DEL FILTRO METALICO LLENADORA (MM)": "0,5",
+   "CONTROL DE INICIO :: ESTADO INICIAL DEL FILTRO METALICO LLENADORA (PCC)": "OK",
+   "CONTROL DE INICIO :: TEST DE RECIRCULACION DEL PASTER PET": "OK",
+   "CONTROL DE INICIO :: TEMPERATURA DE RECIRCULACION PASTER PET": "85",
+   "CONTROL DE INICIO :: LIMPIEZA DE EQUIPOS/UTENSILIOS": "OK",
+   "CONTROL DE INICIO :: CONTROL DE MATERIAL DE ENVASADO": "OK",
+   "CONTROL DE INICIO :: CONTROL DE ETIQUETADO INICIAL": "OK",
+   "CONTROL DE INICIO :: CONTROL DE CODIFICACION INICIAL": "OK",
+   "CONTROL DE INICIO :: AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOTELLAS,...)": "OK"
+  }
+ },
+ "envMode": "bidones",
+ "env": {
+  "bidones": {
+   "t1": "08:00",
+   "t2": "09:30",
+   "e1": "1",
+   "e2": "98",
+   "m": "bi",
+   "peso": "",
+   "f": {
+    "Cabezal": "ALT",
+    "Operario": "286"
+   }
+  },
+  "bib10": {
+   "t1": "08:00",
+   "t2": "12:00",
+   "e1": "1",
+   "e2": "120",
+   "m": "30",
+   "peso": "",
+   "f": {
+    "Caudal Paster 2": "3500",
+    "Tª Pasteurización": "89.1-91.9",
+    "Tª Enfriamiento": "15.1-17.7",
+    "Tª Cámara": "94.5-96.9",
+    "Presión Tanque": "0.20-0.35",
+    "Pulsos": "9700",
+    "Operario": "286"
+   }
+  },
+  "bib20": {
+   "t1": "08:00",
+   "t2": "12:00",
+   "e1": "1",
+   "e2": "120",
+   "m": "30",
+   "peso": "",
+   "f": {
+    "Caudal Paster 2": "3500",
+    "Tª Pasteurización": "89.1-91.9",
+    "Tª Enfriamiento": "15.1-17.7",
+    "Tª Cámara": "94.5-96.9",
+    "Presión Tanque": "0.20-0.35",
+    "Pulsos": "19600",
+    "Operario": "286"
+   }
+  }
+ },
+ "customEnvPresets": {},
+ "codProd": "71170703087060L",
+ "presetPos": {
+  "bicabezal mosto 280kg": {
+   "DATOS GENERALES": [
+    null,
+    {
+     "k": "done",
+     "v": "MAQ0036 CONCENTRADO DE MOSTO BLANCO 65º BRIX CON SO2 ASEPT BD CONICO NT 280KG 4 UDS MR 112X112"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "DEP 3 SM2"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "280"
+    },
+    {
+     "k": "done",
+     "v": "293"
+    },
+    {
+     "k": "done",
+     "v": "Si"
+    },
+    null
+   ],
+   "CONTROL DE PRESIONES PASTER 2": [
+    {
+     "k": "done",
+     "v": "1,6"
+    },
+    {
+     "k": "done",
+     "v": "2,1"
+    },
+    {
+     "k": "done",
+     "v": "1,8"
+    },
+    {
+     "k": "done",
+     "v": "3,2"
+    },
+    {
+     "k": "done",
+     "v": "3,1"
+    },
+    null
+   ],
+   "CONTROL INTEGRIDAD PANELES PASTER 2": [
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null
+   ],
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL": [
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null
+   ],
+   "ENVASE PRIMARIO": [
+    {
+     "k": "done",
+     "v": "B25279"
+    },
+    {
+     "k": "done",
+     "v": "MAQ0026-26113001"
+    },
+    null
+   ],
+   "ENVASE SECUNDARIO": [
+    {
+     "k": "done",
+     "v": "A2603625"
+    },
+    {
+     "k": "done",
+     "v": "MAQ0027-26113001"
+    },
+    null
+   ],
+   "ENVASE TERCIARIO": [
+    {
+     "k": "done",
+     "v": "403.324"
+    },
+    {
+     "k": "done",
+     "v": "26113001"
+    },
+    null
+   ],
+   "ACCESORIOS": [
+    {
+     "k": "done",
+     "v": "METÁLICA"
+    },
+    {
+     "k": "done",
+     "v": "SI"
+    },
+    {
+     "k": "done",
+     "v": "ANÓNIMO"
+    }
+   ],
+   "CONTROL DE INICIO": [
+    {
+     "k": "done",
+     "v": "1000"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "1"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "85"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "95"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null,
+    null
+   ]
+  },
+  "ASEPT BAGUSAT. 220KG": {
+   "DATOS GENERALES": [
+    null,
+    {
+     "k": "done",
+     "v": "01301002404704B ZUMO LIMON ECOLOGICO <2% PULPA ASEPT. BD CONICO NT 220KG 4 UDS MR 114X114X14"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "DEP 2 SM2"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "220"
+    },
+    {
+     "k": "done",
+     "v": "233"
+    },
+    {
+     "k": "done",
+     "v": "No"
+    },
+    null
+   ],
+   "CONTROL DE PRESIONES PASTER 2": [
+    {
+     "k": "done",
+     "v": "1,6"
+    },
+    {
+     "k": "done",
+     "v": "2,5"
+    },
+    {
+     "k": "done",
+     "v": "1,7"
+    },
+    {
+     "k": "done",
+     "v": "3,8"
+    },
+    {
+     "k": "done",
+     "v": "2,8"
+    },
+    null
+   ],
+   "CONTROL INTEGRIDAD PANELES PASTER 2": [
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null
+   ],
+   "CONTROL INTEGRIDAD PANELES LLENADORA BICABEZAL": [
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null
+   ],
+   "ENVASE PRIMARIO": [
+    {
+     "k": "done",
+     "v": "BOL0002 BOLSA ASEPTICA 55 Gg"
+    },
+    {
+     "k": "done",
+     "v": "26111901"
+    },
+    null
+   ],
+   "ENVASE SECUNDARIO": [
+    {
+     "k": "done",
+     "v": "BOL0004 BOLSA VERDE 200 Gg 97x175"
+    },
+    {
+     "k": "done",
+     "v": "26101901"
+    },
+    null
+   ],
+   "ENVASE TERCIARIO": [
+    {
+     "k": "done",
+     "v": "ENV0006 BIDON TRONCOCONICO ASEPTICO VERDE 220 LT PERFORADO"
+    },
+    {
+     "k": "done",
+     "v": "26111604"
+    },
+    null
+   ],
+   "ACCESORIOS": [
+    {
+     "k": "done",
+     "v": "METÁLICA"
+    },
+    {
+     "k": "done",
+     "v": "SI"
+    },
+    {
+     "k": "done",
+     "v": "NUMERADO"
+    }
+   ],
+   "CONTROL DE INICIO": [
+    {
+     "k": "done",
+     "v": "400"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "0,5"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "85"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "95"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null,
+    null
+   ]
+  },
+  "PET aloe vera 0,5 l": {
+   "DATOS GENERALES": [
+    null,
+    {
+     "k": "done",
+     "v": "71170701087060L-BEBIDAS ALOE VERA CONV. ELOA MAX 3% ORIGINAL BT rPET GREEN HF 0,5 LT 1512 UDS MRT 120X80X14 EUR"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "DEP 2 SM2"
+    },
+    {
+     "k": "done",
+     "v": "500"
+    },
+    {
+     "k": "done",
+     "v": "510"
+    },
+    {
+     "k": "done",
+     "v": "No"
+    },
+    null
+   ],
+   "CONTROL DE PRESIONES PASTER PET": [
+    {
+     "k": "done",
+     "v": "1,6"
+    },
+    {
+     "k": "done",
+     "v": "1,1"
+    },
+    {
+     "k": "done",
+     "v": "1"
+    },
+    {
+     "k": "done",
+     "v": "1,2"
+    },
+    null
+   ],
+   "CONTROL INTEGRIDAD PANELES LINEA PET": [
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null
+   ],
+   "ENVASE PRIMARIO (BOTELLA PET)": [
+    {
+     "k": "done",
+     "v": "ENV0047"
+    },
+    {
+     "k": "done",
+     "v": "26052501"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "SI"
+    },
+    null
+   ],
+   "ENVASE PRIMARIO (TAPON)": [
+    {
+     "k": "done",
+     "v": "ENV0049"
+    },
+    {
+     "k": "done",
+     "v": "26052901"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "SI"
+    },
+    null
+   ],
+   "ENVASE PRIMARIO (ETIQUETA)": [
+    {
+     "k": "done",
+     "v": "EMB0047"
+    },
+    {
+     "k": "done",
+     "v": "26070201"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "SI"
+    },
+    null
+   ],
+   "ENVASE SECUNDARIO (CAJA)": [
+    {
+     "k": "done",
+     "v": "EMB0042"
+    },
+    {
+     "k": "done",
+     "v": "26060101"
+    },
+    null
+   ],
+   "CONTROL DE INICIO": [
+    {
+     "k": "done",
+     "v": "200"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "0,5"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null,
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "85"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    {
+     "k": "done",
+     "v": "OK"
+    },
+    null,
+    null
+   ]
+  }
+ },
+ "cierre": {
+  "t1": "",
+  "t2": "",
+  "t3": "",
+  "horaFin": "18:16",
+  "cantTotal": "",
+  "merma1": "0",
+  "merma2": "0",
+  "merma3": "0",
+  "responsable": "",
+  "limpiezaMem": {}
+ },
+ "presetEnv": {
+  "bicabezal mosto 280kg": {
+   "base": "bidones",
+   "t1": "08:00",
+   "t2": "09:30",
+   "e1": "1",
+   "e2": "98",
+   "m": "bi",
+   "peso": "",
+   "p": {
+    "pesoVer": "OK",
+    "caudal": "",
+    "tt02": "",
+    "tt06": "",
+    "tcab": "",
+    "pt0101": "",
+    "pulsos": "",
+    "cabezal": "ALT"
+   },
+   "f": {}
+  },
+  "ASEPT BAGUSAT. 220KG": {
+   "base": "bidones",
+   "t1": "15:05",
+   "t2": "16:10",
+   "e1": "1",
+   "e2": "32",
+   "m": "bi",
+   "peso": "220.1",
+   "p": {
+    "pesoVer": "OK",
+    "caudal": "8500",
+    "tt02": "90±0.8",
+    "tt06": "17±1.2",
+    "tcab": "100.4±0.3",
+    "pt0101": "",
+    "pulsos": "",
+    "cabezal": "ALT"
+   },
+   "f": {}
+  },
+  "PET aloe vera 0,5 l": {
+   "base": "bidones",
+   "t1": "08:00",
+   "t2": "18:16",
+   "e1": "1",
+   "e2": "98",
+   "m": "bi",
+   "peso": "",
+   "p": {
+    "pesoVer": "OK",
+    "caudal": "3000",
+    "tt02": "94.6",
+    "tt06": "",
+    "tcab": "",
+    "pt0101": "",
+    "pulsos": "",
+    "cabezal": "ALT"
+   },
+   "f": {
+    "TEMPERATURA DEP. ORIGEN *": "6.7",
+    "TEMPERATURA SALIDA PASTER (ºC) TT-0109 *": "84",
+    "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC) *": "84.6",
+    "TEMPERATURA LLENADORA SÓLIDOS (ºC) *": "15.6",
+    "VELOCIDAD LLENADORA PET (B/h) *": "2500",
+    "REGULACIÓN LLENADO SÓLIDOS *": "400",
+    "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) *": "1.8",
+    "VELOCIDAD INVERSOR DE BOTELLAS (PCC) *": "4000",
+    "TEMPERATURA LLENADORA LÍQUIDOS (ºC) (PCC1) *": "83",
+    "PRESIÓN DE AGUA LAVADORA BOTELLAS (bar) (PCC9) *": "2.00",
+    "VELOCIDAD INVERSOR DE BOTELLAS (PCC1) *": "4000"
+   }
+  }
+ },
+ "envPause": 10,
+ "includeCierreInBatch": false,
+ "envJumpMin": 15,
+ "envAutoNow": true,
+ "abiertos": {
+  "pho_var": true,
+  "pho_secfotos": true,
+  "pho_banco": true
+ },
+ "fotosSeccion": {},
+ "historico": [],
+ "variantes": [
+  "botellas PET"
+ ],
+ "variante": "botellas PET"
+}
