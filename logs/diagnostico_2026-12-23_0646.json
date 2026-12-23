@@ -1,0 +1,1107 @@
+{
+  "generatedAt": "2026-12-23T05:46:08.847Z",
+  "version": "7.16",
+  "url": "https://app.trysolved.com/checklist/preview/GSDunee0JdoBLmcDCrU9",
+  "title": "Solved",
+  "viewport": {
+    "w": 600,
+    "h": 786
+  },
+  "activePreset": "Cajas BIB",
+  "sectionHeader": "",
+  "onIndexPage": true,
+  "hasSaveBtn": false,
+  "hasBackBtn": true,
+  "sectionsIndex": [
+    {
+      "num": 1,
+      "title": "DATOS GENERALES",
+      "cleanSec": "DATOS GENERALES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 1,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 1,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 2,
+      "title": "CONTROL DE PRESIONES PASTER PET",
+      "cleanSec": "CONTROL DE PRESIONES PASTER PET",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 3,
+      "title": "CONTROL INTEGRIDAD PANELES LÍNEA PET",
+      "cleanSec": "CONTROL INTEGRIDAD PANELES LINEA PET",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 3,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 3,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 4,
+      "title": "DADOS ALOE VERA",
+      "cleanSec": "DADOS ALOE VERA",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 4,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 4,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 4,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 4,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 4,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 5,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 5,
+      "title": "ENVASE PRIMARIO (botella PET)",
+      "cleanSec": "ENVASE PRIMARIO (BOTELLA PET)",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 5,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 6,
+      "title": "ENVASE PRIMARIO (tapón)",
+      "cleanSec": "ENVASE PRIMARIO (TAPON)",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 6,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 7,
+      "title": "ENVASE PRIMARIO (etiqueta)",
+      "cleanSec": "ENVASE PRIMARIO (ETIQUETA)",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 8,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 8,
+      "title": "ENVASE SECUNDARIO (caja)",
+      "cleanSec": "ENVASE SECUNDARIO (CAJA)",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 9,
+      "title": "ETIQUETA DE CAJA",
+      "cleanSec": "ETIQUETA DE CAJA",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 10,
+      "title": "ETIQUETA DE PALET",
+      "cleanSec": "ETIQUETA DE PALET",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 11,
+      "title": "CONTROL DE INICIO",
+      "cleanSec": "CONTROL DE INICIO",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 12,
+      "title": "CONTROL DE ENVASADO",
+      "cleanSec": "CONTROL DE ENVASADO",
+      "isEnv": true,
+      "isCierre": false
+    },
+    {
+      "num": 12,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 12,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 13,
+      "title": "CONTROL FINAL",
+      "cleanSec": "CONTROL FINAL",
+      "isEnv": false,
+      "isCierre": true
+    },
+    {
+      "num": 14,
+      "title": "INCIDENCIAS",
+      "cleanSec": "INCIDENCIAS",
+      "isEnv": false,
+      "isCierre": true
+    },
+    {
+      "num": 15,
+      "title": "LIMPIEZAS DE LINEA",
+      "cleanSec": "LIMPIEZAS DE LINEA",
+      "isEnv": false,
+      "isCierre": true
+    },
+    {
+      "num": 16,
+      "title": "Controles",
+      "cleanSec": "CONTROLES",
+      "isEnv": false,
+      "isCierre": false
+    },
+    {
+      "num": 16,
+      "title": "LIMPIEZAS DE ÁREA",
+      "cleanSec": "LIMPIEZAS DE AREA",
+      "isEnv": false,
+      "isCierre": true
+    },
+    {
+      "num": 17,
+      "title": "NOMBRE RESPONSABLE DE TURNO",
+      "cleanSec": "NOMBRE RESPONSABLE DE TURNO",
+      "isEnv": false,
+      "isCierre": true
+    }
+  ],
+  "cardsCount": 0,
+  "cards": [],
+  "presets": {
+    "active": "Cajas BIB",
+    "counts": {
+      "Cajas BIB": 0,
+      "bicabezal aseptico mosto blanco": 0,
+      "mosto blanco": 0,
+      "bicabezal mosto 280kg": 42,
+      "ASEPT BAGUSAT. 220KG": 42,
+      "ALOE: ORIGINAL": 81
+    },
+    "activeKeys": 0,
+    "activeSample": {}
+  },
+  "envSession": null,
+  "envLast": null,
+  "envConfig": {
+    "base": "bidones",
+    "t1": "08:00",
+    "t2": "09:30",
+    "e1": "1",
+    "e2": "98",
+    "m": "bi",
+    "peso": "",
+    "p": {
+      "pesoVer": "OK",
+      "caudal": "",
+      "tt02": "",
+      "tt06": "",
+      "tcab": "",
+      "pt0101": "",
+      "pulsos": "",
+      "cabezal": "ALT"
+    },
+    "f": {}
+  },
+  "envJumpMin": 15,
+  "envAutoNow": true,
+  "limpiezaKeys": 0,
+  "lastRun": {
+    "kind": "grabar-todo",
+    "at": "2026-12-23T05:41:56.398Z",
+    "failsCount": 0,
+    "fails": [],
+    "info": {
+      "secciones": 27,
+      "ops": 100,
+      "parado": false
+    }
+  },
+  "capturaUlt": {
+    "ms": 1798004502125,
+    "at": "2026-12-23T05:39:58.064Z",
+    "ok": [
+      "[CONTROLES] LOTE PROV (ADJUNTAR IMAGEN) (181 KB)",
+      "[CONTROLES] LOTE PROV (ADJUNTAR IMAGEN) (181 KB)",
+      "[DADOS ALOE VERA] LOTE PROV. (ADJUNTAR IMAGEN) (121 KB)",
+      "[CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (121 KB)",
+      "[CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (121 KB)",
+      "[CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (121 KB)",
+      "[CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (121 KB)",
+      "[CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (121 KB)",
+      "[ENVASE PRIMARIO (BOTELLA PET)] LOTE PROV. (ADJUNTAR IMAGEN) (105 KB)",
+      "[ENVASE PRIMARIO (ETIQUETA)] LOTE PROV (ADJUNTAR IMAGEN) (123 KB)",
+      "[ENVASE SECUNDARIO (CAJA)] LOTE PROV (ADJUNTAR IMAGEN) (181 KB)",
+      "[CONTROLES] ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER (ADJUNTAR FOTO) (204 KB)",
+      "[CONTROLES] ESTADO INICIAL DEL FILTRO METALICO LLENADORA (ADJUNTAR FOTO) (138 KB)"
+    ],
+    "ko": [
+      "[CONTROLES] ETIQUETA RIVERBEND CAJA TERMINADA (ADJUNTAR IMAGEN): no se ve la imagen en la tarjeta",
+      "[CONTROLES] ETIQUETA RIVERBEND CAJA TERMINADA (ADJUNTAR IMAGEN): no se ve la imagen en la tarjeta",
+      "[ETIQUETA DE CAJA] ETIQUETA RIVERBEND CAJA TERMINADA (ADJUNTAR IMAGEN): no se ve la imagen en la tarjeta",
+      "[ETIQUETA DE PALET] ETIQUETA RIVERBEND PALET TERMINADO (ADJUNTAR IMAGEN): no se ve la imagen en la tarjeta"
+    ],
+    "vistas": 17
+  },
+  "fotosSeccionKeys": [
+    "PET aloe vera 0,5 l|CONTROLES :: ETIQUETA RIVERBEND CAJA TERMINADA (ADJUNTAR IMAGEN)",
+    "PET aloe vera 0,5 l|CONTROLES :: LOTE PROV (ADJUNTAR IMAGEN)",
+    "PET aloe vera 0,5 l|DADOS ALOE VERA :: LOTE PROV. (ADJUNTAR IMAGEN)",
+    "PET aloe vera 0,5 l|CONTROLES :: LOTE PROV. (ADJUNTAR IMAGEN)",
+    "PET aloe vera 0,5 l|ENVASE PRIMARIO (BOTELLA PET) :: LOTE PROV. (ADJUNTAR IMAGEN)",
+    "PET aloe vera 0,5 l|ENVASE PRIMARIO (ETIQUETA) :: LOTE PROV (ADJUNTAR IMAGEN)",
+    "PET aloe vera 0,5 l|ENVASE SECUNDARIO (CAJA) :: LOTE PROV (ADJUNTAR IMAGEN)",
+    "PET aloe vera 0,5 l|ETIQUETA DE CAJA :: ETIQUETA RIVERBEND CAJA TERMINADA (ADJUNTAR IMAGEN)",
+    "PET aloe vera 0,5 l|ETIQUETA DE PALET :: ETIQUETA RIVERBEND PALET TERMINADO (ADJUNTAR IMAGEN)",
+    "ALOE: ORIGINAL|CONTROLES :: LOTE PROV (ADJUNTAR IMAGEN)",
+    "ALOE: ORIGINAL|DADOS ALOE VERA :: LOTE PROV. (ADJUNTAR IMAGEN)",
+    "ALOE: ORIGINAL|CONTROLES :: LOTE PROV. (ADJUNTAR IMAGEN)",
+    "ALOE: ORIGINAL|ENVASE PRIMARIO (BOTELLA PET) :: LOTE PROV. (ADJUNTAR IMAGEN)",
+    "ALOE: ORIGINAL|ENVASE PRIMARIO (ETIQUETA) :: LOTE PROV (ADJUNTAR IMAGEN)",
+    "ALOE: ORIGINAL|ENVASE SECUNDARIO (CAJA) :: LOTE PROV (ADJUNTAR IMAGEN)",
+    "ALOE: ORIGINAL|CONTROLES :: ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER (ADJUNTAR FOTO)",
+    "ALOE: ORIGINAL|CONTROLES :: ESTADO INICIAL DEL FILTRO METALICO LLENADORA (ADJUNTAR FOTO)"
+  ],
+  "repo": {
+    "name": "akramjabbari95-afk/solved",
+    "branch": "main"
+  },
+  "recentLogs": [
+    {
+      "t": "06:40:06",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL INTEGRIDAD PANELES LINEA PET] SENAL LUMINOSA LLENADORA PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "06:40:06",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL INTEGRIDAD PANELES LINEA PET] MANOMETROS Y TERMOMETROS PASTER PET (15) (done) = \"OK\""
+    },
+    {
+      "t": "06:40:06",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL INTEGRIDAD PANELES LINEA PET] MANOMETRO Y VALVULA AIRE PASTER PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "06:40:06",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL INTEGRIDAD PANELES LINEA PET] CAUDALIMETRO PASTER PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "06:40:06",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL INTEGRIDAD PANELES LINEA PET] MIRILLAS PASTER PET (4) (done) = \"OK\""
+    },
+    {
+      "t": "06:40:06",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL INTEGRIDAD PANELES LINEA PET] PANTALLA PASTER PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "06:40:06",
+      "level": "ok",
+      "msg": "✅ [5/27] 3. CONTROL INTEGRIDAD PANELES LÍNEA PET: 9 datos grabados"
+    },
+    {
+      "t": "06:40:07",
+      "level": "info",
+      "msg": "➡️ Entrando en [6/27] 3. Controles"
+    },
+    {
+      "t": "06:40:08",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ARTICULO ENVASE SECUNDARIO (CAJA) (done) = \"Emb0042\""
+    },
+    {
+      "t": "06:40:08",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LOTE RVB (done) = \"26060101\""
+    },
+    {
+      "t": "06:40:13",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [CONTROLES] LOTE PROV (ADJUNTAR IMAGEN) (181 KB)"
+    },
+    {
+      "t": "06:40:13",
+      "level": "ok",
+      "msg": "✅ [6/27] 3. Controles: 2 datos grabados"
+    },
+    {
+      "t": "06:40:14",
+      "level": "info",
+      "msg": "➡️ Entrando en [7/27] 3. Controles"
+    },
+    {
+      "t": "06:40:15",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ARTICULO ENVASE SECUNDARIO (CAJA) (done) = \"Emb0042\""
+    },
+    {
+      "t": "06:40:15",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LOTE RVB (done) = \"26060101\""
+    },
+    {
+      "t": "06:40:19",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [CONTROLES] LOTE PROV (ADJUNTAR IMAGEN) (181 KB)"
+    },
+    {
+      "t": "06:40:19",
+      "level": "ok",
+      "msg": "✅ [7/27] 3. Controles: 2 datos grabados"
+    },
+    {
+      "t": "06:40:20",
+      "level": "info",
+      "msg": "➡️ Entrando en [8/27] 4. DADOS ALOE VERA"
+    },
+    {
+      "t": "06:40:22",
+      "level": "ok",
+      "msg": "⏺️ [DADOS ALOE VERA] ARTICULO DADOS ALOE VERA (done) = \"Cte00010\""
+    },
+    {
+      "t": "06:40:22",
+      "level": "ok",
+      "msg": "⏺️ [DADOS ALOE VERA] LOTE RVB (done) = \"26051801\""
+    },
+    {
+      "t": "06:40:26",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [DADOS ALOE VERA] LOTE PROV. (ADJUNTAR IMAGEN) (121 KB)"
+    },
+    {
+      "t": "06:40:26",
+      "level": "ok",
+      "msg": "⏺️ [DADOS ALOE VERA] CANTIDAD (CAJAS) (done) = \"SI\""
+    },
+    {
+      "t": "06:40:26",
+      "level": "ok",
+      "msg": "✅ [8/27] 4. DADOS ALOE VERA: 3 datos grabados"
+    },
+    {
+      "t": "06:40:27",
+      "level": "info",
+      "msg": "➡️ Entrando en [9/27] 4. Controles"
+    },
+    {
+      "t": "06:40:28",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ARTICULO DADOS ALOE VERA (done) = \"Cte00010\""
+    },
+    {
+      "t": "06:40:28",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LOTE RVB (done) = \"26051801\""
+    },
+    {
+      "t": "06:40:33",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (121 KB)"
+    },
+    {
+      "t": "06:40:33",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CANTIDAD (CAJAS) (done) = \"SI\""
+    },
+    {
+      "t": "06:40:33",
+      "level": "ok",
+      "msg": "✅ [9/27] 4. Controles: 3 datos grabados"
+    },
+    {
+      "t": "06:40:34",
+      "level": "info",
+      "msg": "➡️ Entrando en [10/27] 4. Controles"
+    },
+    {
+      "t": "06:40:35",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ARTICULO DADOS ALOE VERA (done) = \"Cte00010\""
+    },
+    {
+      "t": "06:40:35",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LOTE RVB (done) = \"26051801\""
+    },
+    {
+      "t": "06:40:39",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (121 KB)"
+    },
+    {
+      "t": "06:40:39",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CANTIDAD (CAJAS) (done) = \"SI\""
+    },
+    {
+      "t": "06:40:39",
+      "level": "ok",
+      "msg": "✅ [10/27] 4. Controles: 3 datos grabados"
+    },
+    {
+      "t": "06:40:40",
+      "level": "info",
+      "msg": "➡️ Entrando en [11/27] 4. Controles"
+    },
+    {
+      "t": "06:40:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ARTICULO DADOS ALOE VERA (done) = \"Cte00010\""
+    },
+    {
+      "t": "06:40:41",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LOTE RVB (done) = \"26051801\""
+    },
+    {
+      "t": "06:40:46",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (121 KB)"
+    },
+    {
+      "t": "06:40:46",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CANTIDAD (CAJAS) (done) = \"SI\""
+    },
+    {
+      "t": "06:40:46",
+      "level": "ok",
+      "msg": "✅ [11/27] 4. Controles: 3 datos grabados"
+    },
+    {
+      "t": "06:40:47",
+      "level": "info",
+      "msg": "➡️ Entrando en [12/27] 4. Controles"
+    },
+    {
+      "t": "06:40:48",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ARTICULO DADOS ALOE VERA (done) = \"Cte00010\""
+    },
+    {
+      "t": "06:40:48",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LOTE RVB (done) = \"26051801\""
+    },
+    {
+      "t": "06:40:52",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (121 KB)"
+    },
+    {
+      "t": "06:40:52",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CANTIDAD (CAJAS) (done) = \"SI\""
+    },
+    {
+      "t": "06:40:52",
+      "level": "ok",
+      "msg": "✅ [12/27] 4. Controles: 3 datos grabados"
+    },
+    {
+      "t": "06:40:53",
+      "level": "info",
+      "msg": "➡️ Entrando en [13/27] 4. Controles"
+    },
+    {
+      "t": "06:40:54",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ARTICULO DADOS ALOE VERA (done) = \"Cte00010\""
+    },
+    {
+      "t": "06:40:54",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LOTE RVB (done) = \"26051801\""
+    },
+    {
+      "t": "06:40:59",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [CONTROLES] LOTE PROV. (ADJUNTAR IMAGEN) (121 KB)"
+    },
+    {
+      "t": "06:40:59",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CANTIDAD (CAJAS) (done) = \"SI\""
+    },
+    {
+      "t": "06:40:59",
+      "level": "ok",
+      "msg": "✅ [13/27] 4. Controles: 3 datos grabados"
+    },
+    {
+      "t": "06:41:00",
+      "level": "info",
+      "msg": "➡️ Entrando en [14/27] 5. Controles"
+    },
+    {
+      "t": "06:41:01",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION ENTRADA PRODUCTO (214701 PT-0102) (done) = \"0,8\""
+    },
+    {
+      "t": "06:41:01",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION AGUA CALIENTE (214702) (done) = \"3\""
+    },
+    {
+      "t": "06:41:01",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION SALIDA PRODUCTO PASTEURIZADO (214703 PT-0103) (done) = \"1,6\""
+    },
+    {
+      "t": "06:41:01",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION AGUA DE ENFRIAMIENTO (214704) (done) = \"1\""
+    },
+    {
+      "t": "06:41:01",
+      "level": "ok",
+      "msg": "✅ [14/27] 5. Controles: 4 datos grabados"
+    },
+    {
+      "t": "06:41:02",
+      "level": "info",
+      "msg": "➡️ Entrando en [15/27] 5. ENVASE PRIMARIO (botella PET)"
+    },
+    {
+      "t": "06:41:03",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE PRIMARIO (BOTELLA PET)] ARTICULO ENVASE PRIMARIO (BOTELLA PET) (done) = \"Env0047\""
+    },
+    {
+      "t": "06:41:03",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE PRIMARIO (BOTELLA PET)] LOTE RVB (done) = \"26052502\""
+    },
+    {
+      "t": "06:41:07",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [ENVASE PRIMARIO (BOTELLA PET)] LOTE PROV. (ADJUNTAR IMAGEN) (105 KB)"
+    },
+    {
+      "t": "06:41:07",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE PRIMARIO (BOTELLA PET)] ¿PALET COMPLETO? (done) = \"SI\""
+    },
+    {
+      "t": "06:41:07",
+      "level": "ok",
+      "msg": "✅ [15/27] 5. ENVASE PRIMARIO (botella PET): 3 datos grabados"
+    },
+    {
+      "t": "06:41:08",
+      "level": "info",
+      "msg": "➡️ Entrando en [16/27] 5. Controles"
+    },
+    {
+      "t": "06:41:09",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION ENTRADA PRODUCTO (214701 PT-0102) (done) = \"0,8\""
+    },
+    {
+      "t": "06:41:09",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION AGUA CALIENTE (214702) (done) = \"3\""
+    },
+    {
+      "t": "06:41:09",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION SALIDA PRODUCTO PASTEURIZADO (214703 PT-0103) (done) = \"1,6\""
+    },
+    {
+      "t": "06:41:09",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRESION AGUA DE ENFRIAMIENTO (214704) (done) = \"1\""
+    },
+    {
+      "t": "06:41:09",
+      "level": "ok",
+      "msg": "✅ [16/27] 5. Controles: 4 datos grabados"
+    },
+    {
+      "t": "06:41:10",
+      "level": "info",
+      "msg": "➡️ Entrando en [17/27] 6. ENVASE PRIMARIO (tapón)"
+    },
+    {
+      "t": "06:41:11",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE PRIMARIO (TAPON)] ARTICULO ENVASE PRIMARIO (TAPONES PET) (done) = \"Env0049\""
+    },
+    {
+      "t": "06:41:11",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE PRIMARIO (TAPON)] LOTE RVB (done) = \"26052901\""
+    },
+    {
+      "t": "06:41:11",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE PRIMARIO (TAPON)] ¿CAJA COMPLETA? (done) = \"SI\""
+    },
+    {
+      "t": "06:41:11",
+      "level": "ok",
+      "msg": "✅ [17/27] 6. ENVASE PRIMARIO (tapón): 3 datos grabados"
+    },
+    {
+      "t": "06:41:12",
+      "level": "info",
+      "msg": "➡️ Entrando en [18/27] 6. Controles"
+    },
+    {
+      "t": "06:41:13",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TIPO (done) = \"LIMPIEZA SOSA\""
+    },
+    {
+      "t": "06:41:13",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] POST ALERGENO (done) = \"NO\""
+    },
+    {
+      "t": "06:41:13",
+      "level": "ok",
+      "msg": "✅ [18/27] 6. Controles: 2 datos grabados"
+    },
+    {
+      "t": "06:41:14",
+      "level": "info",
+      "msg": "➡️ Entrando en [19/27] 7. ENVASE PRIMARIO (etiqueta)"
+    },
+    {
+      "t": "06:41:16",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE PRIMARIO (ETIQUETA)] ARTICULO ENVASE SECUNDARIO (done) = \"Emb0047\""
+    },
+    {
+      "t": "06:41:16",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE PRIMARIO (ETIQUETA)] LOTE RVB (done) = \"26090801\""
+    },
+    {
+      "t": "06:41:20",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [ENVASE PRIMARIO (ETIQUETA)] LOTE PROV (ADJUNTAR IMAGEN) (123 KB)"
+    },
+    {
+      "t": "06:41:20",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE PRIMARIO (ETIQUETA)] ¿ROLLO COMPLETO? (done) = \"SI\""
+    },
+    {
+      "t": "06:41:20",
+      "level": "ok",
+      "msg": "✅ [19/27] 7. ENVASE PRIMARIO (etiqueta): 3 datos grabados"
+    },
+    {
+      "t": "06:41:21",
+      "level": "info",
+      "msg": "➡️ Entrando en [20/27] 8. Controles"
+    },
+    {
+      "t": "06:41:22",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PRODUCTO (done) = \"71170701087060L-BEBIDAS ALOE VERA CONV. ELOA MAX 3% ORIGINAL BT rPET GREEN HF 0,5 LT 1512 UDS MRT 120X80X14 EUR\""
+    },
+    {
+      "t": "06:41:22",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LOTE (done) = \"26122301\""
+    },
+    {
+      "t": "06:41:22",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] Nº DEP. ORIGEN (done) = \"DEP 2 SM2\""
+    },
+    {
+      "t": "06:41:22",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTENIDO NETO (ML) (done) = \"500\""
+    },
+    {
+      "t": "06:41:22",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LIMITE DE PESO (G) (done) = \"510\""
+    },
+    {
+      "t": "06:41:22",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ALERGENO (done) = \"No\""
+    },
+    {
+      "t": "06:41:22",
+      "level": "ok",
+      "msg": "✅ [20/27] 8. Controles: 6 datos grabados"
+    },
+    {
+      "t": "06:41:23",
+      "level": "info",
+      "msg": "➡️ Entrando en [21/27] 8. ENVASE SECUNDARIO (caja)"
+    },
+    {
+      "t": "06:41:24",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE SECUNDARIO (CAJA)] ARTICULO ENVASE SECUNDARIO (CAJA) (done) = \"Emb0042\""
+    },
+    {
+      "t": "06:41:24",
+      "level": "ok",
+      "msg": "⏺️ [ENVASE SECUNDARIO (CAJA)] LOTE RVB (done) = \"26060101\""
+    },
+    {
+      "t": "06:41:28",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [ENVASE SECUNDARIO (CAJA)] LOTE PROV (ADJUNTAR IMAGEN) (181 KB)"
+    },
+    {
+      "t": "06:41:28",
+      "level": "ok",
+      "msg": "✅ [21/27] 8. ENVASE SECUNDARIO (caja): 2 datos grabados"
+    },
+    {
+      "t": "06:41:29",
+      "level": "info",
+      "msg": "➡️ Entrando en [22/27] 9. ETIQUETA DE CAJA"
+    },
+    {
+      "t": "06:41:31",
+      "level": "warn",
+      "msg": "⚠️ No se pudo guardar la foto de [ETIQUETA DE CAJA] ETIQUETA RIVERBEND CAJA TERMINADA (ADJUNTAR IMAGEN): no se ve la imagen en la tarjeta"
+    },
+    {
+      "t": "06:41:31",
+      "level": "ok",
+      "msg": "✅ [22/27] 9. ETIQUETA DE CAJA: 0 datos grabados"
+    },
+    {
+      "t": "06:41:32",
+      "level": "info",
+      "msg": "➡️ Entrando en [23/27] 10. Controles"
+    },
+    {
+      "t": "06:41:33",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PANTALLA LLENADORA PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:33",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PANELES PROTECTORES LLENADORA PET (10) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:33",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] VENTANAS ELEVADOR TAPONES (2) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:33",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] SENAL LUMINOSA LLENADORA PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:33",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] MANOMETROS Y TERMOMETROS PASTER PET (15) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:33",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] MANOMETRO Y VALVULA AIRE PASTER PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:33",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CAUDALIMETRO PASTER PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:33",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] MIRILLAS PASTER PET (4) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:33",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] PANTALLA PASTER PET (1) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:33",
+      "level": "ok",
+      "msg": "✅ [23/27] 10. Controles: 9 datos grabados"
+    },
+    {
+      "t": "06:41:34",
+      "level": "info",
+      "msg": "➡️ Entrando en [24/27] 10. ETIQUETA DE PALET"
+    },
+    {
+      "t": "06:41:35",
+      "level": "warn",
+      "msg": "⚠️ No se pudo guardar la foto de [ETIQUETA DE PALET] ETIQUETA RIVERBEND PALET TERMINADO (ADJUNTAR IMAGEN): no se ve la imagen en la tarjeta"
+    },
+    {
+      "t": "06:41:35",
+      "level": "ok",
+      "msg": "✅ [24/27] 10. ETIQUETA DE PALET: 0 datos grabados"
+    },
+    {
+      "t": "06:41:36",
+      "level": "info",
+      "msg": "➡️ Entrando en [25/27] 11. CONTROL DE INICIO"
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] TAMANO DEL FILTRO MALLA PRE-PASTER (MICRAS) (done) = \"200\""
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER (done) = \"OK\""
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] TAMANO DEL FILTRO METALICO LLENADORA (MM) (done) = \"0,5\""
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] ESTADO INICIAL DEL FILTRO METALICO LLENADORA (PCC) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] TEST DE RECIRCULACION DEL PASTER PET (done) = \"OK\""
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] TEMPERATURA DE RECIRCULACION PASTER PET (done) = \"85\""
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] LIMPIEZA DE EQUIPOS/UTENSILIOS (done) = \"OK\""
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] CONTROL DE MATERIAL DE ENVASADO (done) = \"OK\""
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] CONTROL DE ETIQUETADO INICIAL (done) = \"OK\""
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] CONTROL DE CODIFICACION INICIAL (done) = \"OK\""
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] CONTROL DE PRESION AGUA DE LAVADO DE BOTELLAS (PCC9) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "⏺️ [CONTROL DE INICIO] AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOTELLAS,...) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:37",
+      "level": "ok",
+      "msg": "✅ [25/27] 11. CONTROL DE INICIO: 12 datos grabados"
+    },
+    {
+      "t": "06:41:38",
+      "level": "info",
+      "msg": "➡️ Entrando en [26/27] 12. CONTROL DE ENVASADO"
+    },
+    {
+      "t": "06:41:39",
+      "level": "info",
+      "msg": "🧪 [26/27] 12. CONTROL DE ENVASADO: envase nº ?, 0 datos de envasado leídos"
+    },
+    {
+      "t": "06:41:39",
+      "level": "ok",
+      "msg": "✅ [26/27] 12. CONTROL DE ENVASADO: 0 datos grabados"
+    },
+    {
+      "t": "06:41:40",
+      "level": "info",
+      "msg": "➡️ Entrando en [27/27] 16. Controles"
+    },
+    {
+      "t": "06:41:42",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TAMANO DEL FILTRO MALLA PRE-PASTER (MICRAS) (done) = \"200\""
+    },
+    {
+      "t": "06:41:42",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER (done) = \"OK\""
+    },
+    {
+      "t": "06:41:46",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [CONTROLES] ESTADO INICIAL DEL FILTRO MALLA PRE-PASTER (ADJUNTAR FOTO) (204 KB)"
+    },
+    {
+      "t": "06:41:46",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TAMANO DEL FILTRO METALICO LLENADORA (MM) (done) = \"0,5\""
+    },
+    {
+      "t": "06:41:46",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] ESTADO INICIAL DEL FILTRO METALICO LLENADORA (PCC) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:55",
+      "level": "ok",
+      "msg": "📸 Foto guardada en el preset: [CONTROLES] ESTADO INICIAL DEL FILTRO METALICO LLENADORA (ADJUNTAR FOTO) (138 KB)"
+    },
+    {
+      "t": "06:41:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEST DE RECIRCULACION DEL PASTER PET (done) = \"OK\""
+    },
+    {
+      "t": "06:41:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] TEMPERATURA DE RECIRCULACION PASTER PET (done) = \"85\""
+    },
+    {
+      "t": "06:41:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] LIMPIEZA DE EQUIPOS/UTENSILIOS (done) = \"OK\""
+    },
+    {
+      "t": "06:41:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTROL DE MATERIAL DE ENVASADO (done) = \"OK\""
+    },
+    {
+      "t": "06:41:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTROL DE ETIQUETADO INICIAL (done) = \"OK\""
+    },
+    {
+      "t": "06:41:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTROL DE CODIFICACION INICIAL (done) = \"OK\""
+    },
+    {
+      "t": "06:41:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] CONTROL DE PRESION AGUA DE LAVADO DE BOTELLAS (PCC9) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:55",
+      "level": "ok",
+      "msg": "⏺️ [CONTROLES] AUSENCIA DE ETIQUETADO/MATERIAL DE ENVASADO DE PRODUCCIONES PREVIAS (ETIQUETAS, BOTELLAS,...) (done) = \"OK\""
+    },
+    {
+      "t": "06:41:55",
+      "level": "ok",
+      "msg": "✅ [27/27] 16. Controles: 12 datos grabados"
+    },
+    {
+      "t": "06:41:56",
+      "level": "ok",
+      "msg": "=== FIN AUTO: 27/27 secciones, 100 ops, 0 avisos ==="
+    }
+  ]
+}
