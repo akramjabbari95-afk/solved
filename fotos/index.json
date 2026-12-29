@@ -227,5 +227,29 @@
       "type": "image/jpeg",
       "path": "fotos/final_malla__botellas_pet/1797614421145_zi8ri.jpg"
     }
+  ],
+  "sec__asept_bagusat_220kg__envase_primario_lote_prov_adjuntar_imagen": [
+    {
+      "uid": "sec-my91uscu-4ax4n",
+      "name": "cf49e788-16b4-4237-bfc6-2708c25cb23b.photo-1797319628903.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/sec__asept_bagusat_220kg__envase_primario_lote_prov_adjuntar_imagen/sec-my91uscu-4ax4n.jpg"
+    }
+  ],
+  "sec__asept_bagusat_220kg__envase_secundario_lote_prov_adjuntar_imagen": [
+    {
+      "uid": "sec-my91usd9-0i83c",
+      "name": "764fcf14-d755-481b-a2e8-56e3efc87a21.photo-1797319686913.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/sec__asept_bagusat_220kg__envase_secundario_lote_prov_adjuntar_imagen/sec-my91usd9-0i83c.jpg"
+    }
+  ],
+  "sec__asept_bagusat_220kg__envase_terciario_lote_proveedor_adjuntar_image": [
+    {
+      "uid": "sec-my91usdn-texzy",
+      "name": "a343d088-64af-4364-8c73-c1051a6d758d.photo-1797319752878.jpg",
+      "type": "image/jpeg",
+      "path": "fotos/sec__asept_bagusat_220kg__envase_terciario_lote_proveedor_adjuntar_image/sec-my91usdn-texzy.jpg"
+    }
   ]
 }
