@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-18T17:20:37.495Z",
+  "actualizado": "2026-12-29T20:13:23.617Z",
   "partes": [
     {
       "fecha": "2026-12-18",
@@ -23,6 +23,29 @@
       "incidencias": 0,
       "ts": "2026-12-18T17:18:46.292Z",
       "v": "7.3"
+    },
+    {
+      "fecha": "2026-12-29",
+      "preset": "ASEPT BAGUSAT. 220KG",
+      "lote": "26122901",
+      "unidades": 69,
+      "turnos": {
+        "t1": 0,
+        "t2": 69,
+        "t3": 0
+      },
+      "nombreTurno": "AKRAM",
+      "mermas": {
+        "p": 2,
+        "s": 0,
+        "t": 0
+      },
+      "horaInicio": "16:25",
+      "horaFin": "19:00",
+      "envases": 14,
+      "incidencias": 0,
+      "ts": "2026-12-29T18:35:31.710Z",
+      "v": "8.3"
     }
   ]
 }
